@@ -1,5 +1,6 @@
 ---
 import { consoleProjects } from '../data/console';
+import { kiloFilm } from '../data/site';
 import { tacoFoods, sumPlate } from '../data/taco';
 
 const plate = Object.fromEntries(tacoFoods.map((f) => [f.id, f.grams]));
@@ -34,6 +35,24 @@ const call = `calc_meal({ items: [\n${items.join(',\n')}\n] })\n// ${Math.round(
             <header class="ph">
               <h3 id={`panel-title-${p.id}`}>This build: {p.name}</h3>
             </header>
+
+            {p.id === 'kilo' && (
+              <figure class="film">
+                <video
+                  src={kiloFilm.href}
+                  poster={kiloFilm.poster}
+                  aria-label={kiloFilm.label}
+                  width="1920"
+                  height="1080"
+                  controls
+                  preload="none"
+                  playsinline
+                >
+                  <a href={kiloFilm.href}>{kiloFilm.label}</a>
+                </video>
+                <figcaption>{kiloFilm.caption}</figcaption>
+              </figure>
+            )}
 
             <fieldset class="depth">
               <legend>Depth</legend>
@@ -185,6 +204,9 @@ const call = `calc_meal({ items: [\n${items.join(',\n')}\n] })\n// ${Math.round(
   .legend i.t-accent { background: var(--accent); }
 
   .code { background: var(--bg); color: var(--fg); padding: 0.9rem 1rem; font: 500 var(--t-s)/1.5 var(--font-mono); overflow: auto; max-height: 9.5rem; }
+  .film { margin: 0.8rem 0; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--bg); border: 2px solid var(--bg); }
+  .film figcaption { margin-top: 0.45rem; font-size: var(--t-s); line-height: 1.4; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
   .shots img { width: 100%; height: 9rem; object-fit: cover; object-position: top; border: 2px solid var(--bg); }
 

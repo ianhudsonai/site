@@ -30,13 +30,20 @@ export const links = {
   email: 'ianhudson.ai@gmail.com',
 } as const;
 
+export const kiloFilm = {
+  label: 'Kilo product film',
+  href: '/kilo/kilo-film.mp4',
+  poster: '/kilo/kilo-film-poster.webp',
+  caption: 'A 45-second film of Kilo, my pre-launch iPhone app for workouts and food. I made the app and the film.',
+} as const;
+
 export interface Project {
   name: string;
   status: string;
   summary: string;
   href: string;
   cta: string;
-  /** Every link shown on the project's card, the main one first. */
+  /** Project links for the text exports, the main one first. */
   links: { label: string; href: string }[];
 }
 
@@ -47,7 +54,7 @@ export const projects: Project[] = [
     summary: 'An offline-first iPhone app for logging workouts and food, made for Brazilians. Pre-launch, waitlist open.',
     href: 'https://kiloapp.com.br',
     cta: 'kiloapp.com.br',
-    links: [{ label: 'kiloapp.com.br', href: 'https://kiloapp.com.br' }],
+    links: [{ label: 'kiloapp.com.br', href: 'https://kiloapp.com.br' }, kiloFilm],
   },
   {
     name: 'taco-br-mcp',
