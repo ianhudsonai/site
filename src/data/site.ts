@@ -3,8 +3,8 @@
 export const site = {
   url: 'https://ianhudson.dev',
   name: 'Ian Hudson Vieira',
-  role: 'Developer and founder',
-  tagline: 'I build apps and AI tools. Founder of Kilo.',
+  role: 'Bilingual builder seeking support, ops or QA',
+  tagline: 'I build Kilo with AI coding agents.',
   description:
     'Ian Hudson Vieira is a builder in São Paulo, Brazil. Kilo is an offline-first iPhone app for logging workouts and food. taco-br-mcp is an open-source MCP server for the TACO food table.',
   location: 'São Paulo, Brazil',
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     name: 'taco-br-mcp',
     status: 'Open source',
     summary:
-      'An open-source MCP server that gives AI assistants the TACO, the Brazilian food composition table. On npm and in the official MCP registry. 45/45 right answers with the server vs 32/45 without, 90 runs.',
+      'An open-source MCP server that gives AI assistants the TACO, the Brazilian food composition table. On npm and in the official MCP registry. Claude Sonnet 5.5 got 45/45 right with the server and 32/45 without it across 90 runs.',
     href: 'https://github.com/ianhudsonai/taco-br-mcp',
     cta: 'GitHub',
     links: [
