@@ -12,6 +12,7 @@ export const GET: APIRoute = () =>
         updated: new Date().toISOString().slice(0, 10),
         pages: [
           { path: '/', title: `${site.name}: ${site.role}`, summary: site.tagline },
+          { path: '/kilo', title: 'Kilo: how I ship with AI agents', summary: 'Case study: the review rules, five automatic checks, two real bugs caught before launch, and the numbers with their sources.' },
           { path: '/taco', title: 'Weigh a plate of Brazil', summary: 'A demo that adds up a plate from the TACO table, the data taco-br-mcp serves.' },
         ],
         machineReadable: {

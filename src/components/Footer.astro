@@ -2,10 +2,11 @@
 import { site, links } from '../data/site';
 const year = new Date().getFullYear();
 const nav = [
-  ['Work', '#work'],
-  ['About', '#about'],
-  ['Now', '#now'],
-  ['Contact', '#contact'],
+  ['Home', '/'],
+  ['Kilo case study', '/kilo'],
+  ['Projects', '/#work'],
+  ['Hire me', '/#hire'],
+  ['Weigh a plate', '/taco'],
 ];
 const elsewhere = [
   ['GitHub', links.github],
@@ -17,7 +18,7 @@ const elsewhere = [
 <footer class="foot">
   <div class="cols">
     <ul>
-      <li class="h">Page</li>
+      <li class="h">Pages</li>
       {nav.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
     </ul>
     <ul>
@@ -72,6 +73,7 @@ const elsewhere = [
 
   @media (max-width: 720px) {
     .cols { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .cols ul:last-child { grid-column: 1 / -1; }
     .mark { font-size: calc((100vw - 2 * var(--m)) / 6.7); display: grid; }
   }
 </style>

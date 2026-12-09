@@ -1,0 +1,105 @@
+---
+import { hire, links } from '../data/site';
+
+const rows = [
+  { label: 'LinkedIn', text: 'linkedin.com/in/ianhudsonvieira', href: links.linkedin },
+  { label: 'GitHub', text: 'github.com/ianhudsonai', href: links.github },
+  { label: 'X', text: 'x.com/ianhudsonai', href: links.x },
+];
+const subject = encodeURIComponent('Role at your company');
+---
+
+<section id="hire" tabindex="-1" class="sec hire" aria-labelledby="hire-title">
+  <div class="left">
+    <h2 id="hire-title" class="h-d" data-reveal>Hire me</h2>
+    <p class="lead say" data-reveal>{hire.where}, in one of these roles:</p>
+    <ul class="roles" data-reveal>
+      {hire.roles.map((r) => <li>{r}</li>)}
+    </ul>
+
+    <dl class="facts" data-reveal>
+      {
+        hire.languages.map((l) => (
+          <div>
+            <dt>{l.name}</dt>
+            <dd>{l.level}</dd>
+          </div>
+        ))
+      }
+      <div>
+        <dt>Time zone</dt>
+        <dd>{hire.timezone}</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="right">
+    <h3 class="sub" data-reveal>What I bring</h3>
+    <ul class="bring">
+      {hire.bring.map((b) => <li data-reveal>{b}</li>)}
+    </ul>
+
+    <h3 class="sub reach" data-reveal>Reach me</h3>
+    <p data-reveal>
+      <a class="btn mail" href={`mailto:${links.email}?subject=${subject}`}>{links.email} <span aria-hidden="true">→</span></a>
+    </p>
+    <ul class="rows">
+      {
+        rows.map((r) => (
+          <li data-reveal>
+            <a href={r.href}>
+              <span class="k">{r.label}</span>
+              <span class="t">{r.text}</span>
+              <span class="go" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hire {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    padding-bottom: clamp(5rem, 10vw, 9rem);
+  }
+  .say { margin-top: 1.75rem; max-width: 26ch; }
+  .roles { margin-top: 1.25rem; display: grid; gap: 0.25rem; }
+  .roles li { font-family: var(--font-display); font-size: var(--t-h); line-height: 1.05; letter-spacing: -0.025em; }
+  .facts { margin-top: clamp(2.5rem, 4vw, 3.5rem); display: grid; gap: 1.25rem; max-width: 40rem; }
+  .facts dt { font-weight: 700; }
+  .facts dd { margin-top: 0.15rem; }
+
+  .right { padding-top: 0.75rem; }
+  .sub { font-size: var(--t-b); font-weight: 700; }
+  .bring { margin-top: 1rem; display: grid; gap: 0.25rem; }
+  .bring { gap: 0.85rem; }
+  .bring li { position: relative; padding-left: 1.4rem; max-width: 48ch; }
+  .bring li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
+  .reach { margin-top: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 1rem; }
+  .mail { max-width: 100%; overflow-wrap: anywhere; }
+
+  .rows { margin-top: 1rem; }
+  .rows a {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.9rem 0;
+    transition: color 0.2s, padding 0.3s var(--ease-zine);
+  }
+  .rows a:hover, .rows a:focus-visible { color: var(--accent); padding-left: 0.5rem; }
+  .k { font-weight: 700; }
+  .t { overflow-wrap: anywhere; }
+  .go { color: var(--accent); transition: translate 0.3s var(--ease-zine); }
+  .rows a:hover .go { translate: 0.15em -0.15em; }
+
+  @media (max-width: 900px) {
+    .hire { grid-template-columns: 1fr; }
+    .rows a { grid-template-columns: 1fr auto; row-gap: 0.1rem; }
+    .t { grid-row: 2; grid-column: 1; color: var(--muted); }
+  }
+</style>

@@ -8,18 +8,38 @@ export const site = {
   description:
     'Ian Hudson Vieira is a builder in São Paulo, Brazil. Kilo is an offline-first iPhone app for logging workouts and food. taco-br-mcp is an open-source MCP server for the TACO food table.',
   location: 'São Paulo, Brazil',
+  timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
+  intro: 'I ship a real iPhone app with AI coding agents, and I check every change before it goes in.',
+  seeking: 'Looking for a remote role in support, operations or QA.',
   about: [
     "I'm Ian, a builder in São Paulo.",
     'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazilians. It is pre-launch and the waitlist is open at kiloapp.com.br. I also published taco-br-mcp, an open-source MCP server for the TACO table. It is on npm and in the official MCP registry.',
-    'I build with generative AI, LLMs and AI coding agents, and I ship fast. I make fitness content on Instagram and TikTok. In February 2027 I start a degree at FIAP.',
+    'AI coding agents write the code. I decide what gets built, review every change and keep the checks that stop bugs before launch. I make fitness content on Instagram and TikTok. In February 2027 I start an online course in AI management at FIAP.',
   ],
   // The Now section. Update the date whenever the lines change.
-  nowUpdated: 'Oct 2026',
+  nowUpdated: 'Dec 2026',
   now: [
     'Getting Kilo ready for launch. The waitlist is open at kiloapp.com.br.',
-    'Building more small projects in public and posting them here as they ship.',
+    'Looking for a remote role in support, operations or QA at a company outside Brazil.',
     'Starting at FIAP in February 2027.',
+  ],
+} as const;
+
+/** The Hire me section. Only facts Ian has confirmed. */
+export const hire = {
+  roles: ['Customer or technical support', 'Operations', 'QA and testing'],
+  where: 'Remote, for a company outside Brazil',
+  languages: [
+    { name: 'Portuguese', level: 'Native' },
+    { name: 'English', level: 'Fluent. I spent my senior year of high school in Pennsylvania, USA, on an exchange (2024–25).' },
+  ],
+  timezone: 'São Paulo, UTC−3. Brazil has no daylight saving time, so it never shifts.',
+  bring: [
+    'I turn a vague problem into a ticket with clear acceptance criteria.',
+    'I test on a real phone and write bug reports with the steps and the screen.',
+    'I keep checks that fail loudly, so the same mistake cannot ship twice.',
+    'I explain what changed in plain words, in Portuguese or English.',
   ],
 } as const;
 
@@ -34,7 +54,7 @@ export const kiloFilm = {
   label: 'Kilo product film',
   href: '/kilo/kilo-film.mp4',
   poster: '/kilo/kilo-film-poster.webp',
-  caption: 'A 45-second film of Kilo, my pre-launch iPhone app for workouts and food. I made the app and the film.',
+  caption: 'Kilo product film, 45 seconds. Real screens of the app in Portuguese, with English captions. App and film directed by me, built by AI agents.',
 } as const;
 
 export interface Project {

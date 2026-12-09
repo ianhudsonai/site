@@ -1,0 +1,88 @@
+---
+import { stats, gate, bugs } from '../data/kilo';
+---
+
+<section id="quality" tabindex="-1" class="sec quality" aria-labelledby="quality-title">
+  <div class="text">
+    <h2 id="quality-title" class="h-d" data-reveal>Checking is the job now.</h2>
+    <p class="lead say" data-reveal>
+      Kilo is an iPhone app for logging workouts and food, made for Brazilians. AI coding agents write the code. I decide
+      what gets built and whether it’s right.
+    </p>
+    <h3 class="sub" data-reveal>How a change gets in</h3>
+    <ol class="gate">
+      {gate.map((g) => <li data-reveal>{g}</li>)}
+    </ol>
+  </div>
+
+  <dl class="stats">
+    {
+      stats.map((s) => (
+        <div class="stat" data-reveal>
+          <dt>
+            <span class="v">{s.value}</span> <span class="l">{s.label}</span>
+          </dt>
+          <dd class="note src">{s.source}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<section id="bugs" tabindex="-1" class="sec bugs" aria-labelledby="bugs-title">
+  <h2 id="bugs-title" class="h-h" data-reveal>Two real bugs, caught before launch</h2>
+  <div class="pair">
+    {
+      bugs.map((b) => (
+        <article class="bug" data-reveal>
+          <p class="swap" aria-hidden="true">
+            <s>{b.before}</s> <span>{b.after}</span>
+          </p>
+          <h3>{b.title}</h3>
+          <p>{b.cause}</p>
+          <p class="guard">{b.guard}</p>
+        </article>
+      ))
+    }
+  </div>
+  <p class="more" data-reveal>
+    <a href="/kilo" class="tl">Read the full case study <span aria-hidden="true">→</span></a>
+  </p>
+</section>
+
+<style>
+  .quality {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+  .say { margin-top: 1.75rem; max-width: 34ch; }
+  .sub { margin-top: clamp(2.5rem, 4vw, 3.5rem); font-size: var(--t-b); font-weight: 700; }
+  .gate { margin-top: 1rem; display: grid; gap: 0.25rem; max-width: 44rem; }
+  .gate li { padding: 1rem 1.25rem; background: var(--surface); }
+
+  .stats { display: grid; gap: clamp(2rem, 3.5vw, 3rem); padding-top: 0.5rem; }
+  .stat dt { display: grid; }
+  .v { font-family: var(--font-display); font-size: var(--t-d); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .stat:first-child .v { color: var(--accent); }
+  .l { margin-top: 0.4rem; font-weight: 700; }
+  .src { margin-top: 0.3rem; max-width: 34ch; }
+
+  .bugs h2 { max-width: 20ch; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); margin-top: clamp(2rem, 4vw, 3rem); }
+  .bug { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
+  .swap { font-family: var(--font-display); font-size: var(--t-h); line-height: 1; letter-spacing: -0.03em; }
+  .swap s { color: var(--muted); text-decoration-thickness: 0.1em; }
+  .swap span { color: var(--accent); }
+  .bug h3 { margin-top: 1.25rem; font-size: var(--t-l); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .bug p:not(.swap) { margin-top: 0.85rem; max-width: 52ch; }
+  .guard { font-weight: 600; }
+  .more { margin-top: 1.5rem; }
+
+  @media (max-width: 900px) {
+    .quality, .pair { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
+    .v { font-size: 3rem; }
+  }
+</style>

@@ -1,44 +1,53 @@
 ---
+interface Props {
+  /** Which page the bar sits on, so the current link is marked and in-page links point home from elsewhere. */
+  page?: 'home' | 'kilo';
+}
+const { page = 'home' } = Astro.props;
+const home = page === 'home' ? '' : '/';
 const items = [
-  { href: '#work', label: 'Work' },
-  { href: '#about', label: 'About' },
-  { href: '#now', label: 'Now' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/kilo', label: 'Kilo case study', current: page === 'kilo' },
+  { href: `${home}#work`, label: 'Projects', current: false },
+  { href: `${home}#hire`, label: 'Hire me', current: false },
 ];
 ---
 
 <header class="nav">
-  <a href="#top" class="nav-mark" aria-label="IHV, Ian Hudson Vieira, back to top">IHV</a>
-  <nav aria-label="Sections">
-    {items.map((i) => <a href={i.href}>{i.label}</a>)}
+  <a href="/" class="mark" aria-label="Ian Hudson Vieira, home"><span class="long">Ian Hudson Vieira</span><span class="short" aria-hidden="true">IHV</span></a>
+  <nav aria-label="Main">
+    {items.map((i) => <a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a>)}
   </nav>
 </header>
 
 <style>
-  /* Difference blending keeps the links legible over the dark ground, the accent fields and the paper plates alike. */
   .nav {
-    position: fixed;
-    inset: 0 0 auto 0;
+    position: sticky;
+    top: 0;
     z-index: 40;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0.2rem var(--m);
+    gap: 1rem;
+    padding: 0.25rem var(--m);
     background: var(--bg);
-    color: var(--fg);
   }
-  .nav a {
+  a {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     font-weight: 600;
     font-size: 1rem;
-    text-underline-offset: 0.45em;
+    text-underline-offset: 0.4em;
+    text-decoration-thickness: 2px;
+    transition: color 0.2s;
   }
-  .nav a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 3px; }
-  .nav-mark { font-family: var(--font-display); font-size: 1.25rem !important; letter-spacing: -0.02em; }
+  a:hover, a[aria-current='page'] { color: var(--accent); text-decoration-line: underline; }
+  .mark { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .short { display: none; }
   nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
-  @media (max-width: 560px) {
-    nav a:nth-child(2) { display: none; }
+  @media (max-width: 640px) {
+    .short { display: inline; }
+    .long { display: none; }
+    a { font-size: 0.9375rem; }
   }
 </style>
