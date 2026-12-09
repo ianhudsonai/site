@@ -10,12 +10,12 @@ export const site = {
   location: 'São Paulo, Brazil',
   timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
-  intro: 'I ship a real iPhone app with AI coding agents, and I check every change before it goes in.',
+  intro: 'I ship a real iPhone app with AI coding agents, and every change must pass checks first.',
   seeking: 'Looking for a remote role in support, operations or QA.',
   about: [
     "I'm Ian, a builder in São Paulo.",
     'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazilians. It is pre-launch and the waitlist is open at kiloapp.com.br. I also published taco-br-mcp, an open-source MCP server for the TACO table. It is on npm and in the official MCP registry.',
-    'AI coding agents write the code. I decide what gets built, review every change and keep the checks that stop bugs before launch. I make fitness content on Instagram and TikTok. In February 2027 I start an online course in AI management at FIAP.',
+    'AI coding agents write the code. I decide what gets built, set the checks every change has to pass, and review the changes people will see. I make fitness content on Instagram and TikTok. In February 2027 I start an online course in AI management at FIAP.',
   ],
   // The Now section. Update the date whenever the lines change.
   nowUpdated: 'Dec 2026',

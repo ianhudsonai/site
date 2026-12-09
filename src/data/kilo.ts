@@ -29,7 +29,7 @@ export const stats: Stat[] = [
   },
   {
     value: '3',
-    label: 'review rounds, then it comes back to me',
+    label: 'review rounds by default, then it stops for a rethink',
     source: 'The review rule in Kilo’s instructions for its coding agents.',
   },
 ];
@@ -37,7 +37,7 @@ export const stats: Stat[] = [
 /** How a change gets in, in order. */
 export const gate: string[] = [
   'Today every change is reviewed by a different agent than the one that built it.',
-  'Three rounds of fixes at most. After that, it comes back to me.',
+  'Three rounds of fixes by default. If problems are still open, it stops and comes back to me or the planning agent.',
   'Five automatic checks have to pass. One is the full test suite, another scans for leaked passwords and keys.',
   'Screen changes come with simulator screenshots in Portuguese and English, light and dark mode. I look at those myself.',
   'When a mistake shows up twice, it becomes a test. Some checks count old problems and only let that number go down.',
@@ -63,7 +63,7 @@ export interface Step {
   body: string;
 }
 
-/** One real fix, followed through the gate: pull request #677, merged 22 October 2026. */
+/** One real fix, followed through the gate: pull request #677, merged 21 October 2026 (São Paulo time). */
 export const walk: Step[] = [
   {
     id: 'report',
@@ -105,7 +105,7 @@ export const walk: Step[] = [
     id: 'me',
     label: 'I approve',
     title: 'I read it, then it ships',
-    body: 'I reviewed the change before it merged on 22 October. The next build came with a phone checklist: 20 runs through sign-up with every reminder on.',
+    body: 'I reviewed the change before it merged on 21 October. The next build came with a phone checklist: 20 runs through sign-up with every reminder on.',
   },
 ];
 
@@ -116,7 +116,6 @@ export interface Bug {
   after: string;
   cause: string;
   guard: string;
-  image?: { src: string; alt: string };
 }
 
 export const bugs: Bug[] = [
@@ -131,10 +130,6 @@ export const bugs: Bug[] = [
   },
   {
     title: 'One food froze search for 10 seconds',
-    image: {
-      src: '/kilo/film-food-search.jpg',
-      alt: 'Kilo food search in Portuguese, from the product film: “iogurte natural” typed in, one result, 87 kcal for a 170 g pot, from the TACO',
-    },
     when: 'October 2026',
     before: '10 s',
     after: '1 ms',

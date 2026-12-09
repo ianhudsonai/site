@@ -69,6 +69,7 @@ import { stats, checks, walk, bugs, countedOn } from '../data/kilo';
         <div class="shots" data-reveal>
           <img src="/kilo/alimentacao-dia.webp" width="780" height="1688" alt="Kilo's food log for one day, in Portuguese: 1,437 kcal left, protein, carbs and fat against targets, then breakfast and lunch" loading="lazy" />
           <img src="/kilo/treino-aceitar-sugestao.webp" width="780" height="1688" alt="Kilo's workout screen, in Portuguese: Treino A with bench press sets of 60 kg for 10 reps" loading="lazy" />
+          <img class="wide" src="/kilo/film-food-search.jpg" width="960" height="540" alt="Kilo food search in Portuguese, from the product film: “iogurte natural” typed in, one result from the TACO, 87 kcal for a 170 g pot" loading="lazy" />
         </div>
       </div>
     </section>
@@ -118,7 +119,7 @@ import { stats, checks, walk, bugs, countedOn } from '../data/kilo';
           <h3>And the rules around them</h3>
           <ul>
             <li>The agent that reviews a change is never the one that built it.</li>
-            <li>Three rounds of fixes at most. Then it stops and comes back to me.</li>
+            <li>Three rounds of fixes by default. If problems are still open, it stops and comes back to me or the planning agent.</li>
             <li>Screen changes come with simulator screenshots in Portuguese and English, light and dark mode.</li>
             <li>A mistake seen twice gets a check, so it fails the build instead of reaching a person.</li>
             <li>Some checks count old problems and only let that number go down.</li>
@@ -133,7 +134,6 @@ import { stats, checks, walk, bugs, countedOn } from '../data/kilo';
         {
           bugs.map((b) => (
             <article class="bug" data-reveal>
-              {b.image && <img class="shot" src={b.image.src} width="960" height="540" alt={b.image.alt} loading="lazy" />}
               <p class="swap" aria-hidden="true">
                 <s>{b.before}</s> <span>{b.after}</span>
               </p>
@@ -204,7 +204,7 @@ import { stats, checks, walk, bugs, countedOn } from '../data/kilo';
   .txt .lead + p { margin-top: 1.75rem; }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--surface); }
   .shots img { width: 100%; height: clamp(16rem, 30vw, 26rem); object-fit: cover; object-position: top; }
-  .bug .shot { display: block; width: 100%; height: auto; margin-bottom: 1.5rem; }
+  .shots .wide { grid-column: 1 / -1; height: auto; }
   .txt p, .say { max-width: 56ch; }
   .say { margin-top: 1rem; }
 
