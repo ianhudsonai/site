@@ -1,0 +1,263 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+import { data, ui, href, type Lang } from '../i18n';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const { links, kiloFilm, hire, stats, checks, walk, bugs, countedOn } = data(lang);
+const u = ui[lang];
+const t = u.kilo;
+const p = u.projects;
+---
+
+<Base lang={lang} alt="/kilo" title={`${t.title} | ${site.name}`} description={t.description}>
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
+  >
+    {u.skip}
+  </a>
+  <Nav page="kilo" lang={lang} />
+  <main id="main">
+    <header class="top">
+      <h1 class="h-d" data-reveal>{t.title}</h1>
+      <p class="lead intro" data-reveal>{t.intro}</p>
+      <dl class="facts" data-reveal>
+        {t.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </header>
+
+    <figure class="film" data-reveal>
+      <video
+        src={kiloFilm.href}
+        poster={kiloFilm.poster}
+        aria-label={kiloFilm.label}
+        width="1280"
+        height="720"
+        controls
+        preload="none"
+        playsinline
+      >
+        <a href={kiloFilm.href}>{kiloFilm.label}</a>
+      </video>
+      <figcaption class="note">{kiloFilm.caption}</figcaption>
+    </figure>
+
+    <section class="sec problem" aria-labelledby="problem-title">
+      <h2 id="problem-title" class="h-h" data-reveal>{t.problem}</h2>
+      <div class="cols">
+        <div class="txt">
+          <p class="lead" data-reveal>{t.problemLead}</p>
+          <p data-reveal>{t.problemP1}</p>
+          <p data-reveal>{t.problemP2}</p>
+        </div>
+        <div class="shots" data-reveal>
+          <img src="/kilo/alimentacao-dia.webp" width="780" height="1688" alt={p.altFood} loading="lazy" />
+          <img src="/kilo/treino-aceitar-sugestao.webp" width="780" height="1688" alt={p.altWorkout} loading="lazy" />
+          <img class="wide" src="/kilo/film-food-search.jpg" width="960" height="540" alt={t.altSearch} loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <section id="walk" tabindex="-1" class="sec process" aria-labelledby="walk-title">
+      <h2 id="walk-title" class="h-h" data-reveal>{t.walk}</h2>
+      <p class="say" data-reveal>{t.walkSay}</p>
+
+      <div class="walk" data-reveal>
+        <fieldset class="steps">
+          <legend class="sr-only">{t.walkLegend}</legend>
+          {
+            walk.map((s, i) => (
+              <label>
+                <input class={`sr-only st st-${i}`} type="radio" name="walk" value={s.id} checked={i === 0} />
+                <span>{s.label}</span>
+              </label>
+            ))
+          }
+        </fieldset>
+        <div class="panes" aria-live="polite">
+          {
+            walk.map((s, i) => (
+              <div class={`pane pane-${i}`}>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="checks" tabindex="-1" class="sec checks" aria-labelledby="checks-title">
+      <h2 id="checks-title" class="h-h" data-reveal>{t.checks}</h2>
+      <div class="cols">
+        <table data-reveal>
+          <caption class="sr-only">{t.checksCaption}</caption>
+          <thead>
+            <tr><th scope="col">{t.checkCol}</th><th scope="col">{t.doesCol}</th></tr>
+          </thead>
+          <tbody>
+            {checks.map((c) => <tr><th scope="row">{c.name}</th><td>{c.does}</td></tr>)}
+          </tbody>
+        </table>
+        <div class="rules" data-reveal>
+          <h3>{t.rulesTitle}</h3>
+          <ul>
+            {t.rules.map((r) => <li>{r}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="bugs" tabindex="-1" class="sec bugs" aria-labelledby="bugs-title">
+      <h2 id="bugs-title" class="h-h" data-reveal>{t.bugs}</h2>
+      <div class="pair">
+        {
+          bugs.map((b) => (
+            <article class="bug" data-reveal>
+              <p class="swap" aria-hidden="true">
+                <s>{b.before}</s> <span>{b.after}</span>
+              </p>
+              <h3>{b.title}</h3>
+              <p class="when">{b.when}</p>
+              <p>{b.cause}</p>
+              <p class="guard">{b.guard}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="sec nums" aria-labelledby="nums-title">
+      <h2 id="nums-title" class="h-h" data-reveal>{t.nums}</h2>
+      <dl class="grid">
+        {
+          stats.map((s) => (
+            <div data-reveal>
+              <dt>
+                <span class="v">{s.value}</span> <span class="l">{s.label}</span>
+              </dt>
+              <dd class="note">{s.source}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="note foot" data-reveal>
+        {t.counted(countedOn)}
+      </p>
+    </section>
+
+    <section class="sec next" aria-labelledby="next-title">
+      <div>
+        <h2 id="next-title" class="h-h" data-reveal>{t.next}</h2>
+        <p class="lead" data-reveal>{t.nextLead}</p>
+        <p class="acts" data-reveal>
+          <a class="btn" href={`mailto:${links.email}?subject=${encodeURIComponent(u.hire.subject)}`}>{t.email} <span aria-hidden="true">→</span></a>
+          <a class="tl" href={href(lang, '/#hire')}>{t.rolesLink}</a>
+        </p>
+      </div>
+      <dl class="card" data-reveal>
+        <div><dt>{t.lookingFor}</dt><dd>{t.lookingVal}</dd></div>
+        <div><dt>{t.languages}</dt><dd>{t.languagesVal}</dd></div>
+        <div><dt>{t.timezone}</dt><dd>{hire.timezone}</dd></div>
+      </dl>
+    </section>
+  </main>
+  <Footer lang={lang} />
+</Base>
+
+<style>
+  .top { padding: clamp(2rem, 6vw, 5rem) var(--m) 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.75rem clamp(2rem, 5vw, 5rem); align-items: end; }
+  .top h1 { grid-column: 1 / -1; max-width: 18ch; }
+  .intro { max-width: 36ch; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
+  .facts dt { font-size: var(--t-s); color: var(--muted); }
+  .facts dd { font-weight: 700; }
+
+  .film { padding: clamp(2.5rem, 5vw, 4rem) var(--m) 0; }
+  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--surface); }
+  .film figcaption { margin-top: 0.75rem; max-width: 70ch; }
+
+  .cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
+  .txt p + p { margin-top: 1rem; }
+  .txt .lead + p { margin-top: 1.75rem; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--surface); }
+  .shots img { width: 100%; height: clamp(16rem, 30vw, 26rem); object-fit: cover; object-position: top; }
+  .shots .wide { grid-column: 1 / -1; height: auto; }
+  .txt p, .say { max-width: 56ch; }
+  .say { margin-top: 1rem; }
+
+  /* The stepper: plain radios, so it works with arrow keys and without script. The chosen step lights up. */
+  .walk { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--m); margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .steps { display: grid; gap: 0.25rem; border: 0; padding: 0; margin: 0; align-content: start; }
+  .steps label { display: flex; align-items: center; min-height: 3.25rem; padding: 0 1.25rem; background: var(--surface); font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, padding 0.3s var(--ease-zine); }
+  .steps label:hover { padding-left: 1.6rem; }
+  .steps label:has(:checked) { background: var(--accent); color: var(--on-accent); }
+  .steps label:has(:focus-visible) { outline: 3px solid var(--fg); outline-offset: 2px; }
+  .panes { background: var(--fg); color: var(--bg); padding: clamp(1.75rem, 4vw, 3.5rem); min-height: 100%; }
+  .pane { display: none; }
+  .pane h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--t-h); line-height: 1.02; letter-spacing: -0.025em; max-width: 18ch; }
+  .pane p { margin-top: 1.25rem; max-width: 52ch; font-size: var(--t-l); line-height: 1.35; }
+  .walk:has(.st-0:checked) .pane-0,
+  .walk:has(.st-1:checked) .pane-1,
+  .walk:has(.st-2:checked) .pane-2,
+  .walk:has(.st-3:checked) .pane-3,
+  .walk:has(.st-4:checked) .pane-4,
+  .walk:has(.st-5:checked) .pane-5,
+  .walk:has(.st-6:checked) .pane-6 { display: block; animation: pane-in 0.45s var(--ease-zine); }
+  @keyframes pane-in { from { opacity: 0; translate: 0 12px; } }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th { text-align: left; font-size: var(--t-s); color: var(--muted); font-weight: 600; padding: 0 0 0.75rem; }
+  tbody th, tbody td { text-align: left; vertical-align: top; padding: 1rem 0; border-top: 2px solid var(--line); }
+  tbody th { font-weight: 700; padding-right: 1.5rem; white-space: nowrap; }
+  .rules { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
+  .rules h3 { font-size: var(--t-l); font-weight: 700; line-height: 1.2; }
+  .rules ul { margin-top: 1rem; display: grid; gap: 0.85rem; }
+  .rules li { padding-left: 1.25rem; position: relative; }
+  .rules li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
+
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); margin-top: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
+  .bug { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
+  .swap { font-family: var(--font-display); font-size: var(--t-h); line-height: 1; letter-spacing: -0.03em; }
+  .swap s { color: var(--muted); text-decoration-thickness: 0.1em; }
+  .swap span { color: var(--accent); }
+  .bug h3 { margin-top: 1.25rem; font-size: var(--t-l); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+  .when { margin-top: 0.25rem; color: var(--muted); font-size: var(--t-s); }
+  .bug p:not(.swap):not(.when) { margin-top: 0.85rem; max-width: 52ch; }
+  .guard { font-weight: 600; }
+
+  .nums .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--m); margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  .nums dt { display: grid; }
+  .v { font-family: var(--font-display); font-size: var(--t-d); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .l { margin-top: 0.4rem; font-weight: 700; }
+  .nums dd { margin-top: 0.4rem; max-width: 30ch; }
+  .foot { margin-top: 2rem; }
+
+  .next { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-bottom: clamp(5rem, 10vw, 9rem); }
+  .card { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
+  .card dt { font-weight: 700; }
+  .card dd { margin-top: 0.15rem; }
+  .next .lead { margin-top: 1.25rem; max-width: 40ch; }
+  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+
+  @media (max-width: 900px) {
+    .top, .cols, .walk, .pair, .next { grid-template-columns: 1fr; }
+    .pane p { font-size: var(--t-b); }
+    .shots img { height: 18rem; }
+    .film { padding-left: 0; padding-right: 0; }
+    .film figcaption { padding: 0 var(--m); }
+    .nums .grid { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .v { font-size: 3rem; }
+    /* On a phone the steps become a row of chips that wrap above the card. */
+    .steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .steps label { min-height: 2.75rem; padding: 0 0.9rem; font-size: 1rem; }
+    .steps label:hover { padding-left: 0.9rem; }
+    tbody th { white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .walk .pane { animation: none !important; }
+  }
+</style>

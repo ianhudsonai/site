@@ -1,15 +1,16 @@
 ---
-import { stats, gate, bugs } from '../data/kilo';
+import { data, ui, href, type Lang } from '../i18n';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const { stats, gate, bugs } = data(lang);
+const t = ui[lang].quality;
 ---
 
 <section id="quality" tabindex="-1" class="sec quality" aria-labelledby="quality-title">
   <div class="text">
-    <h2 id="quality-title" class="h-d" data-reveal>Checking is the job now.</h2>
-    <p class="lead say" data-reveal>
-      Kilo is an iPhone app for logging workouts and food, made for Brazilians. AI coding agents write the code. I decide
-      what gets built and whether it’s right.
-    </p>
-    <h3 class="sub" data-reveal>How a change gets in</h3>
+    <h2 id="quality-title" class="h-d" data-reveal>{t.title}</h2>
+    <p class="lead say" data-reveal>{t.lead}</p>
+    <h3 class="sub" data-reveal>{t.gate}</h3>
     <ol class="gate">
       {gate.map((g) => <li data-reveal>{g}</li>)}
     </ol>
@@ -30,7 +31,7 @@ import { stats, gate, bugs } from '../data/kilo';
 </section>
 
 <section id="bugs" tabindex="-1" class="sec bugs" aria-labelledby="bugs-title">
-  <h2 id="bugs-title" class="h-h" data-reveal>Two real bugs, caught before launch</h2>
+  <h2 id="bugs-title" class="h-h" data-reveal>{t.bugs}</h2>
   <div class="pair">
     {
       bugs.map((b) => (
@@ -46,7 +47,7 @@ import { stats, gate, bugs } from '../data/kilo';
     }
   </div>
   <p class="more" data-reveal>
-    <a href="/kilo" class="tl">Read the full case study <span aria-hidden="true">→</span></a>
+    <a href={href(lang, '/kilo')} class="tl">{t.more} <span aria-hidden="true">→</span></a>
   </p>
 </section>
 

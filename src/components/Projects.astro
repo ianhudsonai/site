@@ -1,23 +1,26 @@
 ---
-import { projects } from '../data/site';
-const [kilo, taco] = projects;
+import { data, ui, href, type Lang } from '../i18n';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const [kilo, taco] = data(lang).projects;
+const t = ui[lang].projects;
 ---
 
 <section id="work" tabindex="-1" class="sec work" aria-labelledby="work-title">
-  <h2 id="work-title" class="h-h" data-reveal>Projects</h2>
+  <h2 id="work-title" class="h-h" data-reveal>{t.title}</h2>
 
   <article class="proj kilo" aria-labelledby="p-kilo">
     <div class="shots" data-reveal>
-      <img src="/kilo/alimentacao-dia.webp" width="780" height="1688" alt="Kilo's food log for one day, in Portuguese: 1,437 kcal left, protein, carbs and fat against targets, then breakfast and lunch" loading="lazy" />
-      <img src="/kilo/treino-aceitar-sugestao.webp" width="780" height="1688" alt="Kilo's workout screen, in Portuguese: Treino A with bench press sets of 60 kg for 10 reps" loading="lazy" />
+      <img src="/kilo/alimentacao-dia.webp" width="780" height="1688" alt={t.altFood} loading="lazy" />
+      <img src="/kilo/treino-aceitar-sugestao.webp" width="780" height="1688" alt={t.altWorkout} loading="lazy" />
     </div>
     <div class="body" data-reveal>
       <h3 id="p-kilo" class="name">{kilo.name}</h3>
-      <p class="status">{kilo.status} iPhone app</p>
+      <p class="status">{t.kiloKind}</p>
       <p>{kilo.summary}</p>
       <p class="links">
-        <a class="tl" href="/kilo">How I ship it <span aria-hidden="true">→</span></a>
-        <a class="tl" href={kilo.href}>Waitlist at {kilo.cta}</a>
+        <a class="tl" href={href(lang, '/kilo')}>{t.howShip} <span aria-hidden="true">→</span></a>
+        <a class="tl" href={kilo.href}>{t.waitlist} {kilo.cta}</a>
       </p>
     </div>
   </article>
@@ -25,14 +28,14 @@ const [kilo, taco] = projects;
   <article class="proj taco" aria-labelledby="p-taco">
     <div class="body" data-reveal>
       <h3 id="p-taco" class="name">{taco.name}</h3>
-      <p class="status">{taco.status} MCP server</p>
+      <p class="status">{t.tacoKind}</p>
       <p>{taco.summary}</p>
       <p class="links">
         {taco.links.map((l) => <a class="tl" href={l.href}>{l.label}</a>)}
       </p>
     </div>
     <a class="pic" href="/taco" data-reveal>
-      <img src="/work/taco-plate.jpg" width="1280" height="640" alt="The Weigh a plate demo: sliders for rice, beans and chicken in grams, and a card adding the plate up to 459 kcal from the TACO table" loading="lazy" />
+      <img src="/work/taco-plate.jpg" width="1280" height="640" alt={t.altTaco} loading="lazy" />
     </a>
   </article>
 </section>

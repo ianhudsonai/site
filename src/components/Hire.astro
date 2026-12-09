@@ -1,18 +1,22 @@
 ---
-import { hire, links } from '../data/site';
+import { data, ui, href, type Lang } from '../i18n';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const { hire, links } = data(lang);
+const t = ui[lang].hire;
 
 const rows = [
   { label: 'LinkedIn', text: 'linkedin.com/in/ianhudsonvieira', href: links.linkedin },
   { label: 'GitHub', text: 'github.com/ianhudsonai', href: links.github },
   { label: 'X', text: 'x.com/ianhudsonai', href: links.x },
 ];
-const subject = encodeURIComponent('Role at your company');
+const subject = encodeURIComponent(t.subject);
 ---
 
 <section id="hire" tabindex="-1" class="sec hire" aria-labelledby="hire-title">
   <div class="left">
-    <h2 id="hire-title" class="h-d" data-reveal>Hire me</h2>
-    <p class="lead say" data-reveal>{hire.where}, in one of these roles:</p>
+    <h2 id="hire-title" class="h-d" data-reveal>{t.title}</h2>
+    <p class="lead say" data-reveal>{hire.where}, {t.inRoles}</p>
     <ul class="roles" data-reveal>
       {hire.roles.map((r) => <li>{r}</li>)}
     </ul>
@@ -27,19 +31,25 @@ const subject = encodeURIComponent('Role at your company');
         ))
       }
       <div>
-        <dt>Time zone</dt>
+        <dt>{t.timezone}</dt>
         <dd>{hire.timezone}</dd>
       </div>
     </dl>
   </div>
 
   <div class="right">
-    <h3 class="sub" data-reveal>What I bring</h3>
+    <h3 class="sub" data-reveal>{t.bring}</h3>
     <ul class="bring">
-      {hire.bring.map((b) => <li data-reveal>{b}</li>)}
+      {
+        hire.bring.map((b) => (
+          <li data-reveal>
+            {b.text} <a class="proof" href={href(lang, b.href)}>{b.proof} <span aria-hidden="true">→</span></a>
+          </li>
+        ))
+      }
     </ul>
 
-    <h3 class="sub reach" data-reveal>Reach me</h3>
+    <h3 class="sub reach" data-reveal>{t.reach}</h3>
     <p data-reveal>
       <a class="btn mail" href={`mailto:${links.email}?subject=${subject}`}>{links.email} <span aria-hidden="true">→</span></a>
     </p>
@@ -78,6 +88,8 @@ const subject = encodeURIComponent('Role at your company');
   .bring { margin-top: 1rem; display: grid; gap: 0.25rem; }
   .bring { gap: 0.85rem; }
   .bring li { position: relative; padding-left: 1.4rem; max-width: 48ch; }
+  .proof { display: inline-block; margin-top: 0.2rem; color: var(--muted); font-size: var(--t-s); text-decoration: underline; text-underline-offset: 0.25em; }
+  .proof:hover, .proof:focus-visible { color: var(--accent); }
   .bring li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
   .reach { margin-top: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 1rem; }
   .mail { max-width: 100%; overflow-wrap: anywhere; }

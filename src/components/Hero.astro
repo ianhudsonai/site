@@ -1,5 +1,10 @@
 ---
-import { site, kiloFilm } from '../data/site';
+import { data, ui, href, type Lang } from '../i18n';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const { site, kiloFilm, links } = data(lang);
+const t = ui[lang];
+const subject = encodeURIComponent(ui[lang].hire.subject);
 ---
 
 <section id="top" class="hero" aria-labelledby="name">
@@ -8,12 +13,12 @@ import { site, kiloFilm } from '../data/site';
     <p class="lead intro">{site.intro}</p>
     <p class="seek" data-reveal>{site.seeking}</p>
     <dl class="facts" data-reveal>
-      <div><dt>Based in</dt><dd>São Paulo, UTC−3</dd></div>
-      <div><dt>Works in</dt><dd>Portuguese and English</dd></div>
+      <div><dt>{t.hero.basedIn}</dt><dd>{t.hero.basedVal}</dd></div>
+      <div><dt>{t.hero.worksIn}</dt><dd>{t.hero.worksVal}</dd></div>
     </dl>
     <p class="acts" data-reveal>
-      <a href="/kilo" class="btn">See how I ship Kilo <span aria-hidden="true">→</span></a>
-      <a href="#hire" class="tl">Hire me</a>
+      <a href={href(lang, '/kilo')} class="btn">{t.hero.cta} <span aria-hidden="true">→</span></a>
+      <a href={`mailto:${links.email}?subject=${subject}`} class="tl">{t.hero.email}</a>
     </p>
   </div>
 

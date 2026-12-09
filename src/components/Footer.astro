@@ -1,12 +1,16 @@
 ---
 import { site, links } from '../data/site';
+import { ui, href, type Lang } from '../i18n';
+
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+const t = ui[lang];
 const year = new Date().getFullYear();
 const nav = [
-  ['Home', '/'],
-  ['Kilo case study', '/kilo'],
-  ['Projects', '/#work'],
-  ['Hire me', '/#hire'],
-  ['Weigh a plate', '/taco'],
+  [t.footer.home, href(lang, '/')],
+  [t.nav.kilo, href(lang, '/kilo')],
+  [t.nav.work, href(lang, '/#work')],
+  [t.nav.hire, href(lang, '/#hire')],
+  [t.footer.plate, '/taco'],
 ];
 const elsewhere = [
   ['GitHub', links.github],
@@ -18,23 +22,23 @@ const elsewhere = [
 <footer class="foot">
   <div class="cols">
     <ul>
-      <li class="h">Pages</li>
+      <li class="h">{t.footer.pages}</li>
       {nav.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
     </ul>
     <ul>
-      <li class="h">Elsewhere</li>
+      <li class="h">{t.footer.elsewhere}</li>
       {elsewhere.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
     </ul>
     <ul>
-      <li class="h">For agents</li>
+      <li class="h">{t.footer.agents}</li>
       <li><a href="/resume.json">resume.json</a></li>
       <li><a href="/llms.txt">llms.txt</a></li>
       <li><a href="/resume.txt">resume.txt</a></li>
     </ul>
     <ul>
-      <li class="h">Reach</li>
+      <li class="h">{t.footer.reach}</li>
       <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
-      <li>In a terminal: curl {site.url.replace('https://', '')}</li>
+      <li>{t.footer.terminal} curl {site.url.replace('https://', '')}</li>
     </ul>
   </div>
 

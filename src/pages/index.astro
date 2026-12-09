@@ -1,26 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Quality from '../components/Quality.astro';
-import Projects from '../components/Projects.astro';
-import Hire from '../components/Hire.astro';
-import Footer from '../components/Footer.astro';
+import Home from '../views/Home.astro';
 ---
 
-<Base>
-  <a
-    href="#main"
-    class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
-  >
-    Skip to content
-  </a>
-  <Nav page="home" />
-  <main id="main">
-    <Hero />
-    <Quality />
-    <Projects />
-    <Hire />
-  </main>
-  <Footer />
-</Base>
+<Home lang="en" />

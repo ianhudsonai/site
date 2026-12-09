@@ -1,23 +1,31 @@
 ---
 import '../styles/global.css';
-import { site, links, projects } from '../data/site';
+import { site, links } from '../data/site';
+import { data, langs, htmlLang, ogLocale, href, type Lang } from '../i18n';
 import archivoUrl from '@fontsource/archivo-black/files/archivo-black-latin-400-normal.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
   description?: string;
+  lang?: Lang;
+  /** The page's path in its English form ('/', '/kilo'), when the page exists in every language. Adds hreflang links. */
+  alt?: string;
 }
 
-const { title = `${site.name}: ${site.role}`, description = site.description } = Astro.props;
+const { lang = 'en', alt } = Astro.props;
+const local = data(lang);
+const { title = `${site.name}: ${local.site.role}`, description = local.site.description } = Astro.props;
+const projects = local.projects;
 const canonical = new URL(Astro.url.pathname, site.url).href;
+const alternates = alt ? langs.map((l) => ({ hreflang: htmlLang[l], href: new URL(href(l, alt), site.url).href })) : [];
 const ogImage = new URL('/og.png', site.url).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: site.role,
-  description: site.description,
+  jobTitle: local.site.role,
+  description: local.site.description,
   url: site.url,
   email: `mailto:${links.email}`,
   sameAs: [links.github, links.linkedin, links.x],
@@ -26,7 +34,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,6 +42,8 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0b0c" />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+    {alt && <link rel="alternate" hreflang="x-default" href={new URL(alt, site.url).href} />}
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -41,6 +51,8 @@ const jsonLd = {
     <link rel="alternate" type="application/json" href="/resume.json" title="Resume (JSON)" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={ogLocale[lang]} />
+    {alt && <meta property="og:locale:alternate" content={ogLocale[lang === 'en' ? 'pt' : 'en']} />}
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

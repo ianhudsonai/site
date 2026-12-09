@@ -3,15 +3,15 @@
 export const site = {
   url: 'https://ianhudson.dev',
   name: 'Ian Hudson Vieira',
-  role: 'Bilingual builder seeking support, ops or QA',
+  role: 'Bilingual builder seeking support, QA or AI data work',
   tagline: 'I build Kilo with AI coding agents.',
   description:
     'Ian Hudson Vieira is a builder in São Paulo, Brazil. Kilo is an offline-first iPhone app for logging workouts and food. taco-br-mcp is an open-source MCP server for the TACO food table.',
   location: 'São Paulo, Brazil',
   timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
-  intro: 'I ship a real iPhone app with AI coding agents, and every change must pass checks first.',
-  seeking: 'Looking for a remote role in support, operations or QA.',
+  intro: 'I ship a real iPhone app with AI coding agents: 651 changes in 4 months, and every one had to pass 5 automatic checks first.',
+  seeking: 'Looking for a full-time remote role in support, QA or AI data quality.',
   about: [
     "I'm Ian, a builder in São Paulo.",
     'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazilians. It is pre-launch and the waitlist is open at kiloapp.com.br. I also published taco-br-mcp, an open-source MCP server for the TACO table. It is on npm and in the official MCP registry.',
@@ -21,27 +21,49 @@ export const site = {
   nowUpdated: 'Dec 2026',
   now: [
     'Getting Kilo ready for launch. The waitlist is open at kiloapp.com.br.',
-    'Looking for a remote role in support, operations or QA at a company outside Brazil.',
+    'Looking for a full-time remote role in support, QA or AI data quality at a company outside Brazil.',
     'Starting at FIAP in February 2027.',
   ],
-} as const;
+};
 
 /** The Hire me section. Only facts Ian has confirmed. */
 export const hire = {
-  roles: ['Customer or technical support', 'Operations', 'QA and testing'],
-  where: 'Remote, for a company outside Brazil',
+  roles: ['Technical or customer support', 'Support operations', 'QA and testing', 'AI data quality and evaluation'],
+  where: 'Remote and full time, for a company outside Brazil',
   languages: [
     { name: 'Portuguese', level: 'Native' },
     { name: 'English', level: 'Fluent. I spent my senior year of high school in Pennsylvania, USA, on an exchange (2024–25).' },
   ],
   timezone: 'São Paulo, UTC−3. Brazil has no daylight saving time, so it never shifts.',
+  // Each line needs a number or a link behind it. Evidence and counts: docs/portfolio-research.md.
   bring: [
-    'I turn a vague problem into a ticket with clear acceptance criteria.',
-    'I test on a real phone and write bug reports with the steps and the screen.',
-    'I keep checks that fail loudly, so the same mistake cannot ship twice.',
-    'I explain what changed in plain words, in Portuguese or English.',
+    {
+      text: 'Before work starts, I set what “done” means. 199 of Kilo’s 380 tickets have a written pass test.',
+      proof: 'See one ticket, step by step',
+      href: '/kilo#walk',
+    },
+    {
+      text: 'I test on my own iPhone. One evening of screen recordings became 10 bug reports, each with the moment it happens, a screenshot and a pass test.',
+      proof: 'The crash I caught on my phone',
+      href: '/kilo#bugs',
+    },
+    {
+      text: 'When a bug is fixed, I make sure it stays fixed: the sign-up crash got a test that fails the build if it comes back, and 5 automatic checks run on every change.',
+      proof: 'The 5 checks',
+      href: '/kilo#checks',
+    },
+    {
+      text: 'I check AI answers against the source. I scored 270 runs on three Claude models: 45 of 45 right with my tool, 31 to 39 without.',
+      proof: 'The scores and raw answers on GitHub',
+      href: 'https://github.com/ianhudsonai/taco-br-mcp#mini-evaluation',
+    },
+    {
+      text: 'I work in Portuguese and English. Kilo ships in both, and every screen change comes with screenshots in both, which I check.',
+      proof: 'The review rules',
+      href: '/kilo#checks',
+    },
   ],
-} as const;
+};
 
 export const links = {
   github: 'https://github.com/ianhudsonai',
@@ -55,7 +77,7 @@ export const kiloFilm = {
   href: '/kilo/kilo-film.mp4',
   poster: '/kilo/kilo-film-poster.webp',
   caption: 'Kilo product film, 45 seconds. Real screens of the app in Portuguese, with English captions. App and film directed by me, built by AI agents.',
-} as const;
+};
 
 export interface Project {
   name: string;

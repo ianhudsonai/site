@@ -1,21 +1,36 @@
 ---
+import { ui, href, type Lang } from '../i18n';
+
 interface Props {
   /** Which page the bar sits on, so the current link is marked and in-page links point home from elsewhere. */
   page?: 'home' | 'kilo';
+  lang?: Lang;
 }
-const { page = 'home' } = Astro.props;
-const home = page === 'home' ? '' : '/';
+const { page = 'home', lang = 'en' } = Astro.props;
+const t = ui[lang];
+const homePath = href(lang, '/');
+const home = page === 'home' ? '' : homePath;
 const items = [
-  { href: '/kilo', label: 'Kilo case study', current: page === 'kilo' },
-  { href: `${home}#work`, label: 'Projects', current: false },
-  { href: `${home}#hire`, label: 'Hire me', current: false },
+  { href: href(lang, '/kilo'), label: t.nav.kilo, short: t.nav.kiloShort, current: page === 'kilo' },
+  { href: `${home}#work`, label: t.nav.work, current: false },
+  { href: `${home}#hire`, label: t.nav.hire, current: false },
 ];
+// The language switch goes to the same page in the other language.
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const switchHref = href(other, page === 'kilo' ? '/kilo' : '/');
 ---
 
 <header class="nav">
-  <a href="/" class="mark" aria-label="Ian Hudson Vieira, home"><span class="long">Ian Hudson Vieira</span><span class="short" aria-hidden="true">IHV</span></a>
-  <nav aria-label="Main">
-    {items.map((i) => <a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a>)}
+  <a href={homePath} class="mark" aria-label={t.nav.home}><span class="long">Ian Hudson Vieira</span><span class="short" aria-hidden="true">IHV</span></a>
+  <nav aria-label={t.nav.main}>
+    {
+      items.map((i) => (
+        <a href={i.href} aria-current={i.current ? 'page' : undefined}>
+          {i.short ? <><span class="long">{i.label}</span><span class="short">{i.short}</span></> : i.label}
+        </a>
+      ))
+    }
+    <a class="lang" href={switchHref} hreflang={other === 'pt' ? 'pt-BR' : 'en'} lang={other === 'pt' ? 'pt-BR' : 'en'} aria-label={t.switchAria}><span class="long">{t.switchLabel}</span><span class="short" aria-hidden="true">{t.switchShort}</span></a>
   </nav>
 </header>
 
@@ -44,6 +59,7 @@ const items = [
   a:hover, a[aria-current='page'] { color: var(--accent); text-decoration-line: underline; }
   .mark { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
   .short { display: none; }
+  .lang { color: var(--muted); }
   nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
   @media (max-width: 640px) {
     .short { display: inline; }
