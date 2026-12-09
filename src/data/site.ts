@@ -43,7 +43,7 @@ export const hire = {
       href: '/kilo#walk',
     },
     {
-      text: 'I test on my own iPhone. One evening of screen recordings became 10 bug reports, each with the moment it happens, a screenshot and a pass test.',
+      text: 'I test on my own iPhone. One evening of screen recordings became 10 bug reports, each with the moment it happens and a pass test.',
       proof: 'The crash I caught on my phone',
       href: '/kilo#bugs',
     },

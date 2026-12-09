@@ -6,8 +6,8 @@ export const countedOn = '9 de dezembro de 2026';
 export const stats: Stat[] = [
   {
     value: '651',
-    label: 'mudanças aprovadas em 4 meses',
-    source: 'Pull requests aprovados no GitHub do Kilo, de 10 de agosto a 9 de dezembro de 2026.',
+    label: 'mudanças incorporadas em 4 meses',
+    source: 'Pull requests incorporados (merged) no GitHub do Kilo, de 10 de agosto a 9 de dezembro de 2026.',
   },
   {
     value: '679',

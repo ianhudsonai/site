@@ -18,7 +18,9 @@ const local = data(lang);
 const { title = `${site.name}: ${local.site.role}`, description = local.site.description } = Astro.props;
 const projects = local.projects;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const alternates = alt ? langs.map((l) => ({ hreflang: htmlLang[l], href: new URL(href(l, alt), site.url).href })) : [];
+// Built pages live at /kilo/ and /pt/kilo/, so the alternates end in a slash like the canonical and the sitemap.
+const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
+const alternates = alt ? langs.map((l) => ({ hreflang: htmlLang[l], href: new URL(slash(href(l, alt)), site.url).href })) : [];
 const ogImage = new URL('/og.png', site.url).href;
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -43,7 +45,7 @@ const jsonLd = {
     <meta name="theme-color" content="#0b0b0c" />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
-    {alt && <link rel="alternate" hreflang="x-default" href={new URL(alt, site.url).href} />}
+    {alt && <link rel="alternate" hreflang="x-default" href={new URL(slash(alt), site.url).href} />}
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

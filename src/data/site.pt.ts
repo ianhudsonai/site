@@ -30,7 +30,7 @@ export const hire: typeof en.hire = {
       href: '/kilo#walk',
     },
     {
-      text: 'Eu testo no meu próprio iPhone. Uma noite de gravações de tela virou 10 relatórios de bug, cada um com o momento exato, um print e o teste que diz quando está resolvido.',
+      text: 'Eu testo no meu próprio iPhone. Uma noite de gravações de tela virou 10 relatórios de bug, cada um com o momento exato e o teste que diz quando está resolvido.',
       proof: 'O crash que eu peguei no celular',
       href: '/kilo#bugs',
     },
