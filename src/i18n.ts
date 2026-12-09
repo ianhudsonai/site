@@ -1,0 +1,216 @@
+// Languages: English at /, Brazilian Portuguese at /pt/. English is the default and the x-default.
+// Data (facts, numbers) lives in src/data/*.ts and *.pt.ts; the words around it live in `ui` below.
+import * as siteEn from './data/site';
+import * as sitePt from './data/site.pt';
+import * as kiloEn from './data/kilo';
+import * as kiloPt from './data/kilo.pt';
+
+export type Lang = 'en' | 'pt';
+export const langs: Lang[] = ['en', 'pt'];
+export const htmlLang: Record<Lang, string> = { en: 'en', pt: 'pt-BR' };
+export const ogLocale: Record<Lang, string> = { en: 'en_US', pt: 'pt_BR' };
+
+/** The same page in `lang`. Paths are given in their English form ('/', '/kilo', '/kilo#walk'). External links pass through. */
+export function href(lang: Lang, path: string): string {
+  if (lang === 'en' || !path.startsWith('/')) return path;
+  // Only the home page and the case study have a Portuguese version.
+  const [base, hash = ''] = path.split('#');
+  const tail = hash ? `#${hash}` : '';
+  if (base === '/') return `/pt/${tail}`;
+  if (base === '/kilo') return `/pt/kilo${tail}`;
+  return path;
+}
+
+export function data(lang: Lang) {
+  const s = lang === 'pt' ? sitePt : siteEn;
+  const k = lang === 'pt' ? kiloPt : kiloEn;
+  return {
+    site: s.site,
+    hire: s.hire,
+    kiloFilm: s.kiloFilm,
+    projects: s.projects,
+    links: siteEn.links,
+    stats: k.stats,
+    gate: k.gate,
+    checks: k.checks,
+    walk: k.walk,
+    bugs: k.bugs,
+    countedOn: k.countedOn,
+  };
+}
+
+const en = {
+  skip: 'Skip to content',
+  switchLabel: 'Português',
+  switchShort: 'PT',
+  switchAria: 'Ler em português',
+  nav: { main: 'Main', home: 'Ian Hudson Vieira, home', kilo: 'Kilo case study', kiloShort: 'Kilo', work: 'Projects', hire: 'Hire me' },
+  hero: {
+    meta: 'São Paulo (UTC−3) · PT & EN',
+    cta: 'How I ship Kilo',
+    rolesLabel: 'Open roles',
+  },
+  quality: {
+    title: 'Checking is the job now.',
+    lead: 'AI agents write Kilo’s code. I set the spec, checks, and final call.',
+    gate: 'How a change gets in',
+    bugs: 'Two real bugs, caught before launch',
+    more: 'Read the full case study',
+  },
+  projects: {
+    title: 'Projects',
+    kiloKind: 'Pre-launch iPhone app',
+    tacoKind: 'Open-source MCP server',
+    howShip: 'How I ship it',
+    waitlist: 'Waitlist:',
+    altFood: 'Kilo’s food log for one day, in Portuguese: 1,437 kcal left, protein, carbs and fat against targets, then breakfast and lunch',
+    altWorkout: 'Kilo’s workout screen, in Portuguese: Treino A with bench press sets of 60 kg for 10 reps',
+    altTaco: 'The Weigh a plate demo: sliders for rice, beans and chicken in grams, and a card adding the plate up to 459 kcal from the TACO table',
+  },
+  hire: {
+    title: 'Hire me',
+    timezone: 'Time zone',
+    bring: 'What I bring',
+    reach: 'Reach me',
+    subject: 'Role at your company',
+  },
+  footer: {
+    pages: 'Pages',
+    home: 'Home',
+    plate: 'Weigh a plate',
+    elsewhere: 'Elsewhere',
+    agents: 'For agents',
+    reach: 'Reach',
+    terminal: 'In a terminal:',
+  },
+  kilo: {
+    title: 'Kilo: how I ship with AI agents',
+    description:
+      'How Ian Hudson Vieira builds Kilo, a pre-launch iPhone app, with AI coding agents: the review rules, five automatic checks, two real bugs caught before launch, and verified numbers.',
+    intro: 'Offline-first iPhone app for workouts and food in Brazil. Agents write the code; I own the spec, checks, and sign-off.',
+    facts: [
+      ['Status', 'Pre-launch (waitlist open)'],
+      ['Stack', 'Expo & React Native'],
+      ['My role', 'Spec, review, QA'],
+      ['Since', 'July 2026'],
+    ],
+    problem: 'The problem',
+    problemLead: 'Agents write code — and bugs — fast. The job moved from writing code to checking it.',
+    problemPoints: [
+      'Uses Brazil’s TACO food table; ships in Portuguese and English.',
+      'Wrong calories or untranslated text is a real bug, even with green tests.',
+      'Every change needs second-agent review, 5 CI checks, and my eye on UI diffs.',
+    ],
+    altSearch: 'Kilo food search in Portuguese, from the product film: “iogurte natural” typed in, one result from the TACO, 87 kcal for a 170 g pot',
+    walk: 'Follow one fix through the process',
+    walkSay: 'Real fix from Oct 2026: sign-up reminders crash. Pick a step.',
+    walkLegend: 'Steps of the fix',
+    checks: 'The checks every change has to pass',
+    checksCaption: 'The five automatic checks',
+    checkCol: 'Check',
+    doesCol: 'What it does',
+    rulesTitle: 'The rules around them',
+    bugs: 'Two real bugs, caught before launch',
+    nums: 'The numbers, and where they come from',
+    counted: (d: string) => `Counted ${d} on Kilo’s private repo; numbers update weekly.`,
+    next: 'I can do this for your team',
+    nextLead: 'Same habits for support, QA, and AI ops: find it, log it, verify it, keep it fixed.',
+    email: 'Email me',
+    rolesLink: 'Roles & links',
+    lookingFor: 'Roles',
+    lookingVal: 'Full-time remote: Support, QA, AI ops & data',
+    languages: 'Languages',
+    languagesVal: 'Portuguese (native), English (fluent)',
+    timezone: 'Time zone',
+  },
+};
+
+export type UI = typeof en;
+
+const pt: UI = {
+  skip: 'Pular para o conteúdo',
+  switchLabel: 'English',
+  switchShort: 'EN',
+  switchAria: 'Read in English',
+  nav: { main: 'Principal', home: 'Ian Hudson Vieira, início', kilo: 'Estudo de caso do Kilo', kiloShort: 'Kilo', work: 'Projetos', hire: 'Contato' },
+  hero: {
+    meta: 'São Paulo (UTC−3) · PT e EN',
+    cta: 'Como faço o Kilo',
+    rolesLabel: 'Áreas de interesse',
+  },
+  quality: {
+    title: 'Agora o trabalho é conferir.',
+    lead: 'Agentes escrevem o código do Kilo. Eu defino o escopo, as checagens e a aprovação.',
+    gate: 'Como uma mudança entra',
+    bugs: 'Dois bugs reais, pegos antes do lançamento',
+    more: 'Leia o estudo de caso',
+  },
+  projects: {
+    title: 'Projetos',
+    kiloKind: 'App de iPhone · pré-lançamento',
+    tacoKind: 'Servidor MCP open source',
+    howShip: 'Como eu faço',
+    waitlist: 'Lista:',
+    altFood: 'Registro de alimentação de um dia no Kilo: faltam 1.437 kcal, proteína, carboidrato e gordura contra as metas, depois café da manhã e almoço',
+    altWorkout: 'Tela de treino do Kilo: Treino A com séries de supino de 60 kg por 10 repetições',
+    altTaco: 'A demo Monte um prato: controles de arroz, feijão e frango em gramas e um cartão que soma o prato em 459 kcal pela Tabela TACO',
+  },
+  hire: {
+    title: 'Me contrate',
+    timezone: 'Fuso horário',
+    bring: 'O que eu trago',
+    reach: 'Fale comigo',
+    subject: 'Vaga na sua empresa',
+  },
+  footer: {
+    pages: 'Páginas',
+    home: 'Início',
+    plate: 'Monte um prato (EN)',
+    elsewhere: 'Em outros lugares',
+    agents: 'Para agentes',
+    reach: 'Contato',
+    terminal: 'No terminal:',
+  },
+  kilo: {
+    title: 'Kilo: como eu construo com agentes de IA',
+    description:
+      'Como Ian Hudson Vieira constrói o Kilo, um app de iPhone em pré-lançamento, com agentes de IA: regras de revisão, cinco checagens automáticas, dois bugs reais e números verificados.',
+    intro: 'App de iPhone offline para treinos e alimentação no Brasil. Agentes escrevem o código; eu defino escopo, checagens e aprovação.',
+    facts: [
+      ['Status', 'Pré-lançamento (lista aberta)'],
+      ['Stack', 'Expo e React Native'],
+      ['Minha parte', 'Escopo, revisão, QA'],
+      ['Desde', 'Julho de 2026'],
+    ],
+    problem: 'O problema',
+    problemLead: 'Agentes escrevem código — e bugs — rápido. O trabalho passou a ser conferir.',
+    problemPoints: [
+      'Usa a Tabela TACO; sai em português e inglês.',
+      'Caloria errada ou texto sem traduzir é bug real, mesmo com testes verdes.',
+      'Toda mudança passa por outro agente, 5 checagens de CI e meu olhar nas telas.',
+    ],
+    altSearch: 'Busca de alimentos do Kilo, do filme: “iogurte natural” digitado, um resultado da TACO, 87 kcal num pote de 170 g',
+    walk: 'Acompanhe uma correção pelo processo',
+    walkSay: 'Correção real de out/2026: crash nos lembretes do cadastro. Escolha uma etapa.',
+    walkLegend: 'Etapas da correção',
+    checks: 'As checagens que toda mudança precisa passar',
+    checksCaption: 'As cinco checagens automáticas',
+    checkCol: 'Checagem',
+    doesCol: 'O que faz',
+    rulesTitle: 'Regras em volta delas',
+    bugs: 'Dois bugs reais, pegos antes do lançamento',
+    nums: 'Os números, e de onde eles vêm',
+    counted: (d: string) => `Contados em ${d} no repositório privado do Kilo; atualizam toda semana.`,
+    next: 'Posso fazer isso no seu time',
+    nextLead: 'Os mesmos hábitos para suporte, QA e IA: achar, registrar, conferir e impedir volta.',
+    email: 'Mande um e-mail',
+    rolesLink: 'Áreas e links',
+    lookingFor: 'Áreas',
+    lookingVal: 'Remoto, tempo integral: Suporte, QA, operações e dados de IA',
+    languages: 'Idiomas',
+    languagesVal: 'Português (nativo), inglês (fluente)',
+    timezone: 'Fuso horário',
+  },
+};
+
+export const ui: Record<Lang, UI> = { en, pt };
