@@ -6,7 +6,7 @@ import { site } from '../data/site';
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-const { links, kiloFilm, hire, stats, checks, walk, bugs, countedOn } = data(lang);
+const { links, kiloFilm, hire, stats, gate, checks, walk, bugs, countedOn } = data(lang);
 const u = ui[lang];
 const t = u.kilo;
 const p = u.projects;
@@ -50,8 +50,9 @@ const p = u.projects;
       <div class="cols">
         <div class="txt">
           <p class="lead" data-reveal>{t.problemLead}</p>
-          <p data-reveal>{t.problemP1}</p>
-          <p data-reveal>{t.problemP2}</p>
+          <ul class="pts" data-reveal>
+            {t.problemPoints.map((pt) => <li>{pt}</li>)}
+          </ul>
         </div>
         <div class="shots" data-reveal>
           <img src="/kilo/alimentacao-dia.webp" width="780" height="1688" alt={p.altFood} loading="lazy" />
@@ -105,7 +106,7 @@ const p = u.projects;
         <div class="rules" data-reveal>
           <h3>{t.rulesTitle}</h3>
           <ul>
-            {t.rules.map((r) => <li>{r}</li>)}
+            {gate.map((r) => <li>{r}</li>)}
           </ul>
         </div>
       </div>
@@ -181,8 +182,9 @@ const p = u.projects;
   .film figcaption { margin-top: 0.75rem; max-width: 70ch; }
 
   .cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
-  .txt p + p { margin-top: 1rem; }
-  .txt .lead + p { margin-top: 1.75rem; }
+  .txt .pts { margin-top: 1.5rem; display: grid; gap: 0.85rem; max-width: 52ch; }
+  .txt .pts li { padding-left: 1.25rem; position: relative; }
+  .txt .pts li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; background: var(--accent); }
   .shots { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); padding: clamp(1.25rem, 2.5vw, 2rem); background: var(--surface); }
   .shots img { width: 100%; height: clamp(16rem, 30vw, 26rem); object-fit: cover; object-position: top; }
   .shots .wide { grid-column: 1 / -1; height: auto; }

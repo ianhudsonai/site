@@ -14,33 +14,33 @@ export interface Stat {
 export const stats: Stat[] = [
   {
     value: '651',
-    label: 'changes merged in 4 months',
-    source: 'Merged pull requests on Kilo’s GitHub, 10 August to 9 December 2026.',
+    label: 'changes merged (4 mo)',
+    source: 'Kilo PRs, 10 Aug–9 Dec 2026.',
   },
   {
     value: '679',
     label: 'test files',
-    source: 'Test files on Kilo’s main branch, counted on 9 December 2026.',
+    source: 'Main branch, 9 Dec 2026.',
   },
   {
     value: '5',
-    label: 'automatic checks on every change',
-    source: 'The five jobs in Kilo’s CI workflow on GitHub Actions.',
+    label: 'automatic CI checks',
+    source: 'GitHub Actions, every change.',
   },
   {
     value: '3',
-    label: 'review rounds by default, then it stops for a rethink',
-    source: 'The review rule in Kilo’s instructions for its coding agents.',
+    label: 'review rounds by default',
+    source: 'Then stops for a rethink.',
   },
 ];
 
 /** How a change gets in, in order. */
 export const gate: string[] = [
-  'Today every change is reviewed by a different agent than the one that built it.',
-  'Three rounds of fixes by default. If problems are still open, it stops and comes back to me or the planning agent.',
-  'Five automatic checks have to pass. One is the full test suite, another scans for leaked passwords and keys.',
-  'Screen changes come with simulator screenshots in Portuguese and English, light and dark mode. I look at those myself.',
-  'When a mistake shows up twice, it becomes a test. Some checks count old problems and only let that number go down.',
+  'Different agent reviews every build.',
+  '3 fix rounds by default, then stops.',
+  '5 automatic CI checks on every change.',
+  'I review PT/EN, light/dark screen shots.',
+  'Repeat bugs become build-failing tests.',
 ];
 
 export interface Check {
@@ -49,11 +49,11 @@ export interface Check {
 }
 
 export const checks: Check[] = [
-  { name: 'Tests', does: 'Runs the full test suite, then checks the map of the code, that outside tools are pinned to exact versions and that no agent instruction hides text.' },
-  { name: 'iPhone build', does: 'Builds the iPhone bundle, checks which code it pulls in and how much of it runs before the home screen opens.' },
-  { name: 'Release scan', does: 'Builds the release bundle the way the App Store gets it and scans it for secrets and source maps.' },
-  { name: 'Database proofs', does: 'Starts a real PostgreSQL 16 database and runs the proofs that the data rules hold.' },
-  { name: 'Secret scan', does: 'Scans every change for leaked passwords and keys.' },
+  { name: 'Tests', does: 'Full suite, code map, pinned versions, hidden-text scan.' },
+  { name: 'iPhone build', does: 'Exports iPhone bundle; checks imports & startup load.' },
+  { name: 'Release scan', does: 'App Store bundle scanned for secrets & source maps.' },
+  { name: 'Database proofs', does: 'Real PostgreSQL 16 verifying data rules.' },
+  { name: 'Secret scan', does: 'Scans every change for leaked keys & passwords.' },
 ];
 
 export interface Step {
@@ -67,45 +67,45 @@ export interface Step {
 export const walk: Step[] = [
   {
     id: 'report',
-    label: 'I found it',
-    title: 'The app crashed on my test iPhone',
-    body: 'In October, build 13 crashed at the reminders step of sign-up, right when I tapped to finish. I sent the crash screen with the report.',
+    label: 'Found',
+    title: 'Crash on my test iPhone',
+    body: 'Build 13 crashed on sign-up reminders at finish. Filed with crash screen.',
   },
   {
     id: 'ticket',
     label: 'Ticket',
-    title: 'What “fixed” has to mean',
-    body: 'The report became an issue with acceptance criteria: sign-up must never crash there, and if saving reminders fails, the screen must say so and offer to try again.',
+    title: 'Pass criteria set',
+    body: 'Never crash on sign-up; if saving reminders fails, show error + retry.',
   },
   {
     id: 'build',
-    label: 'Agent builds',
-    title: 'An agent found the cause',
-    body: 'The reminders code loaded the whole of React Native in a way that also woke up an old notifications part. On iPhone that part throws, and the crash took the app down before any error handling could run. The fix loads only the two pieces it needs.',
+    label: 'Built',
+    title: 'Root cause fixed',
+    body: 'Broad React Native import woke an old iPhone notifications module that throws. Scoped to needed imports.',
   },
   {
     id: 'review',
-    label: 'Second agent reviews',
-    title: 'Reviewed by agents that did not write it',
-    body: 'Two separate reviews: one against the coding standards, one against the ticket. The fixes they asked for went in before the checks ran.',
+    label: 'Reviewed',
+    title: 'Two independent reviews',
+    body: 'Non-author agents checked code standards and ticket fit before CI.',
   },
   {
     id: 'checks',
-    label: 'Checks pass',
-    title: 'Every check green',
-    body: 'The full suite passed, 6,426 app tests among them, plus the type check and an exported iPhone bundle with its import graph checked.',
+    label: 'CI green',
+    title: 'All checks passed',
+    body: '6,426 app tests, type check, and iPhone bundle import graph passed.',
   },
   {
     id: 'guard',
-    label: 'Guard test',
-    title: 'It cannot come back quietly',
-    body: 'A new test fails the build if any file loads React Native that way again. The same bug was also on the data export screen and was fixed in the same change.',
+    label: 'Guarded',
+    title: 'Blocked from returning',
+    body: 'New guard test fails build on that import. Same bug fixed on data export.',
   },
   {
     id: 'me',
-    label: 'I approve',
-    title: 'I read it, then it ships',
-    body: 'I reviewed the change before it merged on 21 October. The next build came with a phone checklist: 20 runs through sign-up with every reminder on.',
+    label: 'Approved',
+    title: 'Merged & re-tested',
+    body: 'Merged 21 Oct. Verified next build with 20 sign-up runs, all reminders on.',
   },
 ];
 
@@ -120,22 +120,22 @@ export interface Bug {
 
 export const bugs: Bug[] = [
   {
-    title: 'Sign-up crashed at the reminders step',
-    when: 'October 2026',
+    title: 'Sign-up crash at reminders',
+    when: 'Oct 2026',
     before: 'Crash',
     after: 'Fixed',
     cause:
-      'Loading React Native the slow way woke up an old notifications part that throws on iPhone. I caught it on my own test iPhone, before launch.',
-    guard: 'A test now fails the build if that kind of code comes back.',
+      'Broad React Native import woke an old notifications module that throws on iPhone. Caught on my test phone.',
+    guard: 'Guard test now fails the build if that import returns.',
   },
   {
-    title: 'One food froze search for 10 seconds',
-    when: 'October 2026',
+    title: '10-second search freeze',
+    when: 'Oct 2026',
     before: '10 s',
     after: '1 ms',
     cause:
-      'Kilo searches a food database that anyone can edit. One product listed its serving size as a 100,000-digit number, and reading it took longer the longer it was. Search froze for about 10 seconds for anyone who got that product.',
+      'A 100,000-digit serving size in an editable food database stalled search for ~10 s.',
     guard:
-      'The same product now loads in about a millisecond. A test compares the old and new reading on about 33,000 serving texts, and speed tests fail if it ever slows down again.',
+      'Now ~1 ms, checked on ~33,000 serving texts with speed tests.',
   },
 ];

@@ -16,7 +16,7 @@ const subject = encodeURIComponent(t.subject);
 <section id="hire" tabindex="-1" class="sec hire" aria-labelledby="hire-title">
   <div class="left">
     <h2 id="hire-title" class="h-d" data-reveal>{t.title}</h2>
-    <p class="lead say" data-reveal>{hire.where}, {t.inRoles}</p>
+    <p class="lead say" data-reveal>{hire.where}</p>
     <ul class="roles" data-reveal>
       {hire.roles.map((r) => <li>{r}</li>)}
     </ul>
@@ -43,7 +43,9 @@ const subject = encodeURIComponent(t.subject);
       {
         hire.bring.map((b) => (
           <li data-reveal>
-            {b.text} <a class="proof" href={href(lang, b.href)}>{b.proof} <span aria-hidden="true">→</span></a>
+            <strong class="bh">{b.head}</strong>
+            <span class="bt">{b.text}</span>{' '}
+            <a class="proof" href={href(lang, b.href)}>{b.proof} <span aria-hidden="true">→</span></a>
           </li>
         ))
       }
@@ -72,26 +74,38 @@ const subject = encodeURIComponent(t.subject);
 <style>
   .hire {
     display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     gap: clamp(2.5rem, 6vw, 6rem);
     padding-bottom: clamp(5rem, 10vw, 9rem);
   }
-  .say { margin-top: 1.75rem; max-width: 26ch; }
-  .roles { margin-top: 1.25rem; display: grid; gap: 0.25rem; }
-  .roles li { font-family: var(--font-display); font-size: var(--t-h); line-height: 1.05; letter-spacing: -0.025em; }
-  .facts { margin-top: clamp(2.5rem, 4vw, 3.5rem); display: grid; gap: 1.25rem; max-width: 40rem; }
-  .facts dt { font-weight: 700; }
-  .facts dd { margin-top: 0.15rem; }
+  .say { margin-top: 1.25rem; max-width: 28ch; }
+  .roles {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .roles li {
+    padding: 0.4rem 0.85rem;
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .facts { margin-top: clamp(2rem, 3.5vw, 3rem); display: grid; gap: 1rem; max-width: 40rem; }
+  .facts dt { font-size: var(--t-s); color: var(--muted); }
+  .facts dd { font-weight: 600; margin-top: 0.1rem; }
 
-  .right { padding-top: 0.75rem; }
+  .right { padding-top: 0.5rem; }
   .sub { font-size: var(--t-b); font-weight: 700; }
-  .bring { margin-top: 1rem; display: grid; gap: 0.25rem; }
-  .bring { gap: 0.85rem; }
-  .bring li { position: relative; padding-left: 1.4rem; max-width: 48ch; }
-  .proof { display: inline-block; margin-top: 0.2rem; color: var(--muted); font-size: var(--t-s); text-decoration: underline; text-underline-offset: 0.25em; }
+  .bring { margin-top: 1rem; display: grid; gap: 1rem; }
+  .bring li { position: relative; padding-left: 1.35rem; max-width: 54ch; }
+  .bring li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 0.45rem; background: var(--accent); }
+  .bh { display: block; font-weight: 700; color: var(--fg); line-height: 1.3; }
+  .bt { color: var(--muted); font-size: 1rem; }
+  .proof { display: inline-block; color: var(--fg); font-size: var(--t-s); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.25em; }
   .proof:hover, .proof:focus-visible { color: var(--accent); }
-  .bring li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
-  .reach { margin-top: clamp(2.5rem, 4vw, 3.5rem); margin-bottom: 1rem; }
+  .reach { margin-top: clamp(2.25rem, 4vw, 3rem); margin-bottom: 1rem; }
   .mail { max-width: 100%; overflow-wrap: anywhere; }
 
   .rows { margin-top: 1rem; }
@@ -100,7 +114,7 @@ const subject = encodeURIComponent(t.subject);
     grid-template-columns: 6rem minmax(0, 1fr) auto;
     gap: 1rem;
     align-items: baseline;
-    padding: 0.9rem 0;
+    padding: 0.85rem 0;
     transition: color 0.2s, padding 0.3s var(--ease-zine);
   }
   .rows a:hover, .rows a:focus-visible { color: var(--accent); padding-left: 0.5rem; }

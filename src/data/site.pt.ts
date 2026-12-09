@@ -4,49 +4,54 @@ import * as en from './site';
 
 export const site: typeof en.site = {
   ...en.site,
-  role: 'Builder bilíngue em busca de vaga em suporte, QA ou qualidade de dados para IA',
+  role: 'Builder bilíngue em busca de vaga remota em suporte, QA ou operações de IA',
   tagline: 'Eu construo o Kilo com agentes de IA.',
   description:
     'Ian Hudson Vieira é builder em São Paulo. O Kilo é um app de iPhone offline para registrar treinos e alimentação. O taco-br-mcp é um servidor MCP open source da Tabela TACO.',
   location: 'São Paulo, Brasil',
   timezone: 'UTC−3, horário de São Paulo, o ano todo',
   languages: 'Português, inglês',
-  intro: 'Eu construo um app de iPhone de verdade com agentes de IA: 651 mudanças em 4 meses, e cada uma só entrou depois de passar por 5 checagens automáticas.',
-  seeking: 'Procuro uma vaga remota, em tempo integral, em suporte, QA ou qualidade de dados para IA.',
+  intro: 'Construo um app de iPhone com agentes de IA — 651 mudanças em 4 meses, todas com 5 checagens automáticas.',
+  seeking: 'Remoto, tempo integral',
 };
 
 export const hire: typeof en.hire = {
-  roles: ['Suporte técnico ou ao cliente', 'Operações de suporte', 'QA e testes', 'Qualidade e avaliação de dados para IA'],
-  where: 'Remoto e em tempo integral, para uma empresa de fora do Brasil',
+  roles: ['Suporte', 'Ops de suporte', 'QA e testes', 'Ops e dados de IA'],
+  where: 'Remoto, tempo integral, fora do Brasil',
   languages: [
     { name: 'Português', level: 'Nativo' },
-    { name: 'Inglês', level: 'Fluente. Fiz o último ano do ensino médio na Pensilvânia, nos EUA, em intercâmbio (2024–25).' },
+    { name: 'Inglês', level: 'Fluente (intercâmbio EUA, 2024–25)' },
   ],
-  timezone: 'São Paulo, UTC−3. O Brasil não tem horário de verão, então o fuso nunca muda.',
+  timezone: 'São Paulo, UTC−3 (sem horário de verão)',
   bring: [
     {
-      text: 'Antes de começar, eu defino o que é “pronto”. 199 dos 380 tickets do Kilo têm um teste de aceite por escrito.',
-      proof: 'Veja um ticket, passo a passo',
+      head: 'Critérios claros',
+      text: '199/380 tickets do Kilo têm teste de aceite por escrito.',
+      proof: 'Ticket',
       href: '/kilo#walk',
     },
     {
-      text: 'Eu testo no meu próprio iPhone. Uma noite de gravações de tela virou 10 relatórios de bug, cada um com o momento exato e o teste que diz quando está resolvido.',
-      proof: 'O crash que eu peguei no celular',
+      head: 'Bugs no iPhone',
+      text: '10 bugs com horário exato em uma noite, cada um com teste de aceite.',
+      proof: 'Crash',
       href: '/kilo#bugs',
     },
     {
-      text: 'Quando um bug é corrigido, eu garanto que ele não volta: o crash do cadastro ganhou um teste que quebra o build se ele reaparecer, e 5 checagens automáticas rodam em toda mudança.',
-      proof: 'As 5 checagens',
+      head: 'Travas de regressão',
+      text: '5 checagens por mudança; crashes corrigidos viram testes no build.',
+      proof: 'Checagens',
       href: '/kilo#checks',
     },
     {
-      text: 'Eu confiro respostas de IA contra a fonte. Avaliei 270 execuções em três modelos Claude: 45 de 45 certas com a minha ferramenta, de 31 a 39 sem ela.',
-      proof: 'As notas e as respostas no GitHub (em inglês)',
+      head: 'Avaliação de IA',
+      text: '270 execuções em 3 Claude: 45/45 com minha ferramenta vs 31–39.',
+      proof: 'GitHub (EN)',
       href: 'https://github.com/ianhudsonai/taco-br-mcp#mini-evaluation',
     },
     {
-      text: 'Trabalho em português e inglês. O Kilo sai nas duas línguas, e toda mudança de tela vem com prints nas duas, que eu mesmo confiro.',
-      proof: 'As regras de revisão',
+      head: 'QA bilíngue',
+      text: 'Kilo sai em PT e EN; confiro telas nos dois idiomas.',
+      proof: 'Regras',
       href: '/kilo#checks',
     },
   ],
@@ -55,24 +60,24 @@ export const hire: typeof en.hire = {
 export const kiloFilm: typeof en.kiloFilm = {
   ...en.kiloFilm,
   label: 'Filme do Kilo',
-  caption: 'Filme do Kilo, 45 segundos. Telas reais do app em português, com legendas em inglês. App e filme dirigidos por mim, construídos por agentes de IA.',
+  caption: 'Filme de 45 s — telas reais do Kilo. Dirigido por mim, feito por IA.',
 };
 
 export const projects: en.Project[] = [
   {
     ...en.projects[0],
     status: 'Pré-lançamento',
-    summary: 'Um app de iPhone offline para registrar treinos e alimentação, feito para brasileiros. Em pré-lançamento, lista de espera aberta.',
+    summary: 'App offline de treino e alimentação para o Brasil. Lista de espera aberta.',
   },
   {
     ...en.projects[1],
     status: 'Open source',
     summary:
-      'Um servidor MCP open source que dá aos assistentes de IA a TACO, a Tabela Brasileira de Composição de Alimentos. Está no npm e no registro oficial de MCP. O Claude Sonnet 5.5 acertou 45 de 45 com o servidor e 32 de 45 sem ele, em 90 execuções.',
+      'Tabela TACO como servidor MCP (npm e registro MCP). Claude Sonnet 5.5: 45/45 com ele vs 32/45 sem (90 execuções).',
     links: [
       { label: 'GitHub', href: 'https://github.com/ianhudsonai/taco-br-mcp' },
       { label: 'npm', href: 'https://www.npmjs.com/package/taco-br-mcp' },
-      { label: 'Monte um prato (em inglês)', href: '/taco' },
+      { label: 'Monte um prato (EN)', href: '/taco' },
     ],
   },
 ];
