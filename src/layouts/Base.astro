@@ -31,7 +31,12 @@ const jsonLd = {
   url: site.url,
   email: `mailto:${links.email}`,
   sameAs: [links.github, links.linkedin, links.x],
-  owns: projects.map((p) => ({ '@type': 'SoftwareApplication', name: p.name, description: p.summary, url: p.href })),
+  owns: projects.map((p) => ({
+    '@type': 'SoftwareApplication',
+    name: p.name,
+    description: p.summary,
+    url: p.href.startsWith('/') ? new URL(p.href, site.url).href : p.href,
+  })),
 };
 ---
 

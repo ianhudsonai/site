@@ -14,7 +14,12 @@ export const GET: APIRoute = () =>
         summary: site.description,
         about: site.about,
         links: { github: links.github, linkedin: links.linkedin, x: links.x, email: links.email },
-        projects: projects.map(({ name, status, summary, href }) => ({ name, status, summary, url: href })),
+        projects: projects.map(({ name, status, summary, href }) => ({
+          name,
+          status,
+          summary,
+          url: href.startsWith('/') ? site.url + href : href,
+        })),
         now: { updated: site.nowUpdated, lines: site.now },
       },
       null,

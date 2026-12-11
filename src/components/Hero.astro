@@ -2,86 +2,397 @@
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-const { site, hire, kiloFilm, links } = data(lang);
+const { site, hire, links } = data(lang);
 const t = ui[lang];
-const subject = encodeURIComponent(ui[lang].hire.subject);
+const subject = encodeURIComponent(t.hire.subject);
 ---
 
-<section id="top" class="hero" aria-labelledby="name">
-  <div class="copy">
-    <h1 id="name" class="h-d">Ian Hudson Vieira</h1>
-    <p class="lead intro">{site.intro}</p>
-    <p class="roles" aria-label={t.hero.rolesLabel}>
-      <span class="tag">{site.seeking}</span>
-      <span>{hire.roles.join(' · ')}</span>
+<section id="top" class="hero-stage" data-parallax-stage aria-labelledby="name">
+  <!-- Depth 0 (0.15x): Clean-plate studio backdrop with ruler wall -->
+  <div class="depth-plane plane-bg" data-parallax="0.15" aria-hidden="true">
+    <img
+      src="/hero/layer-bg.webp"
+      alt=""
+      width="1920"
+      height="1080"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- Top telemetry bar -->
+  <div class="hero-top">
+    <p class="top-id">
+      <span class="tick" aria-hidden="true"></span>
+      <span>{t.hero.eyebrow}</span>
     </p>
-    <p class="note meta">{t.hero.meta}</p>
-    <p class="acts">
-      <a href={href(lang, '/kilo')} class="btn">{t.hero.cta} <span aria-hidden="true">→</span></a>
-      <a href={`mailto:${links.email}?subject=${subject}`} class="tl mail">{links.email}</a>
+    <p class="top-status">
+      <span class="pulse" aria-hidden="true"></span>
+      <span>{site.seeking} · {t.hero.meta}</span>
     </p>
   </div>
 
-  <figure class="film" data-reveal>
-    <video
-      src={kiloFilm.href}
-      poster={kiloFilm.poster}
-      aria-label={kiloFilm.label}
-      width="1280"
-      height="720"
-      controls
-      preload="none"
-      playsinline
-    >
-      <a href={kiloFilm.href}>{kiloFilm.label}</a>
-    </video>
-    <figcaption class="note">{kiloFilm.caption}</figcaption>
-  </figure>
+  <!-- Depth 1 (0.60x): Interleaved editorial typography seated behind the foreground monolith -->
+  <div class="hero-type-wrap" data-parallax="0.6">
+    <h1 id="name" class="hero-wordmark">
+      <span class="word-a">IAN</span><span class="word-gap" aria-hidden="true"> </span><span class="word-b">HUDSON</span>
+      <span class="sr-only"> Vieira</span>
+    </h1>
+  </div>
+
+  <!-- Studio ground ambient occlusion beneath cutout hardware layers -->
+  <div class="ground-ao" aria-hidden="true"></div>
+
+  <!-- Depth 2 (1.00x): Pixel-aligned transparent RGBA vertical anodized monolith -->
+  <div class="depth-plane plane-subject" data-parallax="1.0" aria-hidden="true">
+    <img
+      src="/hero/layer-subject.webp"
+      alt=""
+      width="1920"
+      height="1080"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- Depth 3 (1.30x): Pixel-aligned transparent RGBA foreground calibration dial -->
+  <div class="depth-plane plane-fg" data-parallax="1.3" aria-hidden="true">
+    <img
+      src="/hero/layer-fg.webp"
+      alt={t.hero.sceneAlt}
+      width="1920"
+      height="1080"
+      loading="eager"
+      decoding="sync"
+      fetchpriority="high"
+    />
+  </div>
+
+  <!-- Bottom obsidian scrim pins and masks lower hardware edges cleanly into #0b0b0c -->
+  <div class="plinth-mask" aria-hidden="true"></div>
+
+  <!-- Foreground editorial dock -->
+  <div class="hero-dock">
+    <div class="dock-left">
+      <p class="dock-intro">{site.intro}</p>
+      <p class="dock-roles" aria-label={t.hero.rolesLabel}>
+        <span class="role-tag">{site.seeking}</span>
+        <span class="role-list">{hire.roles.join(' · ')}</span>
+      </p>
+    </div>
+
+    <div class="dock-right">
+      <div class="dock-actions">
+        <a href={href(lang, '/kilo')} class="btn">
+          {t.hero.cta} <span aria-hidden="true">→</span>
+        </a>
+        <a href="#work" class="btn btn-ghost">
+          {t.hero.workCta} <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+      <a href={`mailto:${links.email}?subject=${subject}`} class="tl dock-mail">
+        {links.email}
+      </a>
+    </div>
+  </div>
 </section>
 
 <style>
-  .hero {
+  .hero-stage {
+    position: relative;
+    min-height: clamp(660px, calc(100svh - 3.5rem), 920px);
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(2rem, 4vw, 4rem);
-    align-items: center;
-    min-height: calc(100svh - 3.25rem);
-    padding: clamp(1.5rem, 4vw, 3.5rem) var(--m) clamp(2.5rem, 5vw, 4rem);
+    grid-template-rows: auto 1fr auto;
+    overflow: clip;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    isolation: isolate;
   }
-  h1 { max-width: 9ch; }
-  .intro { margin-top: 1.25rem; max-width: 32ch; }
-  .roles {
+
+  /* Pixel-aligned 2.5D depth planes */
+  .depth-plane {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .depth-plane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 74%;
+    display: block;
+    user-select: none;
+  }
+
+  /* Overscan clean-plate background so 0.15x lag never exposes a top or bottom seam */
+  .plane-bg {
+    z-index: 1;
+    inset: -16% -2% -16% -2%;
+  }
+  .plane-bg img {
+    object-position: center 62%;
+  }
+
+  /* Interleaved editorial typography seated behind the anodized monolith */
+  .hero-type-wrap {
+    grid-row: 2;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: clamp(5.5rem, 15.5vh, 10.25rem) var(--m) 0;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .hero-wordmark {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.6rem, 12.2vw, 11.4rem);
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--fg);
+    text-shadow:
+      0 18px 50px rgba(0, 0, 0, 0.72),
+      0 2px 10px rgba(0, 0, 0, 0.55);
+    white-space: nowrap;
+    user-select: text;
+    pointer-events: auto;
+  }
+
+  /* Ambient ground shadow beneath hardware layers */
+  .ground-ao {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 8%;
+    width: min(64vw, 760px);
+    height: 120px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 74%);
+    pointer-events: none;
+  }
+
+  /* Subject monolith (1.0x) with real cast shadow */
+  .plane-subject {
+    z-index: 3;
+  }
+  .plane-subject img {
+    filter:
+      drop-shadow(0 28px 40px rgba(0, 0, 0, 0.88))
+      drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
+  }
+
+  /* Foreground calibration dial (1.3x) with crisp studio drop shadow */
+  .plane-fg {
+    z-index: 4;
+  }
+  .plane-fg img {
+    filter:
+      drop-shadow(0 24px 32px rgba(0, 0, 0, 0.94))
+      drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+  }
+
+  /* Bottom obsidian scrim masks the lower edge cleanly while keeping the yellow dial razor sharp */
+  .plinth-mask {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 36%;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      #0b0b0c 0%,
+      #0b0b0c 14%,
+      rgba(11, 11, 12, 0.86) 34%,
+      rgba(11, 11, 12, 0.22) 66%,
+      transparent 100%
+    );
+  }
+
+  /* Top telemetry strip */
+  .hero-top {
+    grid-row: 1;
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.15rem var(--m) 0;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .top-id, .top-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .tick {
+    width: 0.5rem;
+    height: 2px;
+    background: var(--accent);
+  }
+  .pulse {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px rgba(243, 212, 56, 0.16);
+  }
+
+  /* Foreground bottom masthead dock */
+  .hero-dock {
+    grid-row: 3;
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+    align-items: end;
+    padding: 0 var(--m) clamp(1.75rem, 3.4vw, 2.75rem);
+  }
+
+  .dock-intro {
+    font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+    color: var(--fg);
+    max-width: 44ch;
+  }
+
+  .dock-roles {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 0.7rem;
-    margin-top: 1.1rem;
+    gap: 0.45rem 0.75rem;
+    margin-top: 0.85rem;
     font-size: var(--t-s);
-    font-weight: 600;
-    color: var(--fg);
   }
-  .tag {
+  .role-tag {
     display: inline-block;
-    padding: 0.15rem 0.55rem;
-    background: var(--surface);
-    border-left: 3px solid var(--accent);
-    font-weight: 700;
+    padding: 0.18rem 0.6rem;
+    background: rgba(243, 212, 56, 0.12);
+    border: 1px solid rgba(243, 212, 56, 0.35);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
     white-space: nowrap;
   }
-  .meta { margin-top: 0.65rem; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.5rem; }
-  .mail { font-size: 1rem; overflow-wrap: anywhere; }
+  .role-list {
+    color: var(--muted);
+    font-weight: 500;
+  }
 
-  /* The one lit thing in the room: the film, the brightest object on the first screen. */
-  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--surface); }
-  .film figcaption { margin-top: 0.65rem; max-width: 60ch; }
+  .dock-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.55rem;
+  }
+  .dock-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.75rem;
+  }
+  .dock-mail {
+    font-size: 0.9375rem;
+    color: var(--fg);
+    min-height: 2.25rem;
+  }
 
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; gap: 1.5rem; min-height: 0; padding-top: 1rem; }
-    .intro { max-width: 32ch; margin-top: 0.9rem; font-size: 1.2rem; }
-    .roles { margin-top: 0.85rem; }
-    .acts { margin-top: 1.1rem; }
-    .film { margin-left: calc(-1 * var(--m)); margin-right: calc(-1 * var(--m)); }
-    .film figcaption { padding: 0 var(--m); }
+  /* Responsive tablet & mobile framing */
+  @media (max-width: 960px) {
+    .hero-dock {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+    .dock-right {
+      align-items: flex-start;
+    }
+    .dock-actions {
+      justify-content: flex-start;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero-stage {
+      min-height: calc(100svh - 3.4rem);
+    }
+    .depth-plane img {
+      object-position: 53% 62%;
+    }
+    .plane-bg img {
+      object-position: 53% 56%;
+    }
+    .hero-top {
+      padding-top: 0.85rem;
+      gap: 0.3rem 0.75rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+    }
+    .top-status {
+      white-space: nowrap;
+    }
+    .hero-type-wrap {
+      padding-top: clamp(3.6rem, 10.5vh, 5.5rem);
+    }
+    .hero-wordmark {
+      font-size: clamp(3.35rem, 18vw, 4.9rem);
+      line-height: 0.86;
+      white-space: normal;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .word-gap { display: none; }
+    .plinth-mask {
+      height: 54%;
+      background: linear-gradient(
+        to top,
+        #0b0b0c 0%,
+        #0b0b0c 26%,
+        rgba(11, 11, 12, 0.92) 48%,
+        rgba(11, 11, 12, 0.45) 74%,
+        transparent 100%
+      );
+    }
+    .dock-intro {
+      font-size: 1.0625rem;
+    }
+    .dock-actions {
+      width: 100%;
+    }
+    .dock-actions .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .depth-plane, .hero-type-wrap {
+      will-change: auto;
+      transform: none !important;
+    }
   }
 </style>
