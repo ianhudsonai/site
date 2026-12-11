@@ -79,8 +79,14 @@ const en = {
       { step: '03', name: 'Review & QA', detail: 'Second-agent check, 5 CI gates, video QA' },
       { step: '04', name: 'Ian Sign-Off', detail: 'Final screen, copy & ship call' },
     ],
-    altFood: 'Kilo’s food log for one day, in Portuguese: 1,437 kcal left, protein, carbs and fat against targets, then breakfast and lunch',
-    altWorkout: 'Kilo’s workout screen, in Portuguese: Treino A with bench press sets of 60 kg for 10 reps',
+    altFood: 'Kilo Today screen in dark mode: 970 kcal left on the yellow tick-ruler gauge, 48 of 115 g protein, 4,383 of 8,000 steps, Day 1 Upper workout card, and 65.2 kg weight trend',
+    altWorkout: 'Kilo live workout screen in dark mode: active 25:01 session timer, exercise switcher chips, Barbell Hip Thrust target of 5 to 9 reps at RIR 0 to 2, and quick Set and Warm-up buttons',
+    altRest: 'Kilo iOS Lock Screen Live Activity in dark mode: rest countdown at 2:14 with Kilo gorilla badge, yellow progress bar, and Next: Cable Overhead Triceps Extension, set 1',
+    kiloScreens: [
+      { code: '01', label: 'Today · Tick-ruler calories & trend' },
+      { code: '02', label: 'Live workout · Sets & RIR' },
+      { code: '03', label: 'iOS Lock Screen · Rest timer' },
+    ],
     altTaco: 'The Weigh a plate demo: sliders for rice, beans and chicken in grams, and a card adding the plate up to 459 kcal from the TACO table',
   },
   hire: {
@@ -185,8 +191,14 @@ const pt: UI = {
       { step: '03', name: 'Revisão e QA', detail: 'Outro agente revisa, 5 travas de CI e QA visual' },
       { step: '04', name: 'Aprovação do Ian', detail: 'Decisão final em tela, texto e publicação' },
     ],
-    altFood: 'Registro de alimentação de um dia no Kilo: faltam 1.437 kcal, proteína, carboidrato e gordura contra as metas, depois café da manhã e almoço',
-    altWorkout: 'Tela de treino do Kilo: Treino A com séries de supino de 60 kg por 10 repetições',
+    altFood: 'Tela Hoje do Kilo em modo escuro: 970 kcal restantes na régua amarela, 48 de 115 g de proteína, 4.383 de 8.000 passos, cartão Dia 1 Superior e tendência de peso 65,2 kg',
+    altWorkout: 'Tela de treino ao vivo do Kilo em modo escuro: cronômetro 22:02, Panturrilha em Pé com sugestões de 90 kg e 107,5 kg por 5 repetições, seletor Última vez e Sugestão',
+    altRest: 'Live Activity de descanso do Kilo na tela bloqueada do iPhone em modo escuro: contagem em 0:58 com ícone do gorila, barra amarela e A seguir: Rosca Direta com Barra W, série 1',
+    kiloScreens: [
+      { code: '01', label: 'Hoje · Régua de calorias e tendência' },
+      { code: '02', label: 'Treino ao vivo · Séries e RIR' },
+      { code: '03', label: 'Tela bloqueada · Descanso ao vivo' },
+    ],
     altTaco: 'A demo Monte um prato: controles de arroz, feijão e frango em gramas e um cartão que soma o prato em 459 kcal pela Tabela TACO',
   },
   hire: {

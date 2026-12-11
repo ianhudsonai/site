@@ -5,6 +5,11 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
 const { projects, kiloFilm } = data(lang);
 const [kilo, taco, ops] = projects;
 const t = ui[lang].projects;
+const kiloShots = [
+  { src: `/kilo/today-${lang}.webp`, alt: t.altFood, ...t.kiloScreens[0] },
+  { src: `/kilo/workout-${lang}.webp`, alt: t.altWorkout, ...t.kiloScreens[1] },
+  { src: `/kilo/rest-timer-${lang}.webp`, alt: t.altRest, ...t.kiloScreens[2] },
+];
 ---
 
 <section id="work" tabindex="-1" class="sec work" aria-labelledby="work-title">
@@ -58,12 +63,19 @@ const t = ui[lang].projects;
     </div>
 
     <div class="kilo-screens">
-      <div class="screen-box">
-        <img src="/kilo/alimentacao-dia.webp" width="780" height="1688" alt={t.altFood} loading="lazy" />
-      </div>
-      <div class="screen-box">
-        <img src="/kilo/treino-aceitar-sugestao.webp" width="780" height="1688" alt={t.altWorkout} loading="lazy" />
-      </div>
+      {
+        kiloShots.map((shot) => (
+          <figure class="phone-card">
+            <div class="phone-bezel">
+              <img src={shot.src} width="780" height="1696" alt={shot.alt} loading="lazy" />
+            </div>
+            <figcaption class="phone-cap">
+              <span class="phone-code">{shot.code}</span>
+              <span>{shot.label}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
     </div>
   </article>
 
@@ -266,27 +278,63 @@ const t = ui[lang].projects;
 
   .kilo-screens {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(1rem, 2vw, 1.5rem);
-    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 2rem);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
     border-top: 1px solid var(--border);
+    align-items: start;
   }
-  .screen-box {
-    background: var(--bg);
+  .phone-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(243, 212, 56, 0.05), transparent 62%),
+      var(--bg);
     border: 1px solid var(--border);
-    padding: clamp(0.75rem, 1.5vw, 1.25rem);
+    padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 2vw, 1.5rem) clamp(0.85rem, 1.5vw, 1.15rem);
+    transition: border-color 0.3s var(--ease-zine), transform 0.35s var(--ease-zine);
+  }
+  .phone-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+  .phone-bezel {
+    width: 100%;
+    max-width: 268px;
+    border-radius: 26px;
+    padding: 6px;
+    background: #1b1b1e;
+    border: 1px solid rgba(237, 235, 231, 0.14);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
     overflow: hidden;
   }
-  .screen-box img {
+  .phone-bezel img {
     width: 100%;
-    height: clamp(14rem, 24vw, 22rem);
-    object-fit: cover;
-    object-position: top;
+    height: auto;
+    aspect-ratio: 780 / 1696;
+    border-radius: 20px;
     display: block;
-    transition: transform 0.55s var(--ease-zine);
+    background: #0b0b0c;
   }
-  .screen-box:hover img {
-    transform: scale(1.025);
+  .phone-cap {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.35;
+  }
+  .phone-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
   }
 
   /* Secondary 2-card row */
@@ -390,12 +438,12 @@ const t = ui[lang].projects;
     }
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .kilo-screens {
       grid-template-columns: 1fr;
     }
-    .screen-box img {
-      height: 16rem;
+    .phone-bezel {
+      max-width: 248px;
     }
     .ops-visual {
       aspect-ratio: auto;
@@ -406,7 +454,7 @@ const t = ui[lang].projects;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card-sub:hover { transform: none; }
-    .screen-box:hover img, .card-sub:hover .media-box img { transform: none; }
+    .card-sub:hover, .phone-card:hover { transform: none; }
+    .card-sub:hover .media-box img { transform: none; }
   }
 </style>
