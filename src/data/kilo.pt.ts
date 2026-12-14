@@ -10,9 +10,9 @@ export const stats: Stat[] = [
     source: 'PRs (merged), 10 ago–9 dez 2026.',
   },
   {
-    value: '679',
-    label: 'arquivos de teste',
-    source: 'Branch principal, 9 dez 2026.',
+    value: '8.000+',
+    label: 'testes automáticos',
+    source: 'Em 679 arquivos de teste na branch principal, 9 dez 2026.',
   },
   {
     value: '5',

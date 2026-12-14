@@ -18,9 +18,9 @@ export const stats: Stat[] = [
     source: 'Kilo PRs, 10 Aug–9 Dec 2026.',
   },
   {
-    value: '679',
-    label: 'test files',
-    source: 'Main branch, 9 Dec 2026.',
+    value: '8,000+',
+    label: 'automated tests',
+    source: 'Across 679 test files on main, 9 Dec 2026.',
   },
   {
     value: '5',

@@ -57,7 +57,15 @@ const elsewhere = [
     background: var(--fg);
     color: var(--bg);
   }
-  .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--m); font-size: var(--t-b); }
+  .cols {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--m);
+    font-size: var(--t-b);
+  }
   .cols li { padding: 0.15rem 0; overflow-wrap: anywhere; }
   .cols .h { font-weight: 800; }
   .cols a { display: inline-flex; min-height: 1.75rem; align-items: center; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }

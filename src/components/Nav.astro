@@ -11,59 +11,119 @@ const t = ui[lang];
 const homePath = href(lang, '/');
 const home = page === 'home' ? '' : homePath;
 const items = [
-  { href: href(lang, '/kilo'), label: t.nav.kilo, short: t.nav.kiloShort, current: page === 'kilo' },
   { href: `${home}#work`, label: t.nav.work, current: false },
+  { href: href(lang, '/kilo'), label: t.nav.kilo, short: t.nav.kiloShort, current: page === 'kilo' },
   { href: `${home}#hire`, label: t.nav.hire, current: false },
 ];
-// The language switch goes to the same page in the other language.
 const other: Lang = lang === 'en' ? 'pt' : 'en';
 const switchHref = href(other, page === 'kilo' ? '/kilo' : '/');
 ---
 
-<header class="nav">
-  <a href={homePath} class="mark" aria-label={t.nav.home}><span class="long">Ian Hudson Vieira</span><span class="short" aria-hidden="true">IHV</span></a>
-  <nav aria-label={t.nav.main}>
-    {
-      items.map((i) => (
-        <a href={i.href} aria-current={i.current ? 'page' : undefined}>
-          {i.short ? <><span class="long">{i.label}</span><span class="short">{i.short}</span></> : i.label}
-        </a>
-      ))
-    }
-    <a class="lang" href={switchHref} hreflang={other === 'pt' ? 'pt-BR' : 'en'} lang={other === 'pt' ? 'pt-BR' : 'en'} aria-label={t.switchAria}><span class="long">{t.switchLabel}</span><span class="short" aria-hidden="true">{t.switchShort}</span></a>
-  </nav>
+<header class="nav-wrap">
+  <div class="nav">
+    <a href={homePath} class="mark" aria-label={t.nav.home}>
+      <span class="sq" aria-hidden="true"></span>
+      <span class="long">Ian Hudson Vieira</span>
+      <span class="short" aria-hidden="true">IHV</span>
+    </a>
+    <nav aria-label={t.nav.main}>
+      {
+        items.map((i) => (
+          <a href={i.href} aria-current={i.current ? 'page' : undefined}>
+            {i.short ? <><span class="long">{i.label}</span><span class="short">{i.short}</span></> : i.label}
+          </a>
+        ))
+      }
+      <a
+        class="lang"
+        href={switchHref}
+        hreflang={other === 'pt' ? 'pt-BR' : 'en'}
+        lang={other === 'pt' ? 'pt-BR' : 'en'}
+        aria-label={t.switchAria}
+      >
+        <span class="long">{t.switchLabel}</span>
+        <span class="short" aria-hidden="true">{t.switchShort}</span>
+      </a>
+    </nav>
+  </div>
 </header>
 
 <style>
-  .nav {
+  .nav-wrap {
     position: sticky;
     top: 0;
     z-index: 40;
+    background: rgba(11, 11, 12, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    max-width: 1440px;
+    margin-inline: auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 1rem;
-    padding: 0.25rem var(--m);
-    background: var(--bg);
+    padding: 0.35rem var(--m);
   }
   a {
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;
     font-weight: 600;
-    font-size: 1rem;
-    text-underline-offset: 0.4em;
+    font-size: 0.9375rem;
+    text-underline-offset: 0.42em;
     text-decoration-thickness: 2px;
-    transition: color 0.2s;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
   }
-  a:hover, a[aria-current='page'] { color: var(--accent); text-decoration-line: underline; }
-  .mark { font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  a:hover, a[aria-current='page'] {
+    color: var(--accent);
+    text-decoration-line: underline;
+  }
+  .mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+  .mark:hover { text-decoration-line: none; }
+  .sq {
+    width: 0.55rem;
+    height: 0.55rem;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
   .short { display: none; }
-  .lang { color: var(--muted); }
-  nav { display: flex; gap: clamp(1rem, 2.4vw, 2.25rem); }
+  .lang {
+    min-height: 2.15rem;
+    padding: 0 0.7rem;
+    margin-left: 0.25rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border: 1px solid var(--border-strong);
+    background: rgba(20, 20, 22, 0.7);
+  }
+  .lang:hover, .lang:focus-visible {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+    text-decoration-line: none;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.9rem, 2.2vw, 2rem);
+  }
   @media (max-width: 640px) {
     .short { display: inline; }
     .long { display: none; }
-    a { font-size: 0.9375rem; }
+    a { font-size: 0.875rem; }
+    nav { gap: 0.85rem; }
   }
 </style>
