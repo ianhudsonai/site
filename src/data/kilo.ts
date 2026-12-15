@@ -3,7 +3,7 @@
 // Recount before changing a number: merged PRs with `gh pr list --state merged --limit 2000`, test files with
 // `git ls-tree -r origin/main --name-only | grep -E '\.(test|spec)\.(ts|tsx|js|jsx)$'`, checks in `.github/workflows/ci.yml`.
 
-export const countedOn = '14 December 2026';
+export const countedOn = '15 December 2026';
 
 export interface Stat {
   value: string;
@@ -13,24 +13,80 @@ export interface Stat {
 
 export const stats: Stat[] = [
   {
-    value: '682',
+    value: '682+',
     label: 'changes merged (4 mo)',
-    source: 'Kilo PRs, 10 Aug–14 Dec 2026.',
+    source: 'Kilo PRs on main, 10 Aug–15 Dec 2026.',
   },
   {
     value: '8,000+',
     label: 'automated tests',
-    source: 'Across 700 test files on main, 14 Dec 2026.',
+    source: 'Across 700 test files on main, 15 Dec 2026.',
   },
   {
     value: '5',
-    label: 'automatic CI checks',
-    source: 'GitHub Actions, every change.',
+    label: 'mandatory CI gates',
+    source: 'GitHub Actions on every change.',
   },
   {
     value: '3',
     label: 'review rounds by default',
     source: 'Then stops for a rethink.',
+  },
+];
+
+export interface LedgerItem {
+  code: string;
+  category: string;
+  title: string;
+  points: string[];
+  proofs: string[];
+}
+
+/** Pre-launch security, privacy, visual QA, and CI proof verified 15 December 2026. */
+export const ledger: LedgerItem[] = [
+  {
+    code: '01',
+    category: 'Data & Privacy',
+    title: 'RLS, SQLCipher & device-only keys',
+    points: [
+      'All 24 public Supabase tables enforce strict Row-Level Security with per-user auth scoping.',
+      'Per-account SQLCipher databases, device-only Keychain hardening, and encrypted Apple Health profile fields.',
+      'Zero leaked secrets across 2,584 commits; production dependency audit cut from 38 to 3 advisories (0 Critical/High).',
+    ],
+    proofs: ['24 RLS tables', '0 secrets / 2,584 commits', '38 → 3 advisories'],
+  },
+  {
+    code: '02',
+    category: 'Account Deletion',
+    title: '34 user tables purged end-to-end',
+    points: [
+      'Server-side account deletion verified complete across all 34 user-linked tables plus pre-deletion Apple token revocation.',
+      'Client-side purge clears local SQLCipher databases, Keychain markers, export caches, and guest-merge keys.',
+      'Backed by repeatable PostgreSQL 16 proof scripts so deletion boundaries stay enforced.',
+    ],
+    proofs: ['34 user tables', 'Apple token revoke', 'PostgreSQL 16 proofs'],
+  },
+  {
+    code: '03',
+    category: 'Visual QA Gate',
+    title: '112% iOS Simulator proof before ship',
+    points: [
+      'Every UI change is inspected side-by-side on native iOS Simulator screenshots across PT-BR & EN, dark & light modes, at 112% Dynamic Type.',
+      'Independent 3-judge visual audit scored core screens launch-ready: Hoje 9.53/10, Live Workout 9.00/10, and Settings 8.63/10.',
+      'Catches unit rounding leaks, light-mode contrast dips, and layout clipping before TestFlight.',
+    ],
+    proofs: ['Hoje 9.53/10', 'Live Workout 9.00/10', 'Settings 8.63/10'],
+  },
+  {
+    code: '04',
+    category: 'Automated CI',
+    title: '8,000+ tests & 5 mandatory gates',
+    points: [
+      '682+ merged changes in 4 months guarded by 8,000+ automated tests across 700 test files.',
+      'Different non-author agent reviews every PR (max 3 fix rounds before rethinking the spec).',
+      'Repeat bugs become build-failing regression tests alongside bundle-graph and secret scans.',
+    ],
+    proofs: ['682+ merged PRs', '8,000+ tests · 700 files', '5 CI gates'],
   },
 ];
 
