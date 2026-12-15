@@ -17,12 +17,12 @@ npm run preview  # serve the production build
 - `src/data/kilo.ts`: the Kilo numbers (each with where and when it was counted), the checks, the two bugs and the one-fix walk-through. Recount the numbers before changing them; the commands are at the top of the file.
 - `src/views/Home.astro`: the home page, composed from `src/components/` (Nav, Hero, Quality, Projects, Hire, Footer). `src/views/Kilo.astro`: the case study. The files in `src/pages/` only pick the language.
 - Languages: English at `/` and `/kilo` (the default), Brazilian Portuguese at `/pt/` and `/pt/kilo`. The words around the data live in `src/i18n.ts`; the Portuguese facts in `src/data/site.pt.ts` and `src/data/kilo.pt.ts`. When you change a fact or number in `site.ts` or `kilo.ts`, change the `.pt.ts` file too. `/taco` and the text files for agents stay English.
-- `docs/portfolio-research.md`: how the site compares with other portfolios, what recruiters ask for, and the evidence behind each "What I bring" line. `src/layouts/Base.astro`: head, SEO, Open Graph tags and JSON-LD.
+- `src/layouts/Base.astro`: head, SEO, Open Graph tags and JSON-LD.
 - `src/styles/global.css`: design tokens (`:root` variables), grain, the button and link styles and the shared section and heading classes. A second skin can override the variables with `html[data-theme='...']` and reuse the same markup.
 - `src/scripts/motion.ts`: scroll reveals and the footer rise (GSAP). Native scrolling is left alone. It only runs when the visitor has not asked for reduced motion; otherwise the page is fully static.
 - `public/`: favicon, `og.png`, `robots.txt`. The sitemap is generated at build time.
 - `scripts/og.html` + `npm run og`: regenerate `public/og.png` (needs Playwright with Chromium).
-- `vercel.json`: serves the plain-text résumé at `/` when the user agent is curl, Wget or HTTPie. Everyone else gets the page. Try it after deploying with `curl https://ianhudson.dev`.
+- `vercel.json`: sets HTTP security headers on all routes and serves the plain-text résumé at `/` when the user agent is curl, Wget or HTTPie. Everyone else gets the page. Try it after deploying with `curl https://ianhudson.dev`.
 
 ## CV PDF
 

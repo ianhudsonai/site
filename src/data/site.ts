@@ -36,7 +36,7 @@ export const hire = {
   ],
   education: 'Colégio A. Einstein coursework + US senior exchange · Enrolled at FIAP (AI Management, online, Feb 2027)',
   timezone: 'São Paulo, UTC−3 (no DST)',
-  // Each line has a number or link behind it. Evidence: docs/portfolio-research.md.
+  // Each line has a number or link behind it.
   bring: [
     {
       head: 'Clear specs',
