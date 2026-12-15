@@ -6,16 +6,16 @@ export const site = {
   role: 'Bilingual builder seeking remote support, QA or AI ops work',
   tagline: 'I build Kilo with AI coding agents.',
   description:
-    'Ian Hudson Vieira is a solo builder in São Paulo, Brazil. Kilo is an offline-first iPhone workout and food app with 8,000+ automated tests. taco-br-mcp is an open-source MCP server for Brazil’s TACO food table.',
+    'Ian Hudson Vieira is a solo builder in São Paulo, Brazil. Kilo is an offline-first iPhone workout and food app with 8,000+ automated tests. Brazilian Soccer Tactical Playbook is a 3D sports computer-vision tracking engine. taco-br-mcp is an open-source MCP server for Brazil’s TACO food table.',
   location: 'São Paulo, Brazil',
   timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
   intro:
-    'I build Kilo with AI agents — 651 merged changes in 4 months, 8,000+ automated tests, and 5 automatic checks on every change.',
+    'I build Kilo with AI agents — 682 merged changes in 4 months, 8,000+ automated tests, and 5 automatic checks on every change.',
   seeking: 'Full-time remote',
   about: [
     "I'm Ian, a solo builder in São Paulo.",
-    'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazil. It is pre-launch with the waitlist open at kiloapp.com.br. I also published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP registry.',
+    'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazil. It is pre-launch with the waitlist open at kiloapp.com.br. I also built Brazilian Soccer Tactical Playbook, an open-source 3D sports vision tracking engine, and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP registry.',
     'AI agents write the code and help produce daily short-form content. I set the specs, build the quality gates, run iPhone QA, and make every final call. Completed Colégio A. Einstein coursework and a US senior exchange year at Cowanesque Valley High School (PA); enrolled at FIAP (AI Management, online) starting February 2027.',
   ],
   nowUpdated: 'Dec 2026',
@@ -85,8 +85,15 @@ export const kiloFilm = {
   caption: '45 s product film — real Kilo iOS simulator screens. Directed by me, built by AI agents.',
 };
 
+export const soccerDemo = {
+  label: 'Brazilian Soccer Tactical Playbook — Copa do Brasil 2026 Final split-screen demo',
+  href: '/work/soccer-playbook.mp4',
+  poster: '/work/soccer-playbook-poster.webp',
+  caption: 'Copa do Brasil 2026 Final — Palmeiras 2–1 Grêmio (12.8 s, 1080p). Split-screen TV feed + live 2D FIFA 105×68 m tactical board.',
+};
+
 export interface Project {
-  id: 'kilo' | 'taco' | 'ops';
+  id: 'kilo' | 'soccer' | 'taco' | 'ops';
   name: string;
   kind: string;
   status: string;
@@ -106,10 +113,33 @@ export const projects: Project[] = [
     status: 'Pre-launch',
     summary:
       'Offline-first workout and food tracker built for Brazil. Custom TACO lookup, interactive iOS Simulator QA, and strict regression gates.',
-    metrics: ['8,000+ automated tests', '651 merged changes', 'Offline-first iOS', 'PT-BR + EN'],
+    metrics: ['8,000+ automated tests', '682 merged changes', 'Offline-first iOS', 'PT-BR + EN'],
     href: 'https://kiloapp.com.br',
     cta: 'kiloapp.com.br',
     links: [{ label: 'kiloapp.com.br', href: 'https://kiloapp.com.br' }, kiloFilm],
+  },
+  {
+    id: 'soccer',
+    name: 'Brazilian Soccer Tactical Playbook',
+    kind: 'Computer vision · 3D sports tracking',
+    status: 'Open-source',
+    summary:
+      'Turns a 12.8s Copa do Brasil 2026 Final broadcast clip (Palmeiras 2–1 Grêmio) into a split-screen 2D tactical tracking engine with Fixed Stadium Tripod 3D calibration, FIFA Law 11 VAR offside projection, sprint telemetry, and real-time Gaussian Pitch Control.',
+    metrics: [
+      'Copa do Brasil Final · 12.8s 1080p',
+      'YOLO11m + ByteTrack',
+      'PnLCalib 4-DOF Fixed Tripod',
+      'FIFA Law 11 3D VAR Offside',
+      'Gaussian Pitch Control',
+      '9/9 unit tests',
+    ],
+    href: 'https://github.com/ianhudsonai/soccer-playbook',
+    cta: 'GitHub',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ianhudsonai/soccer-playbook' },
+      { label: 'Architecture guide', href: 'https://github.com/ianhudsonai/soccer-playbook/blob/main/GUIDE.md' },
+      { label: 'Colab notebook', href: 'https://github.com/ianhudsonai/soccer-playbook/blob/main/soccer_playbook_colab.ipynb' },
+    ],
   },
   {
     id: 'taco',

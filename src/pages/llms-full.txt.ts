@@ -33,7 +33,7 @@ ${bugs.map((b) => `- ${b.title} (${b.when}). ${b.cause} ${b.guard}`).join('\n')}
 
 ## Projects
 
-${projects.map((p) => `### ${p.name} (${p.status})\n\n${p.summary}\n\n${p.links.map((l) => `- ${l.label}: ${l.href.startsWith('/') ? site.url + l.href : l.href}`).join('\n')}`).join('\n\n')}
+${projects.map((p) => `### ${p.name} (${p.status})\n\n${p.summary}\n\nHighlights: ${p.metrics.join(' · ')}\n\n${p.links.map((l) => `- ${l.label}: ${l.href.startsWith('/') ? site.url + l.href : l.href}`).join('\n')}`).join('\n\n')}
 
 ## Now (updated ${site.nowUpdated})
 

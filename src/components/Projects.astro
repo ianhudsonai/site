@@ -2,8 +2,8 @@
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-const { projects, kiloFilm } = data(lang);
-const [kilo, taco, ops] = projects;
+const { projects, kiloFilm, soccerDemo } = data(lang);
+const [kilo, soccer, taco, ops] = projects;
 const t = ui[lang].projects;
 const kiloShots = [
   { src: `/kilo/today-${lang}.webp`, alt: t.altFood, ...t.kiloScreens[0] },
@@ -26,6 +26,7 @@ const kiloShots = [
     <div class="kilo-top">
       <div class="kilo-copy">
         <div class="meta-row">
+          <span class="build-idx" aria-hidden="true">01</span>
           <span class="badge badge-accent">{kilo.status}</span>
           <span class="kind">{kilo.kind}</span>
         </div>
@@ -79,7 +80,66 @@ const kiloShots = [
     </div>
   </article>
 
-  <!-- Secondary Grid: Card 02 (taco-br-mcp) + Card 03 (Multi-Agent AI Ops & Content Pipeline) -->
+  <!-- Featured Card 02: Brazilian Soccer Tactical Playbook + Split-Screen Demo -->
+  <article class="card card-soccer" aria-labelledby="p-soccer" data-reveal>
+    <div class="soccer-grid">
+      <div class="soccer-copy">
+        <div class="meta-row">
+          <span class="build-idx" aria-hidden="true">02</span>
+          <span class="badge badge-accent">{soccer.status}</span>
+          <span class="kind">{soccer.kind}</span>
+        </div>
+        <h3 id="p-soccer" class="proj-name">{soccer.name}</h3>
+        <p class="proj-summary">{soccer.summary}</p>
+        <dl class="soccer-specs">
+          {
+            t.soccerSpecs.map((spec) => (
+              <div class="spec-item">
+                <dt>
+                  <span class="spec-code" aria-hidden="true">{spec.code}</span>
+                  <span>{spec.label}</span>
+                </dt>
+                <dd>{spec.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="metrics" aria-label={t.soccerMetricsLabel}>
+          {soccer.metrics.map((m) => <li>{m}</li>)}
+        </ul>
+        <p class="card-links">
+          <a class="btn" href={soccer.href}>{t.soccerCta} <span aria-hidden="true">→</span></a>
+          {soccer.links.slice(1).map((l) => <a class="tl" href={l.href}>{l.label}</a>)}
+        </p>
+      </div>
+
+      <figure class="soccer-demo">
+        <div class="film-frame demo-frame">
+          <video
+            src={soccerDemo.href}
+            poster={soccerDemo.poster}
+            aria-label={soccerDemo.label}
+            width="1280"
+            height="1192"
+            muted
+            loop
+            controls
+            preload="metadata"
+            playsinline
+            data-autoloop-video
+          >
+            <a href={soccerDemo.href}>{soccerDemo.label}</a>
+          </video>
+        </div>
+        <figcaption class="note film-cap">
+          <span class="cap-tag">{t.soccerBadge}</span>
+          <span>{soccerDemo.caption}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- Secondary Grid: Card 03 (taco-br-mcp) + Card 04 (Multi-Agent AI Ops & Content Pipeline) -->
   <div class="sub-grid">
     <article class="card card-sub" aria-labelledby="p-taco" data-reveal>
       <a class="media-box" href="/taco">
@@ -87,6 +147,7 @@ const kiloShots = [
       </a>
       <div class="sub-body">
         <div class="meta-row">
+          <span class="build-idx" aria-hidden="true">03</span>
           <span class="badge">{taco.status}</span>
           <span class="kind">{taco.kind}</span>
         </div>
@@ -117,6 +178,7 @@ const kiloShots = [
       </div>
       <div class="sub-body">
         <div class="meta-row">
+          <span class="build-idx" aria-hidden="true">04</span>
           <span class="badge">{ops.status}</span>
           <span class="kind">{ops.kind}</span>
         </div>
@@ -132,6 +194,63 @@ const kiloShots = [
     </article>
   </div>
 </section>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('[data-autoloop-video]')];
+
+  if (!reducedMotion.matches && videos.length > 0) {
+    for (const video of videos) {
+      let userPaused = false;
+      let programmaticPause = false;
+
+      video.addEventListener('pause', () => {
+        if (programmaticPause) {
+          programmaticPause = false;
+          return;
+        }
+        userPaused = true;
+      });
+
+      video.addEventListener('play', () => {
+        userPaused = false;
+      });
+
+      const tryPlay = () => {
+        if (userPaused || reducedMotion.matches) return;
+        const promise = video.play();
+        if (promise && typeof promise.catch === 'function') {
+          promise.catch(() => {});
+        }
+      };
+
+      const pauseSilently = () => {
+        if (video.paused) return;
+        programmaticPause = true;
+        video.pause();
+      };
+
+      const card = video.closest('article');
+      if (card) {
+        card.addEventListener('mouseenter', tryPlay);
+      }
+
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              tryPlay();
+            } else {
+              pauseSilently();
+            }
+          }
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(video);
+    }
+  }
+</script>
 
 <style>
   .sec-head {
@@ -184,6 +303,13 @@ const kiloShots = [
     align-items: center;
     gap: 0.65rem;
     margin-bottom: 0.85rem;
+  }
+  .build-idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.08em;
   }
   .badge {
     display: inline-block;
@@ -337,6 +463,69 @@ const kiloShots = [
     letter-spacing: 0.06em;
   }
 
+  /* Featured Card 02: Brazilian Soccer Tactical Playbook */
+  .card-soccer {
+    margin-top: clamp(1.25rem, 2.4vw, 2rem);
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
+    position: relative;
+  }
+  .card-soccer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(243, 212, 56, 0.55) 0%, rgba(237, 235, 231, 0.14) 55%, transparent 100%);
+  }
+  .soccer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: center;
+  }
+  .soccer-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+  }
+  .spec-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 0.7rem 0.85rem;
+    display: grid;
+    gap: 0.22rem;
+  }
+  .spec-item dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .spec-code {
+    color: var(--accent);
+  }
+  .spec-item dd {
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--fg);
+    line-height: 1.35;
+  }
+  .soccer-demo video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 1192;
+    background: #000;
+  }
+  .demo-frame {
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
+  }
+
   /* Secondary 2-card row */
   .sub-grid {
     display: grid;
@@ -430,7 +619,7 @@ const kiloShots = [
   }
 
   @media (max-width: 960px) {
-    .sec-head, .kilo-top, .sub-grid {
+    .sec-head, .kilo-top, .soccer-grid, .sub-grid {
       grid-template-columns: 1fr;
     }
     .sec-lead {
@@ -439,7 +628,7 @@ const kiloShots = [
   }
 
   @media (max-width: 760px) {
-    .kilo-screens {
+    .kilo-screens, .soccer-specs {
       grid-template-columns: 1fr;
     }
     .phone-bezel {

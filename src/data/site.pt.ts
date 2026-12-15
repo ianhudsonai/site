@@ -7,12 +7,12 @@ export const site: typeof en.site = {
   role: 'Builder bilíngue em busca de vaga remota em suporte, QA ou operações de IA',
   tagline: 'Eu construo o Kilo com agentes de IA.',
   description:
-    'Ian Hudson Vieira é builder em São Paulo. O Kilo é um app de iPhone offline para treinos e alimentação com 8.000+ testes automáticos. O taco-br-mcp é um servidor MCP open source da Tabela TACO.',
+    'Ian Hudson Vieira é builder em São Paulo. O Kilo é um app de iPhone offline para treinos e alimentação com 8.000+ testes automáticos. O Playbook Tático de Futebol Brasileiro é um motor open source de visão computacional 3D. O taco-br-mcp é um servidor MCP open source da Tabela TACO.',
   location: 'São Paulo, Brasil',
   timezone: 'UTC−3, horário de São Paulo, o ano todo',
   languages: 'Português, inglês',
   intro:
-    'Construo o Kilo com agentes de IA — 651 mudanças em 4 meses, 8.000+ testes automáticos e 5 checagens em toda entrega.',
+    'Construo o Kilo com agentes de IA — 682 mudanças em 4 meses, 8.000+ testes automáticos e 5 checagens em toda entrega.',
   seeking: 'Remoto, tempo integral',
 };
 
@@ -66,6 +66,13 @@ export const kiloFilm: typeof en.kiloFilm = {
   caption: 'Filme de 45 s — telas reais do simulador iOS do Kilo. Dirigido por mim, feito por agentes de IA.',
 };
 
+export const soccerDemo: typeof en.soccerDemo = {
+  ...en.soccerDemo,
+  label: 'Playbook Tático de Futebol Brasileiro — demo dividida da Final da Copa do Brasil 2026',
+  caption:
+    'Final da Copa do Brasil 2026 — Palmeiras 2–1 Grêmio (12,8 s, 1080p). Transmissão de TV + prancheta tática FIFA 105×68 m em tempo real.',
+};
+
 export const projects: en.Project[] = [
   {
     ...en.projects[0],
@@ -73,10 +80,31 @@ export const projects: en.Project[] = [
     status: 'Pré-lançamento',
     summary:
       'App offline de treino e alimentação feito para o Brasil. Busca própria na TACO, QA no simulador iOS e travas de regressão.',
-    metrics: ['8.000+ testes automáticos', '651 mudanças no main', 'iOS offline-first', 'PT-BR + EN'],
+    metrics: ['8.000+ testes automáticos', '682 mudanças no main', 'iOS offline-first', 'PT-BR + EN'],
   },
   {
     ...en.projects[1],
+    name: 'Playbook Tático de Futebol Brasileiro',
+    kind: 'Visão computacional · Rastreamento 3D',
+    status: 'Open source',
+    summary:
+      'Transforma 12,8 s da Final da Copa do Brasil 2026 (Palmeiras 2–1 Grêmio) em uma prancheta tática 2D em tela dividida com calibração 3D de câmera fixa (4-DOF), linha de impedimento 3D (Regra 11 FIFA), telemetria de sprint e controle de espaço Gaussiano.',
+    metrics: [
+      'Final da Copa do Brasil 2026 · 12,8 s 1080p',
+      'YOLO11m + ByteTrack',
+      'Calibração 3D de câmera fixa (4-DOF)',
+      'Linha de impedimento 3D (Regra 11 FIFA)',
+      'Controle de espaço Gaussiano',
+      '9/9 testes unitários',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ianhudsonai/soccer-playbook' },
+      { label: 'Guia técnico (EN)', href: 'https://github.com/ianhudsonai/soccer-playbook/blob/main/GUIDE.md' },
+      { label: 'Notebook Colab', href: 'https://github.com/ianhudsonai/soccer-playbook/blob/main/soccer_playbook_colab.ipynb' },
+    ],
+  },
+  {
+    ...en.projects[2],
     kind: 'Servidor MCP open source',
     status: 'Publicado · MIT',
     summary:
@@ -89,7 +117,7 @@ export const projects: en.Project[] = [
     ],
   },
   {
-    ...en.projects[2],
+    ...en.projects[3],
     name: 'Operações Multi-Agente & Pipeline de Conteúdo',
     kind: 'Operação diária com agentes',
     status: 'Ativo diariamente',

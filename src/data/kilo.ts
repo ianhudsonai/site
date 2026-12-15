@@ -3,7 +3,7 @@
 // Recount before changing a number: merged PRs with `gh pr list --state merged --limit 2000`, test files with
 // `git ls-tree -r origin/main --name-only | grep -E '\.(test|spec)\.(ts|tsx|js|jsx)$'`, checks in `.github/workflows/ci.yml`.
 
-export const countedOn = '9 December 2026';
+export const countedOn = '14 December 2026';
 
 export interface Stat {
   value: string;
@@ -13,14 +13,14 @@ export interface Stat {
 
 export const stats: Stat[] = [
   {
-    value: '651',
+    value: '682',
     label: 'changes merged (4 mo)',
-    source: 'Kilo PRs, 10 Aug–9 Dec 2026.',
+    source: 'Kilo PRs, 10 Aug–14 Dec 2026.',
   },
   {
     value: '8,000+',
     label: 'automated tests',
-    source: 'Across 679 test files on main, 9 Dec 2026.',
+    source: 'Across 700 test files on main, 14 Dec 2026.',
   },
   {
     value: '5',
