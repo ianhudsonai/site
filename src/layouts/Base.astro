@@ -71,16 +71,8 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline>
-      // Opt into the motion layer only when the visitor allows motion. A timeout releases the page if the script never loads.
-      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        document.documentElement.classList.add('motion');
-        setTimeout(function () {
-          if (!window.__zineReady) document.documentElement.classList.remove('motion');
-        }, 4000);
-      }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+    <script is:inline src="/motion-init.js"></script>
   </head>
   <body class="min-h-dvh antialiased">
     <slot />

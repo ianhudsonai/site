@@ -23,7 +23,7 @@ const repo = projects.find((p) => p.id === 'taco')!.href;
           tools.map((t, i) => (
             <li class:list={['row', { gap: i === 4 }]} data-reveal>
               <a href={`${repo}#tools`}>
-                <code class="k" set:html={t.name.replaceAll("_", "_<wbr>")} />
+                <code class="k">{t.name.split('_').map((part, idx, arr) => (<>{part}{idx < arr.length - 1 && <>_<wbr /></>}</>))}</code>
                 <span class="v">{t.does}</span>
                 <span class="go" aria-hidden="true">→</span>
               </a>

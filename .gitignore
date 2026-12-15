@@ -4,6 +4,8 @@ dist/
 .vercel/
 .DS_Store
 .env
+.env.*
+.claude/
 
 # taste-skill working files
 .taste-skill/
