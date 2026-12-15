@@ -16,13 +16,13 @@ function release() {
 function start() {
   window.__zineReady = true;
 
-  /* Scrollcraft 2.5D layered hero parallax:
+  /* 2.5D layered product hero parallax:
      Exact relative speed differentials across depth planes:
-     - Background clean plate:  0.15x (lags deep in the room)
-     - Interleaved display text: 0.60x (glides smoothly behind the monolith)
-     - Subject monolith:        1.00x (anchors naturally to scroll)
-     - Foreground dial:         1.30x (lifts subtly ahead in the foreground)
-     Travel is bounded tightly so cut bottom edges never drift into view. */
+     - Background ruler plate:   0.15x (lags deep in the room)
+     - Editorial typography:     0.86x (glides gently behind the products)
+     - Kilo iPhone centerpiece:  1.00x (anchors naturally to scroll)
+     - Soccer Playbook card:     1.26x (lifts smoothly ahead in the foreground)
+     Travel is bounded tightly so edges never clip awkwardly. */
   const hero = document.querySelector<HTMLElement>('[data-parallax-stage]');
   if (hero) {
     const layers = [...hero.querySelectorAll<HTMLElement>('[data-parallax]')];

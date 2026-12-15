@@ -5,10 +5,11 @@ const { lang = 'en' } = Astro.props as { lang?: Lang };
 const { site, hire, links } = data(lang);
 const t = ui[lang];
 const subject = encodeURIComponent(t.hire.subject);
+const kiloScreen = `/kilo/today-${lang}.webp`;
 ---
 
 <section id="top" class="hero-stage" data-parallax-stage aria-labelledby="name">
-  <!-- Depth 0 (0.15x): Clean-plate studio backdrop with ruler wall -->
+  <!-- Depth 0 (0.15x): Studio architectural backdrop with precision tick-ruler wall -->
   <div class="depth-plane plane-bg" data-parallax="0.15" aria-hidden="true">
     <img
       src="/hero/layer-bg.webp"
@@ -20,6 +21,9 @@ const subject = encodeURIComponent(t.hire.subject);
       fetchpriority="high"
     />
   </div>
+
+  <!-- Subtle directional studio spotlight behind the product showcase -->
+  <div class="stage-rim-glow" aria-hidden="true"></div>
 
   <!-- Top telemetry bar -->
   <div class="hero-top">
@@ -33,85 +37,120 @@ const subject = encodeURIComponent(t.hire.subject);
     </p>
   </div>
 
-  <!-- Depth 1 (0.60x): Interleaved editorial typography seated behind the foreground monolith -->
-  <div class="hero-type-wrap" data-parallax="0.6">
-    <h1 id="name" class="hero-wordmark">
-      <span class="word-a">IAN</span><span class="word-gap" aria-hidden="true"> </span><span class="word-b">HUDSON</span>
-      <span class="sr-only"> Vieira</span>
-    </h1>
-  </div>
+  <!-- Editorial split: clear headline + pitch on left, real 2.5D product stage on right -->
+  <div class="hero-main">
+    <!-- Depth 1 (0.86x): Editorial typography & primary actions -->
+    <div class="hero-copy" data-parallax="0.86">
+      <h1 id="name" class="hero-wordmark">
+        <span class="word-a">IAN</span>
+        <span class="word-b">HUDSON</span>
+        <span class="sr-only"> Vieira</span>
+      </h1>
 
-  <!-- Studio ground ambient occlusion beneath cutout hardware layers -->
-  <div class="ground-ao" aria-hidden="true"></div>
-
-  <!-- Depth 2 (1.00x): Pixel-aligned transparent RGBA vertical anodized monolith -->
-  <div class="depth-plane plane-subject" data-parallax="1.0" aria-hidden="true">
-    <img
-      src="/hero/layer-subject.webp"
-      alt=""
-      width="1920"
-      height="1080"
-      loading="eager"
-      decoding="sync"
-      fetchpriority="high"
-    />
-  </div>
-
-  <!-- Depth 3 (1.30x): Pixel-aligned transparent RGBA foreground calibration dial -->
-  <div class="depth-plane plane-fg" data-parallax="1.3" aria-hidden="true">
-    <img
-      src="/hero/layer-fg.webp"
-      alt={t.hero.sceneAlt}
-      width="1920"
-      height="1080"
-      loading="eager"
-      decoding="sync"
-      fetchpriority="high"
-    />
-  </div>
-
-  <!-- Bottom obsidian scrim pins and masks lower hardware edges cleanly into #0b0b0c -->
-  <div class="plinth-mask" aria-hidden="true"></div>
-
-  <!-- Foreground editorial dock -->
-  <div class="hero-dock">
-    <div class="dock-left">
       <p class="dock-intro">{site.intro}</p>
+
       <p class="dock-roles" aria-label={t.hero.rolesLabel}>
         <span class="role-tag">{site.seeking}</span>
         <span class="role-list">{hire.roles.join(' · ')}</span>
       </p>
-    </div>
 
-    <div class="dock-right">
-      <div class="dock-actions">
-        <a href={href(lang, '/kilo')} class="btn">
-          {t.hero.cta} <span aria-hidden="true">→</span>
-        </a>
-        <a href="#work" class="btn btn-ghost">
-          {t.hero.workCta} <span aria-hidden="true">↓</span>
+      <div class="hero-cta-block">
+        <div class="dock-actions">
+          <a href={href(lang, '/kilo')} class="btn">
+            {t.hero.cta} <span aria-hidden="true">→</span>
+          </a>
+          <a href="#work" class="btn btn-ghost">
+            {t.hero.workCta} <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <a href={`mailto:${links.email}?subject=${subject}`} class="tl dock-mail">
+          {links.email}
         </a>
       </div>
-      <a href={`mailto:${links.email}?subject=${subject}`} class="tl dock-mail">
-        {links.email}
-      </a>
+    </div>
+
+    <!-- Right stage: 2.5D layered product composition -->
+    <div class="hero-showcase" role="group" aria-label={t.hero.sceneAlt}>
+      <!-- Ambient ground shadow beneath the product cluster -->
+      <div class="stage-ground-ao" aria-hidden="true"></div>
+
+      <!-- Depth 2 (1.00x): Real language-matched Kilo iOS screen inside a dark-titanium iPhone frame -->
+      <div class="product-kilo" data-parallax="1.0">
+        <a href={href(lang, '/kilo')} class="kilo-anchor" aria-label={t.hero.kiloLinkAria}>
+          <span class="product-pill kilo-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>{t.hero.kiloBadge}</span>
+          </span>
+
+          <div class="iphone-chassis">
+            <!-- Machined side buttons -->
+            <span class="hw-btn hw-action" aria-hidden="true"></span>
+            <span class="hw-btn hw-vol-up" aria-hidden="true"></span>
+            <span class="hw-btn hw-vol-down" aria-hidden="true"></span>
+            <span class="hw-btn hw-power" aria-hidden="true"></span>
+
+            <div class="iphone-screen">
+              <div class="dynamic-island" aria-hidden="true">
+                <span class="island-lens"></span>
+              </div>
+              <img
+                src={kiloScreen}
+                alt={t.hero.kiloAlt}
+                width="780"
+                height="1696"
+                loading="eager"
+                decoding="sync"
+                fetchpriority="high"
+              />
+              <div class="screen-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Depth 3 (1.26x): Elevated dark-glass companion card for Brazilian Soccer Tactical Playbook -->
+      <div class="product-soccer" data-parallax="1.26">
+        <a href="#p-soccer" class="soccer-card" aria-label={t.hero.soccerLinkAria}>
+          <div class="soccer-card-head">
+            <span class="soccer-pill">
+              <span class="pill-dot pill-dot-live" aria-hidden="true"></span>
+              <span>{t.hero.soccerBadge}</span>
+            </span>
+            <span class="soccer-jump" aria-hidden="true">↓</span>
+          </div>
+          <div class="soccer-media">
+            <img
+              src="/work/soccer-playbook-poster.webp"
+              alt={t.hero.soccerAlt}
+              width="1280"
+              height="1192"
+              loading="eager"
+              decoding="sync"
+              fetchpriority="high"
+            />
+          </div>
+        </a>
+      </div>
     </div>
   </div>
+
+  <!-- Subtle lower vignette grounds the bottom edge seamlessly into #0b0b0c -->
+  <div class="plinth-mask" aria-hidden="true"></div>
 </section>
 
 <style>
   .hero-stage {
     position: relative;
-    min-height: clamp(660px, calc(100svh - 3.5rem), 920px);
+    min-height: clamp(660px, calc(100svh - 3.5rem), 880px);
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     overflow: clip;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
     isolation: isolate;
   }
 
-  /* Pixel-aligned 2.5D depth planes */
+  /* Depth 0 clean-plate studio backdrop */
   .depth-plane {
     position: absolute;
     inset: 0;
@@ -122,95 +161,39 @@ const subject = encodeURIComponent(t.hire.subject);
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 74%;
+    object-position: center 58%;
     display: block;
     user-select: none;
   }
-
-  /* Overscan clean-plate background so 0.15x lag never exposes a top or bottom seam */
   .plane-bg {
     z-index: 1;
     inset: -16% -2% -16% -2%;
-  }
-  .plane-bg img {
-    object-position: center 62%;
+    opacity: 0.92;
   }
 
-  /* Interleaved editorial typography seated behind the anodized monolith */
-  .hero-type-wrap {
-    grid-row: 2;
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    padding: clamp(5.5rem, 15.5vh, 10.25rem) var(--m) 0;
-    will-change: transform;
-    pointer-events: none;
-  }
-  .hero-wordmark {
-    font-family: var(--font-display);
-    font-weight: 400;
-    font-size: clamp(3.6rem, 12.2vw, 11.4rem);
-    line-height: 0.86;
-    letter-spacing: -0.045em;
-    text-transform: uppercase;
-    text-align: center;
-    color: var(--fg);
-    text-shadow:
-      0 18px 50px rgba(0, 0, 0, 0.72),
-      0 2px 10px rgba(0, 0, 0, 0.55);
-    white-space: nowrap;
-    user-select: text;
-    pointer-events: auto;
-  }
-
-  /* Ambient ground shadow beneath hardware layers */
-  .ground-ao {
+  /* Directional studio rim spotlight behind the right-hand product stage */
+  .stage-rim-glow {
     position: absolute;
+    inset: 0;
     z-index: 2;
-    left: 50%;
-    bottom: 8%;
-    width: min(64vw, 760px);
-    height: 120px;
-    transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 74%);
     pointer-events: none;
+    background:
+      radial-gradient(ellipse 42% 58% at 72% 48%, rgba(243, 212, 56, 0.085) 0%, rgba(243, 212, 56, 0.025) 42%, transparent 72%),
+      radial-gradient(ellipse 52% 66% at 78% 58%, rgba(255, 255, 255, 0.045) 0%, transparent 66%),
+      linear-gradient(90deg, rgba(11, 11, 12, 0.56) 0%, rgba(11, 11, 12, 0.18) 48%, rgba(11, 11, 12, 0.08) 100%);
   }
 
-  /* Subject monolith (1.0x) with real cast shadow */
-  .plane-subject {
-    z-index: 3;
-  }
-  .plane-subject img {
-    filter:
-      drop-shadow(0 28px 40px rgba(0, 0, 0, 0.88))
-      drop-shadow(0 6px 14px rgba(0, 0, 0, 0.7));
-  }
-
-  /* Foreground calibration dial (1.3x) with crisp studio drop shadow */
-  .plane-fg {
-    z-index: 4;
-  }
-  .plane-fg img {
-    filter:
-      drop-shadow(0 24px 32px rgba(0, 0, 0, 0.94))
-      drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
-  }
-
-  /* Bottom obsidian scrim masks the lower edge cleanly while keeping the yellow dial razor sharp */
+  /* Subtle bottom grounding gradient */
   .plinth-mask {
     position: absolute;
     inset: auto 0 0 0;
-    height: 36%;
-    z-index: 5;
+    height: 110px;
+    z-index: 3;
     pointer-events: none;
     background: linear-gradient(
       to top,
-      #0b0b0c 0%,
-      #0b0b0c 14%,
-      rgba(11, 11, 12, 0.86) 34%,
-      rgba(11, 11, 12, 0.22) 66%,
+      rgba(11, 11, 12, 0.92) 0%,
+      rgba(11, 11, 12, 0.4) 48%,
       transparent 100%
     );
   }
@@ -235,7 +218,8 @@ const subject = encodeURIComponent(t.hire.subject);
     text-transform: uppercase;
     color: var(--muted);
   }
-  .top-id, .top-status {
+  .top-id,
+  .top-status {
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
@@ -253,28 +237,60 @@ const subject = encodeURIComponent(t.hire.subject);
     box-shadow: 0 0 0 4px rgba(243, 212, 56, 0.16);
   }
 
-  /* Foreground bottom masthead dock */
-  .hero-dock {
-    grid-row: 3;
+  /* Main asymmetric editorial grid */
+  .hero-main {
+    grid-row: 2;
     position: relative;
-    z-index: 6;
+    z-index: 5;
     width: 100%;
     max-width: 1440px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
-    align-items: end;
-    padding: 0 var(--m) clamp(1.75rem, 3.4vw, 2.75rem);
+    grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    align-items: center;
+    padding: clamp(1.4rem, 3vh, 2.35rem) var(--m) clamp(1.85rem, 3.8vh, 2.75rem);
+  }
+
+  /* Left editorial column */
+  .hero-copy {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    will-change: transform;
+  }
+
+  .hero-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3.9rem, 7.4vw, 6.95rem);
+    line-height: 0.87;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-shadow:
+      0 18px 46px rgba(0, 0, 0, 0.72),
+      0 2px 10px rgba(0, 0, 0, 0.5);
+    text-wrap: nowrap;
+  }
+  .hero-wordmark .word-a,
+  .hero-wordmark .word-b {
+    display: block;
   }
 
   .dock-intro {
-    font-size: clamp(1.125rem, 1.55vw, 1.375rem);
+    margin-top: clamp(1.25rem, 2.4vh, 1.85rem);
+    font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
     font-weight: 500;
-    line-height: 1.38;
+    line-height: 1.4;
     letter-spacing: -0.012em;
     color: var(--fg);
-    max-width: 44ch;
+    max-width: 41ch;
   }
 
   .dock-roles {
@@ -282,12 +298,12 @@ const subject = encodeURIComponent(t.hire.subject);
     flex-wrap: wrap;
     align-items: center;
     gap: 0.45rem 0.75rem;
-    margin-top: 0.85rem;
+    margin-top: 1rem;
     font-size: var(--t-s);
   }
   .role-tag {
     display: inline-block;
-    padding: 0.18rem 0.6rem;
+    padding: 0.2rem 0.6rem;
     background: rgba(243, 212, 56, 0.12);
     border: 1px solid rgba(243, 212, 56, 0.35);
     color: var(--accent);
@@ -303,16 +319,17 @@ const subject = encodeURIComponent(t.hire.subject);
     font-weight: 500;
   }
 
-  .dock-right {
+  .hero-cta-block {
+    margin-top: clamp(1.4rem, 2.8vh, 2rem);
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 0.55rem;
+    align-items: flex-start;
+    gap: 0.65rem;
   }
   .dock-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
+    align-items: center;
     gap: 0.75rem;
   }
   .dock-mail {
@@ -321,30 +338,324 @@ const subject = encodeURIComponent(t.hire.subject);
     min-height: 2.25rem;
   }
 
-  /* Responsive tablet & mobile framing */
-  @media (max-width: 960px) {
-    .hero-dock {
-      grid-template-columns: 1fr;
-      align-items: start;
+  /* Right 2.5D Product Showcase Stage */
+  .hero-showcase {
+    position: relative;
+    width: 100%;
+    max-width: 610px;
+    justify-self: end;
+    height: clamp(520px, 69svh, 662px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .stage-ground-ao {
+    position: absolute;
+    left: 6%;
+    right: -4%;
+    bottom: 2%;
+    height: 96px;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.42) 48%, transparent 74%);
+  }
+
+  /* Shared mono product index pills */
+  .product-pill,
+  .soccer-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .pill-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .pill-dot-live {
+    background: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+  }
+
+  /* Depth 2 (1.00x): Kilo iPhone centerpiece */
+  .product-kilo {
+    position: relative;
+    z-index: 2;
+    margin-left: 0;
+    margin-top: 0;
+    width: clamp(234px, 19vw, 272px);
+    will-change: transform;
+  }
+
+  .kilo-anchor {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    text-decoration: none;
+    transition: transform 0.35s var(--ease-zine);
+  }
+  .kilo-anchor:hover,
+  .kilo-anchor:focus-visible {
+    transform: translateY(-4px);
+  }
+
+  .kilo-pill {
+    padding: 0.26rem 0.62rem;
+    background: rgba(16, 17, 19, 0.86);
+    border: 1px solid rgba(237, 235, 231, 0.14);
+    border-radius: 999px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--muted);
+    transition: border-color 0.25s, color 0.25s;
+  }
+  .kilo-anchor:hover .kilo-pill,
+  .kilo-anchor:focus-visible .kilo-pill {
+    border-color: rgba(243, 212, 56, 0.5);
+    color: var(--fg);
+  }
+
+  /* Dark-titanium iPhone 16 Pro hardware chassis */
+  .iphone-chassis {
+    position: relative;
+    width: 100%;
+    padding: 9px;
+    border-radius: 44px;
+    background: linear-gradient(148deg, #43444a 0%, #202125 22%, #111114 58%, #2a2b30 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.85),
+      0 36px 76px -12px rgba(0, 0, 0, 0.92),
+      0 14px 30px -6px rgba(0, 0, 0, 0.8),
+      0 0 64px -18px rgba(243, 212, 56, 0.16);
+    transition: box-shadow 0.35s var(--ease-zine);
+  }
+  .kilo-anchor:hover .iphone-chassis,
+  .kilo-anchor:focus-visible .iphone-chassis {
+    box-shadow:
+      0 0 0 1px rgba(243, 212, 56, 0.36),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.32),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.85),
+      0 42px 84px -10px rgba(0, 0, 0, 0.94),
+      0 16px 34px -6px rgba(0, 0, 0, 0.82),
+      0 0 74px -14px rgba(243, 212, 56, 0.24);
+  }
+
+  /* Machined titanium side hardware buttons */
+  .hw-btn {
+    position: absolute;
+    width: 2.5px;
+    background: linear-gradient(180deg, #4a4b52 0%, #24252a 55%, #16161a 100%);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .hw-action {
+    left: -2.5px;
+    top: 15%;
+    height: 22px;
+  }
+  .hw-vol-up {
+    left: -2.5px;
+    top: 23%;
+    height: 38px;
+  }
+  .hw-vol-down {
+    left: -2.5px;
+    top: 32%;
+    height: 38px;
+  }
+  .hw-power {
+    right: -2.5px;
+    top: 25%;
+    height: 54px;
+  }
+
+  .iphone-screen {
+    position: relative;
+    border-radius: 35px;
+    overflow: hidden;
+    background: #0a0a0b;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .iphone-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 780 / 1696;
+    user-select: none;
+  }
+
+  /* Precision Dynamic Island seated cleanly between 9:41 and status icons */
+  .dynamic-island {
+    position: absolute;
+    top: 2.25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28.5%;
+    height: 2.75%;
+    border-radius: 999px;
+    background: #050506;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.07),
+      inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    z-index: 3;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 11%;
+  }
+  .island-lens {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 38% 38%, #283552 0%, #0b1020 55%, #040507 100%);
+    box-shadow: inset 0 0 1px rgba(120, 165, 255, 0.45);
+  }
+
+  .screen-sheen {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(
+      132deg,
+      rgba(255, 255, 255, 0.06) 0%,
+      rgba(255, 255, 255, 0.015) 22%,
+      transparent 44%
+    );
+  }
+
+  /* Depth 3 (1.26x): Brazilian Soccer Tactical Playbook floating depth card */
+  .product-soccer {
+    position: absolute;
+    right: 0;
+    bottom: 0.25rem;
+    z-index: 4;
+    width: clamp(280px, 24.4vw, 352px);
+    will-change: transform;
+  }
+
+  .soccer-card {
+    display: block;
+    text-decoration: none;
+    background: rgba(16, 17, 20, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(237, 235, 231, 0.17);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 34px 72px -12px rgba(0, 0, 0, 0.94),
+      0 14px 28px -6px rgba(0, 0, 0, 0.84),
+      0 0 0 1px rgba(0, 0, 0, 0.65);
+    transition: transform 0.35s var(--ease-zine), border-color 0.25s, box-shadow 0.35s var(--ease-zine);
+  }
+  .soccer-card:hover,
+  .soccer-card:focus-visible {
+    transform: translateY(-4px);
+    border-color: rgba(243, 212, 56, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.18),
+      0 40px 80px -10px rgba(0, 0, 0, 0.95),
+      0 16px 32px -6px rgba(0, 0, 0, 0.85),
+      0 0 42px -14px rgba(56, 189, 248, 0.25);
+  }
+
+  .soccer-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 2px 4px 8px;
+  }
+  .soccer-jump {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    transition: transform 0.25s var(--ease-zine);
+  }
+  .soccer-card:hover .soccer-jump,
+  .soccer-card:focus-visible .soccer-jump {
+    transform: translateY(2px);
+  }
+
+  .soccer-media {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #07080a;
+  }
+  .soccer-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 1192;
+    user-select: none;
+  }
+
+  /* Compact laptop viewport tuning (e.g. 1280x800) */
+  @media (max-width: 1320px) and (min-width: 981px) {
+    .hero-stage {
+      min-height: clamp(640px, calc(100svh - 3.5rem), 760px);
     }
-    .dock-right {
-      align-items: flex-start;
+    .hero-wordmark {
+      font-size: clamp(3.6rem, 6.9vw, 5.75rem);
     }
-    .dock-actions {
-      justify-content: flex-start;
+    .hero-showcase {
+      height: clamp(476px, 65svh, 580px);
+      max-width: 536px;
+    }
+    .product-kilo {
+      width: clamp(216px, 18.6vw, 244px);
+    }
+    .product-soccer {
+      width: clamp(260px, 24vw, 314px);
+      bottom: 0.15rem;
     }
   }
 
-  @media (max-width: 720px) {
+  /* Tablet / stacked desktop */
+  @media (max-width: 980px) {
     .hero-stage {
-      min-height: calc(100svh - 3.4rem);
+      min-height: auto;
     }
-    .depth-plane img {
-      object-position: 53% 62%;
+    .hero-main {
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      padding-top: 1.75rem;
+      padding-bottom: 2.75rem;
     }
-    .plane-bg img {
-      object-position: 53% 56%;
+    .hero-showcase {
+      justify-self: center;
+      max-width: 540px;
+      height: clamp(460px, 68vw, 580px);
     }
+    .product-kilo {
+      margin-left: 0;
+      width: clamp(210px, 40vw, 260px);
+    }
+    .product-soccer {
+      width: clamp(240px, 46vw, 318px);
+      bottom: 0.25rem;
+    }
+  }
+
+  /* Mobile framing (390x844 and narrow screens) */
+  @media (max-width: 720px) {
     .hero-top {
       padding-top: 0.85rem;
       gap: 0.3rem 0.75rem;
@@ -354,31 +665,27 @@ const subject = encodeURIComponent(t.hire.subject);
     .top-status {
       white-space: nowrap;
     }
-    .hero-type-wrap {
-      padding-top: clamp(3.6rem, 10.5vh, 5.5rem);
+    .hero-main {
+      gap: 1.85rem;
+      padding-top: 1.25rem;
+      padding-bottom: 2.25rem;
     }
     .hero-wordmark {
-      font-size: clamp(3.35rem, 18vw, 4.9rem);
-      line-height: 0.86;
-      white-space: normal;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .word-gap { display: none; }
-    .plinth-mask {
-      height: 54%;
-      background: linear-gradient(
-        to top,
-        #0b0b0c 0%,
-        #0b0b0c 26%,
-        rgba(11, 11, 12, 0.92) 48%,
-        rgba(11, 11, 12, 0.45) 74%,
-        transparent 100%
-      );
+      font-size: clamp(3.25rem, 15.8vw, 4.5rem);
+      line-height: 0.87;
     }
     .dock-intro {
-      font-size: 1.0625rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+      line-height: 1.42;
+    }
+    .dock-roles {
+      margin-top: 0.8rem;
+      font-size: 0.8125rem;
+    }
+    .hero-cta-block {
+      margin-top: 1.15rem;
+      width: 100%;
     }
     .dock-actions {
       width: 100%;
@@ -386,12 +693,83 @@ const subject = encodeURIComponent(t.hire.subject);
     .dock-actions .btn {
       flex: 1 1 auto;
       justify-content: center;
+      min-height: 2.9rem;
+      padding: 0 1.1rem;
+      font-size: 0.9375rem;
+    }
+
+    /* Clean zero-overflow scaled showcase on mobile */
+    .hero-showcase {
+      width: 100%;
+      max-width: 390px;
+      height: clamp(410px, 114vw, 462px);
+      justify-self: center;
+    }
+    .product-kilo {
+      width: 53%;
+      min-width: 174px;
+      max-width: 205px;
+      margin-left: 0;
+      margin-top: 0;
+    }
+    .kilo-pill {
+      font-size: 0.6rem;
+      padding: 0.2rem 0.5rem;
+    }
+    .iphone-chassis {
+      padding: 6px;
+      border-radius: 30px;
+    }
+    .iphone-screen {
+      border-radius: 24px;
+    }
+    .hw-btn {
+      width: 2px;
+    }
+    .island-lens {
+      width: 4px;
+      height: 4px;
+    }
+    .product-soccer {
+      width: 60%;
+      min-width: 196px;
+      max-width: 234px;
+      right: 0;
+      bottom: 0;
+    }
+    .soccer-card {
+      padding: 6px;
+      border-radius: 11px;
+    }
+    .soccer-card-head {
+      padding: 1px 2px 6px;
+    }
+    .soccer-pill {
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+    }
+    .soccer-media {
+      border-radius: 6px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .depth-plane, .hero-type-wrap {
+    .depth-plane,
+    .hero-copy,
+    .product-kilo,
+    .product-soccer {
       will-change: auto;
+      transform: none !important;
+    }
+    .kilo-anchor,
+    .soccer-card,
+    .soccer-jump {
+      transition: none !important;
+    }
+    .kilo-anchor:hover,
+    .kilo-anchor:focus-visible,
+    .soccer-card:hover,
+    .soccer-card:focus-visible {
       transform: none !important;
     }
   }
