@@ -1,18 +1,18 @@
 // Brazilian Portuguese version of kilo.ts for /pt/. Same facts, same order; recount in kilo.ts first, then mirror here.
 import type { Stat, Check, Step, Bug } from './kilo';
 
-export const countedOn = '9 de dezembro de 2026';
+export const countedOn = '14 de dezembro de 2026';
 
 export const stats: Stat[] = [
   {
-    value: '651',
+    value: '682',
     label: 'mudanças incorporadas (4 m)',
-    source: 'PRs (merged), 10 ago–9 dez 2026.',
+    source: 'PRs (merged), 10 ago–14 dez 2026.',
   },
   {
     value: '8.000+',
     label: 'testes automáticos',
-    source: 'Em 679 arquivos de teste na branch principal, 9 dez 2026.',
+    source: 'Em 700 arquivos de teste na branch principal, 14 dez 2026.',
   },
   {
     value: '5',

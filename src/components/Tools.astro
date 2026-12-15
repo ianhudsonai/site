@@ -1,7 +1,7 @@
 ---
 import { tools, evalRows } from '../data/taco';
 import { projects } from '../data/site';
-const repo = projects[1].href;
+const repo = projects.find((p) => p.id === 'taco')!.href;
 ---
 
 <section id="tools" tabindex="-1" class="tools" aria-labelledby="tools-title">

@@ -25,6 +25,7 @@ export const GET: APIRoute = () =>
         projects: projects.map((p) => ({
           name: p.name,
           status: p.status,
+          metrics: p.metrics,
           url: p.href.startsWith('/') ? site.url + p.href : p.href,
         })),
         contact: { email: links.email, github: links.github, linkedin: links.linkedin, x: links.x },
