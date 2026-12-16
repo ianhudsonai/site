@@ -7,7 +7,7 @@ export const site: typeof en.site = {
   role: 'Builder bilíngue em busca de vaga remota em suporte, QA ou operações de IA',
   tagline: 'Eu construo o Kilo com agentes de IA.',
   description:
-    'Ian Hudson Vieira é builder em São Paulo. O Kilo é um app de iPhone offline para treinos e alimentação com 8.000+ testes automáticos. O Playbook Tático de Futebol Brasileiro é um motor open source de visão computacional 3D. O taco-br-mcp é um servidor MCP open source da Tabela TACO.',
+    'Ian Hudson Vieira é builder em São Paulo. O Kilo é um app de iPhone offline para treinos e alimentação com 8.000+ testes automáticos. O Playbook Tático de Futebol Brasileiro é um motor open source de visão computacional 3D. O Relight 3D Studio é um motor open source de reiluminação 3D em WebGPU/WebGL2. O taco-br-mcp é um servidor MCP open source da Tabela TACO.',
   location: 'São Paulo, Brasil',
   timezone: 'UTC−3, horário de São Paulo, o ano todo',
   languages: 'Português, inglês',
@@ -73,6 +73,30 @@ export const soccerDemo: typeof en.soccerDemo = {
     'Final da Copa do Brasil 2026 — Palmeiras 2–1 Grêmio (12,8 s, 1080p). Transmissão de TV + prancheta tática FIFA 105×68 m em tempo real.',
 };
 
+export const relightDemo: typeof en.relightDemo = {
+  ...en.relightDemo,
+  label: 'Relight 3D Studio — comparador ao vivo 2D Original vs Relit 3D no Busto de Mármore Clássico',
+  caption:
+    'Comparador ao vivo Original 2D vs Relit 3D — malha deslocada de 56.448 triângulos com sombras raymarched em 32 passos no navegador.',
+  previews: [
+    {
+      ...en.relightDemo.previews[0],
+      label: 'Mesa Studio · Golden Hour',
+      alt: 'Interface do Relight 3D Studio renderizando a cena Hardware Studio Desk em luz Golden Hour com luminária de latão escovado, teclado anodizado, caneca e controles ao vivo',
+    },
+    {
+      ...en.relightDemo.previews[1],
+      label: 'Normais 3 escalas',
+      alt: 'Buffer de inspeção de normais em espaço tangente derivado de mapas de profundidade bilaterais guiados no busto de mármore e nicho de concreto',
+    },
+    {
+      ...en.relightDemo.previews[2],
+      label: 'Wireframe 3D · 56,4k tri',
+      alt: 'Visão orbital em wireframe 3D da malha deslocada por profundidade de 224 por 126 com paralaxe real em Z no busto de mármore',
+    },
+  ],
+};
+
 export const projects: en.Project[] = [
   {
     ...en.projects[0],
@@ -105,6 +129,25 @@ export const projects: en.Project[] = [
   },
   {
     ...en.projects[2],
+    kind: 'WebGPU · Shaders 3D',
+    status: 'Open source',
+    summary:
+      'Transforma uma foto 2D plana em uma cena 3D reiluminável interativa a 60 FPS no navegador com WebGPU nativo (WGSL) e fallback automático para WebGL2 — malha deslocada de 56.448 triângulos, sombras projetadas via raymarching em 32 passos, 3 cenas PBR prontas e upload local de fotos.',
+    metrics: [
+      '60 FPS WebGPU + WebGL2',
+      'Malha 3D de 56.448 triângulos',
+      'Sombras raymarched (32 passos)',
+      '3 cenas PBR prontas',
+      'Zero dependências',
+      '7/7 testes unitários',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ianhudsonai/relight-3d' },
+      { label: 'Guia de arquitetura (EN)', href: 'https://github.com/ianhudsonai/relight-3d/blob/main/GUIDE.md' },
+    ],
+  },
+  {
+    ...en.projects[3],
     kind: 'Servidor MCP open source',
     status: 'Publicado · MIT',
     summary:
@@ -117,7 +160,7 @@ export const projects: en.Project[] = [
     ],
   },
   {
-    ...en.projects[3],
+    ...en.projects[4],
     name: 'Operações Multi-Agente & Pipeline de Conteúdo',
     kind: 'Operação diária com agentes',
     status: 'Ativo diariamente',
