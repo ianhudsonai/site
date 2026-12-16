@@ -2,8 +2,8 @@
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-const { projects, kiloFilm, soccerDemo } = data(lang);
-const [kilo, soccer, taco, ops] = projects;
+const { projects, kiloFilm, soccerDemo, relightDemo } = data(lang);
+const [kilo, soccer, relight, taco, ops] = projects;
 const t = ui[lang].projects;
 const kiloShots = [
   { src: `/kilo/today-${lang}.webp`, alt: t.altFood, ...t.kiloScreens[0] },
@@ -139,7 +139,76 @@ const kiloShots = [
     </div>
   </article>
 
-  <!-- Secondary Grid: Card 03 (taco-br-mcp) + Card 04 (Multi-Agent AI Ops & Content Pipeline) -->
+  <!-- Featured Card 03: Relight 3D Studio (WebGPU/WebGL2 3D Relighting) -->
+  <article class="card card-relight" aria-labelledby="p-relight" data-reveal>
+    <div class="soccer-grid">
+      <div class="soccer-copy">
+        <div class="meta-row">
+          <span class="build-idx" aria-hidden="true">03</span>
+          <span class="badge badge-accent">{relight.status}</span>
+          <span class="kind">{relight.kind}</span>
+        </div>
+        <h3 id="p-relight" class="proj-name">{relight.name}</h3>
+        <p class="proj-summary">{relight.summary}</p>
+        <dl class="soccer-specs">
+          {
+            t.relightSpecs.map((spec) => (
+              <div class="spec-item">
+                <dt>
+                  <span class="spec-code" aria-hidden="true">{spec.code}</span>
+                  <span>{spec.label}</span>
+                </dt>
+                <dd>{spec.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="metrics" aria-label={t.relightMetricsLabel}>
+          {relight.metrics.map((m) => <li>{m}</li>)}
+        </ul>
+        <p class="card-links">
+          <a class="btn" href={relight.href}>{t.relightCta} <span aria-hidden="true">→</span></a>
+          {relight.links.slice(1).map((l) => <a class="tl" href={l.href}>{l.label}</a>)}
+        </p>
+      </div>
+
+      <div class="relight-showcase">
+        <figure class="relight-hero">
+          <div class="film-frame demo-frame relight-frame">
+            <img
+              src={relightDemo.image}
+              width={relightDemo.width}
+              height={relightDemo.height}
+              alt={relightDemo.label}
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="note film-cap">
+            <span class="cap-tag">{t.relightBadge}</span>
+            <span>{relightDemo.caption}</span>
+          </figcaption>
+        </figure>
+
+        <div class="relight-strip">
+          {
+            relightDemo.previews.map((shot) => (
+              <figure class="relight-tile">
+                <div class="relight-thumb">
+                  <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
+                </div>
+                <figcaption class="relight-cap">
+                  <span class="phone-code">{shot.code}</span>
+                  <span>{shot.label}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Secondary Grid: Card 04 (taco-br-mcp) + Card 05 (Multi-Agent AI Ops & Content Pipeline) -->
   <div class="sub-grid">
     <article class="card card-sub" aria-labelledby="p-taco" data-reveal>
       <a class="media-box" href="/taco">
@@ -147,7 +216,7 @@ const kiloShots = [
       </a>
       <div class="sub-body">
         <div class="meta-row">
-          <span class="build-idx" aria-hidden="true">03</span>
+          <span class="build-idx" aria-hidden="true">04</span>
           <span class="badge">{taco.status}</span>
           <span class="kind">{taco.kind}</span>
         </div>
@@ -178,7 +247,7 @@ const kiloShots = [
       </div>
       <div class="sub-body">
         <div class="meta-row">
-          <span class="build-idx" aria-hidden="true">04</span>
+          <span class="build-idx" aria-hidden="true">05</span>
           <span class="badge">{ops.status}</span>
           <span class="kind">{ops.kind}</span>
         </div>
@@ -463,13 +532,15 @@ const kiloShots = [
     letter-spacing: 0.06em;
   }
 
-  /* Featured Card 02: Brazilian Soccer Tactical Playbook */
-  .card-soccer {
+  /* Featured Cards 02 & 03: Soccer Playbook & Relight 3D Studio */
+  .card-soccer,
+  .card-relight {
     margin-top: clamp(1.25rem, 2.4vw, 2rem);
     padding: clamp(1.5rem, 3.2vw, 2.75rem);
     position: relative;
   }
-  .card-soccer::before {
+  .card-soccer::before,
+  .card-relight::before {
     content: '';
     position: absolute;
     inset: 0 0 auto 0;
@@ -524,6 +595,57 @@ const kiloShots = [
   }
   .demo-frame {
     box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
+  }
+
+  /* Relight 3D Studio visual showcase */
+  .relight-showcase {
+    display: grid;
+    gap: 0.9rem;
+  }
+  .relight-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1102 / 900;
+    background: #0b0b0c;
+  }
+  .relight-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+  .relight-tile {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s var(--ease-zine), transform 0.35s var(--ease-zine);
+  }
+  .relight-tile:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+  .relight-thumb {
+    background: #0b0b0c;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .relight-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .relight-cap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    padding: 0.45rem 0.55rem;
+    font-size: 0.74rem;
+    color: var(--muted);
+    line-height: 1.3;
   }
 
   /* Secondary 2-card row */
@@ -628,7 +750,7 @@ const kiloShots = [
   }
 
   @media (max-width: 760px) {
-    .kilo-screens, .soccer-specs {
+    .kilo-screens, .soccer-specs, .relight-strip {
       grid-template-columns: 1fr;
     }
     .phone-bezel {
@@ -643,7 +765,7 @@ const kiloShots = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .card-sub:hover, .phone-card:hover { transform: none; }
+    .card-sub:hover, .phone-card:hover, .relight-tile:hover { transform: none; }
     .card-sub:hover .media-box img { transform: none; }
   }
 </style>

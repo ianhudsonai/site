@@ -6,7 +6,7 @@ export const site = {
   role: 'Bilingual builder seeking remote support, QA or AI ops work',
   tagline: 'I build Kilo with AI coding agents.',
   description:
-    'Ian Hudson Vieira is a solo builder in São Paulo, Brazil. Kilo is an offline-first iPhone workout and food app with 8,000+ automated tests. Brazilian Soccer Tactical Playbook is a 3D sports computer-vision tracking engine. taco-br-mcp is an open-source MCP server for Brazil’s TACO food table.',
+    'Ian Hudson Vieira is a solo builder in São Paulo, Brazil. Kilo is an offline-first iPhone workout and food app with 8,000+ automated tests. Brazilian Soccer Tactical Playbook is a 3D sports computer-vision tracking engine. Relight 3D Studio is an open-source WebGPU/WebGL2 3D relighting engine. taco-br-mcp is an open-source MCP server for Brazil’s TACO food table.',
   location: 'São Paulo, Brazil',
   timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
@@ -15,7 +15,7 @@ export const site = {
   seeking: 'Full-time remote',
   about: [
     "I'm Ian, a solo builder in São Paulo.",
-    'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazil. It is pre-launch with the waitlist open at kiloapp.com.br. I also built Brazilian Soccer Tactical Playbook, an open-source 3D sports vision tracking engine, and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP registry.',
+    'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazil. It is pre-launch with the waitlist open at kiloapp.com.br. I also built Brazilian Soccer Tactical Playbook, an open-source 3D sports vision tracking engine, Relight 3D Studio, an open-source WebGPU/WebGL2 3D relighting engine, and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP registry.',
     'AI agents write the code and help produce daily short-form content. I set the specs, build the quality gates, run iPhone QA, and make every final call. Completed Colégio A. Einstein coursework and a US senior exchange year at Cowanesque Valley High School (PA); enrolled at FIAP (AI Management, online) starting February 2027.',
   ],
   nowUpdated: 'Dec 2026',
@@ -92,8 +92,43 @@ export const soccerDemo = {
   caption: 'Copa do Brasil 2026 Final — Palmeiras 2–1 Grêmio (12.8 s, 1080p). Split-screen TV feed + live 2D FIFA 105×68 m tactical board.',
 };
 
+export const relightDemo = {
+  label: 'Relight 3D Studio — live 2D Original vs Relit 3D split compare on the Classical Marble Bust scene',
+  image: '/work/relight-3d-split.webp',
+  width: 1102,
+  height: 900,
+  caption:
+    'Live 2D Original vs Relit 3D split compare — 56,448-tri displaced mesh with 32-step heightfield raymarched cast shadows in browser.',
+  previews: [
+    {
+      src: '/work/relight-3d-desk.webp',
+      width: 960,
+      height: 600,
+      code: '01',
+      label: 'Studio Desk · Golden Hour',
+      alt: 'Relight 3D Studio interface rendering the Hardware Studio Desk scene in Golden Hour warm lighting with brushed brass lamp, anodized keyboard, ceramic mug, and live shader controls',
+    },
+    {
+      src: '/work/relight-3d-normals.webp',
+      width: 720,
+      height: 450,
+      code: '02',
+      label: '3-scale Surface Normals',
+      alt: 'Tangent-space surface normal map inspection buffer derived from guided bilateral depth maps across the marble bust and stepped concrete alcove',
+    },
+    {
+      src: '/work/relight-3d-wireframe.webp',
+      width: 720,
+      height: 450,
+      code: '03',
+      label: '56.4k-tri 3D Wireframe',
+      alt: 'Orbited 3D wireframe inspection view of the 224 by 126 depth-displaced triangle mesh showing genuine Z parallax across the marble bust and concrete niche',
+    },
+  ],
+};
+
 export interface Project {
-  id: 'kilo' | 'soccer' | 'taco' | 'ops';
+  id: 'kilo' | 'soccer' | 'relight' | 'taco' | 'ops';
   name: string;
   kind: string;
   status: string;
@@ -139,6 +174,28 @@ export const projects: Project[] = [
       { label: 'GitHub', href: 'https://github.com/ianhudsonai/soccer-playbook' },
       { label: 'Architecture guide', href: 'https://github.com/ianhudsonai/soccer-playbook/blob/main/GUIDE.md' },
       { label: 'Colab notebook', href: 'https://github.com/ianhudsonai/soccer-playbook/blob/main/soccer_playbook_colab.ipynb' },
+    ],
+  },
+  {
+    id: 'relight',
+    name: 'Relight 3D Studio',
+    kind: 'WebGPU · 3D shaders',
+    status: 'Open-source',
+    summary:
+      'Turns a single flat 2D photograph into an interactive 60 FPS relightable 3D scene in the browser with native WebGPU (WGSL) and automatic WebGL2 fallback — lifting a 56,448-triangle displaced mesh with 32-step heightfield raymarched cast shadows, 3 baked PBR scenes, and local photo upload.',
+    metrics: [
+      '60 FPS WebGPU + WebGL2',
+      '56,448-tri displaced mesh',
+      '32-step raymarched shadows',
+      '3 baked PBR scenes',
+      'Zero dependencies',
+      '7/7 unit tests',
+    ],
+    href: 'https://github.com/ianhudsonai/relight-3d',
+    cta: 'GitHub',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ianhudsonai/relight-3d' },
+      { label: 'Architecture guide', href: 'https://github.com/ianhudsonai/relight-3d/blob/main/GUIDE.md' },
     ],
   },
   {
