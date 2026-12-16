@@ -6,10 +6,17 @@ import { site } from '../data/site';
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-const { links, kiloFilm, hire, stats, gate, checks, walk, bugs, countedOn } = data(lang);
+const { links, kiloFilm, hire, stats, ledger, gate, checks, walk, bugs, countedOn } = data(lang);
 const u = ui[lang];
 const t = u.kilo;
 const p = u.projects;
+const kiloScreens = [
+  { src: `/kilo/today-${lang}.webp`, alt: p.altFood, ...p.kiloScreens[0] },
+  { src: `/kilo/workout-${lang}.webp`, alt: p.altWorkout, ...p.kiloScreens[1] },
+  { src: `/kilo/rest-timer-${lang}.webp`, alt: p.altRest, ...p.kiloScreens[2] },
+];
+const soccerSiteHref = `${href(lang, '/')}#p-soccer`;
+const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
 ---
 
 <Base lang={lang} alt="/kilo" title={`${t.title} | ${site.name}`} description={t.description}>
@@ -22,30 +29,115 @@ const p = u.projects;
   <Nav page="kilo" lang={lang} />
   <main id="main">
     <header class="top">
-      <h1 class="h-d" data-reveal>{t.title}</h1>
-      <p class="lead intro" data-reveal>{t.intro}</p>
-      <dl class="facts" data-reveal>
-        {t.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-      </dl>
+      <div class="top-head">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1 class="h-d">{t.title}</h1>
+      </div>
+
+      <div class="top-grid">
+        <div class="top-copy">
+          <p class="lead intro">{t.intro}</p>
+          <p class="hero-acts">
+            <a class="btn" href="#ledger">{t.heroLedgerCta} <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-ghost" href="https://kiloapp.com.br">{t.heroWaitlistCta}</a>
+            <a class="tl" href={href(lang, '/#work')}><span aria-hidden="true">←</span> {t.heroBackWork}</a>
+          </p>
+        </div>
+
+        <dl class="facts-card">
+          {
+            t.facts.map(([k, v]) => (
+              <div class="fact-item">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </header>
 
-    <figure class="film" data-reveal>
-      <video
-        src={kiloFilm.href}
-        poster={kiloFilm.poster}
-        aria-label={kiloFilm.label}
-        width="1280"
-        height="720"
-        controls
-        preload="none"
-        playsinline
-      >
-        <a href={kiloFilm.href}>{kiloFilm.label}</a>
-      </video>
-      <figcaption class="note">{kiloFilm.caption}</figcaption>
-    </figure>
+    <section class="sec showcase" aria-labelledby="showcase-title">
+      <header class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">{t.showcaseIndex}</p>
+          <h2 id="showcase-title" class="h-h">{t.showcaseTitle}</h2>
+        </div>
+        <p class="note sec-lead">{t.showcaseLead}</p>
+      </header>
+
+      <div class="showcase-card" data-reveal>
+        <figure class="film">
+          <div class="film-frame">
+            <video
+              src={kiloFilm.href}
+              poster={kiloFilm.poster}
+              aria-label={kiloFilm.label}
+              width="1280"
+              height="720"
+              controls
+              preload="metadata"
+              playsinline
+            >
+              <a href={kiloFilm.href}>{kiloFilm.label}</a>
+            </video>
+          </div>
+          <figcaption class="note film-cap">
+            <span class="cap-tag">{p.filmBadge}</span>
+            <span>{kiloFilm.caption}</span>
+          </figcaption>
+        </figure>
+
+        <div class="kilo-screens">
+          {
+            kiloScreens.map((shot) => (
+              <figure class="phone-card">
+                <div class="phone-bezel">
+                  <img src={shot.src} width="780" height="1696" alt={shot.alt} loading="lazy" />
+                </div>
+                <figcaption class="phone-cap">
+                  <span class="phone-code">{shot.code}</span>
+                  <span>{shot.label}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="ledger" tabindex="-1" class="sec ledger" aria-labelledby="ledger-title">
+      <header class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">{t.ledgerIndex}</p>
+          <h2 id="ledger-title" class="h-h">{t.ledgerTitle}</h2>
+        </div>
+        <p class="note sec-lead">{t.ledgerLead}</p>
+      </header>
+
+      <div class="ledger-grid">
+        {
+          ledger.map((item) => (
+            <article class="ledger-card" data-reveal>
+              <div class="ledger-head">
+                <span class="ledger-code" aria-hidden="true">{item.code}</span>
+                <span class="ledger-cat">{item.category}</span>
+              </div>
+              <h3 class="ledger-title">{item.title}</h3>
+              <ul class="ledger-pts">
+                {item.points.map((pt) => <li>{pt}</li>)}
+              </ul>
+              <ul class="ledger-proofs">
+                {item.proofs.map((proof) => <li>{proof}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </section>
 
     <section class="sec problem" aria-labelledby="problem-title">
+      <p class="eyebrow" data-reveal>{t.problemIndex}</p>
       <h2 id="problem-title" class="h-h" data-reveal>{t.problem}</h2>
       <div class="cols">
         <div class="txt">
@@ -54,21 +146,22 @@ const p = u.projects;
             {t.problemPoints.map((pt) => <li>{pt}</li>)}
           </ul>
         </div>
-        <div class="shots" data-reveal>
-          <div class="phone-wrap">
-            <img src={`/kilo/today-${lang}.webp`} width="780" height="1696" alt={p.altFood} loading="lazy" />
+        <figure class="search-card" data-reveal>
+          <div class="search-frame">
+            <img src="/kilo/film-food-search.jpg" width="960" height="540" alt={t.altSearch} loading="lazy" />
           </div>
-          <div class="phone-wrap">
-            <img src={`/kilo/workout-${lang}.webp`} width="780" height="1696" alt={p.altWorkout} loading="lazy" />
-          </div>
-          <img class="wide" src="/kilo/film-food-search.jpg" width="960" height="540" alt={t.altSearch} loading="lazy" />
-        </div>
+          <figcaption class="note film-cap">
+            <span class="cap-tag">{t.searchTag}</span>
+            <span>{t.altSearch}</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="walk" tabindex="-1" class="sec process" aria-labelledby="walk-title">
+      <p class="eyebrow" data-reveal>{t.walkIndex}</p>
       <h2 id="walk-title" class="h-h" data-reveal>{t.walk}</h2>
-      <p class="say" data-reveal>{t.walkSay}</p>
+      <p class="say note" data-reveal>{t.walkSay}</p>
 
       <div class="walk" data-reveal>
         <fieldset class="steps">
@@ -77,7 +170,8 @@ const p = u.projects;
             walk.map((s, i) => (
               <label>
                 <input class={`sr-only st st-${i}`} type="radio" name="walk" value={s.id} checked={i === 0} />
-                <span>{s.label}</span>
+                <span class="step-num" aria-hidden="true">0{i + 1}</span>
+                <span class="step-txt">{s.label}</span>
               </label>
             ))
           }
@@ -86,8 +180,9 @@ const p = u.projects;
           {
             walk.map((s, i) => (
               <div class={`pane pane-${i}`}>
+                <p class="pane-step">{t.stepLabel(i + 1, walk.length)}</p>
                 <h3>{s.title}</h3>
-                <p>{s.body}</p>
+                <p class="pane-body">{s.body}</p>
               </div>
             ))
           }
@@ -96,38 +191,63 @@ const p = u.projects;
     </section>
 
     <section id="checks" tabindex="-1" class="sec checks" aria-labelledby="checks-title">
+      <p class="eyebrow" data-reveal>{t.checksIndex}</p>
       <h2 id="checks-title" class="h-h" data-reveal>{t.checks}</h2>
       <div class="cols">
-        <table data-reveal>
-          <caption class="sr-only">{t.checksCaption}</caption>
-          <thead>
-            <tr><th scope="col">{t.checkCol}</th><th scope="col">{t.doesCol}</th></tr>
-          </thead>
-          <tbody>
-            {checks.map((c) => <tr><th scope="row">{c.name}</th><td>{c.does}</td></tr>)}
-          </tbody>
-        </table>
+        <div class="table-card" data-reveal>
+          <table>
+            <caption class="sr-only">{t.checksCaption}</caption>
+            <thead>
+              <tr><th scope="col">{t.checkCol}</th><th scope="col">{t.doesCol}</th></tr>
+            </thead>
+            <tbody>
+              {
+                checks.map((c, idx) => (
+                  <tr>
+                    <th scope="row">
+                      <span class="check-name">
+                        <span class="row-idx" aria-hidden="true">0{idx + 1}</span>
+                        <span>{c.name}</span>
+                      </span>
+                    </th>
+                    <td>{c.does}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
         <div class="rules" data-reveal>
           <h3>{t.rulesTitle}</h3>
-          <ul>
-            {gate.map((r) => <li>{r}</li>)}
-          </ul>
+          <ol>
+            {
+              gate.map((r, idx) => (
+                <li>
+                  <span class="rule-idx" aria-hidden="true">0{idx + 1}</span>
+                  <span>{r}</span>
+                </li>
+              ))
+            }
+          </ol>
         </div>
       </div>
     </section>
 
     <section id="bugs" tabindex="-1" class="sec bugs" aria-labelledby="bugs-title">
+      <p class="eyebrow" data-reveal>{t.bugsIndex}</p>
       <h2 id="bugs-title" class="h-h" data-reveal>{t.bugs}</h2>
       <div class="pair">
         {
           bugs.map((b) => (
             <article class="bug" data-reveal>
-              <p class="swap" aria-hidden="true">
-                <s>{b.before}</s> <span>{b.after}</span>
-              </p>
+              <div class="bug-head">
+                <p class="swap" aria-hidden="true">
+                  <s>{b.before}</s> <span class="arrow">→</span> <span class="after">{b.after}</span>
+                </p>
+                <span class="when">{b.when}</span>
+              </div>
               <h3>{b.title}</h3>
-              <p class="when">{b.when}</p>
-              <p>{b.cause}</p>
+              <p class="cause">{b.cause}</p>
               <p class="guard">{b.guard}</p>
             </article>
           ))
@@ -136,13 +256,15 @@ const p = u.projects;
     </section>
 
     <section class="sec nums" aria-labelledby="nums-title">
+      <p class="eyebrow" data-reveal>{t.numsIndex}</p>
       <h2 id="nums-title" class="h-h" data-reveal>{t.nums}</h2>
-      <dl class="grid">
+      <dl class="stats-grid">
         {
           stats.map((s) => (
-            <div data-reveal>
+            <div class="stat" data-reveal>
               <dt>
-                <span class="v">{s.value}</span> <span class="l">{s.label}</span>
+                <span class="v">{s.value}</span>
+                <span class="l">{s.label}</span>
               </dt>
               <dd class="note">{s.source}</dd>
             </div>
@@ -154,8 +276,34 @@ const p = u.projects;
       </p>
     </section>
 
+    <section class="sec explore" aria-labelledby="explore-title">
+      <p class="eyebrow" data-reveal>{t.exploreIndex}</p>
+      <h2 id="explore-title" class="h-h" data-reveal>{t.exploreTitle}</h2>
+      <div class="explore-grid">
+        <article class="explore-card explore-card-featured" data-reveal>
+          <p class="explore-tag">{t.exploreSoccerTag}</p>
+          <h3>{t.exploreSoccerTitle}</h3>
+          <p class="note">{t.exploreSoccerDesc}</p>
+          <p class="explore-links">
+            <a class="btn" href={soccerSiteHref}>{t.exploreSoccerSiteCta} <span aria-hidden="true">→</span></a>
+            <a class="tl" href={soccerRepoHref}>{t.exploreSoccerRepoCta}</a>
+          </p>
+        </article>
+
+        <article class="explore-card" data-reveal>
+          <p class="explore-tag">{t.exploreWorkTag}</p>
+          <h3>{t.exploreWorkTitle}</h3>
+          <p class="note">{t.exploreWorkDesc}</p>
+          <p class="explore-links">
+            <a class="btn btn-ghost" href={href(lang, '/#work')}>{t.exploreWorkCta} <span aria-hidden="true">→</span></a>
+          </p>
+        </article>
+      </div>
+    </section>
+
     <section class="sec next" aria-labelledby="next-title">
-      <div>
+      <div class="next-copy">
+        <p class="eyebrow" data-reveal>{t.nextIndex}</p>
         <h2 id="next-title" class="h-h" data-reveal>{t.next}</h2>
         <p class="lead" data-reveal>{t.nextLead}</p>
         <p class="acts" data-reveal>
@@ -163,7 +311,7 @@ const p = u.projects;
           <a class="tl" href={href(lang, '/#hire')}>{t.rolesLink}</a>
         </p>
       </div>
-      <dl class="card" data-reveal>
+      <dl class="avail-card" data-reveal>
         <div><dt>{t.lookingFor}</dt><dd>{t.lookingVal}</dd></div>
         <div><dt>{t.languages}</dt><dd>{t.languagesVal}</dd></div>
         <div><dt>{t.timezone}</dt><dd>{hire.timezone}</dd></div>
@@ -174,98 +322,757 @@ const p = u.projects;
 </Base>
 
 <style>
-  .top { padding: clamp(2rem, 6vw, 5rem) var(--m) 0; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.75rem clamp(2rem, 5vw, 5rem); align-items: end; }
-  .top h1 { grid-column: 1 / -1; max-width: 18ch; }
-  .intro { max-width: 36ch; }
-  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
-  .facts dt { font-size: var(--t-s); color: var(--muted); }
-  .facts dd { font-weight: 700; }
+  /* Top Hero Header */
+  .top {
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 6vw, 4.75rem) var(--m) 0;
+  }
+  .top-head h1 {
+    max-width: 18ch;
+  }
+  .top-grid {
+    margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .intro {
+    max-width: 44ch;
+    color: var(--fg);
+  }
+  .hero-acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.65rem;
+  }
+  .facts-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+  }
+  .fact-item dt {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .fact-item dd {
+    margin-top: 0.3rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    color: var(--fg);
+  }
 
-  .film { padding: clamp(2.5rem, 5vw, 4rem) var(--m) 0; }
-  .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--surface); }
-  .film figcaption { margin-top: 0.75rem; max-width: 70ch; }
+  /* Shared section head */
+  .sec-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr);
+    gap: 1rem clamp(2rem, 4vw, 4rem);
+    align-items: end;
+    margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+  .sec-lead {
+    max-width: 46ch;
+    justify-self: end;
+  }
 
-  .cols { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); margin-top: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
-  .txt .pts { margin-top: 1.5rem; display: grid; gap: 0.85rem; max-width: 52ch; }
-  .txt .pts li { padding-left: 1.25rem; position: relative; }
-  .txt .pts li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; background: var(--accent); }
-  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); padding: clamp(1.25rem, 2.5vw, 1.75rem); background: var(--surface); border: 1px solid var(--border); }
-  .phone-wrap { border-radius: 22px; padding: 5px; background: #1b1b1e; border: 1px solid rgba(237, 235, 231, 0.14); box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55); overflow: hidden; }
-  .phone-wrap img { width: 100%; height: auto; aspect-ratio: 780 / 1696; border-radius: 17px; display: block; }
-  .shots .wide { grid-column: 1 / -1; width: 100%; height: auto; border: 1px solid var(--border); }
-  .txt p, .say { max-width: 56ch; }
-  .say { margin-top: 1rem; }
+  /* Showcase: 45 s film + 3 dark-mode iOS Simulator frames */
+  .showcase {
+    padding-top: clamp(3rem, 5.5vw, 4.75rem);
+  }
+  .showcase-card {
+    padding: clamp(1.35rem, 3vw, 2.5rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .showcase-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0%, rgba(243, 212, 56, 0.16) 55%, transparent 100%);
+  }
+  .film-frame {
+    border: 1px solid var(--border-strong);
+    background: #000;
+    overflow: hidden;
+  }
+  .film video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .film-cap {
+    margin-top: 0.7rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.4rem 0.75rem;
+  }
+  .cap-tag {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
 
-  /* The stepper: plain radios, so it works with arrow keys and without script. The chosen step lights up. */
-  .walk { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--m); margin-top: clamp(1.75rem, 3vw, 2.5rem); }
-  .steps { display: grid; gap: 0.25rem; border: 0; padding: 0; margin: 0; align-content: start; }
-  .steps label { display: flex; align-items: center; min-height: 3.25rem; padding: 0 1.25rem; background: var(--surface); font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s, padding 0.3s var(--ease-zine); }
-  .steps label:hover { padding-left: 1.6rem; }
-  .steps label:has(:checked) { background: var(--accent); color: var(--on-accent); }
-  .steps label:has(:focus-visible) { outline: 3px solid var(--fg); outline-offset: 2px; }
-  .panes { background: var(--fg); color: var(--bg); padding: clamp(1.75rem, 4vw, 3.5rem); min-height: 100%; }
-  .pane { display: none; }
-  .pane h3 { font-family: var(--font-display); font-weight: 400; font-size: var(--t-h); line-height: 1.02; letter-spacing: -0.025em; max-width: 18ch; }
-  .pane p { margin-top: 1.25rem; max-width: 52ch; font-size: var(--t-l); line-height: 1.35; }
+  .kilo-screens {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 2rem);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 1px solid var(--border);
+    align-items: start;
+  }
+  .phone-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(243, 212, 56, 0.05), transparent 62%),
+      var(--bg);
+    border: 1px solid var(--border);
+    padding: clamp(1rem, 1.8vw, 1.4rem) clamp(1rem, 2vw, 1.5rem) clamp(0.85rem, 1.5vw, 1.15rem);
+    transition: border-color 0.3s var(--ease-zine), transform 0.35s var(--ease-zine);
+  }
+  .phone-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+  .phone-bezel {
+    width: 100%;
+    max-width: 268px;
+    border-radius: 26px;
+    padding: 6px;
+    background: #1b1b1e;
+    border: 1px solid rgba(237, 235, 231, 0.14);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+  }
+  .phone-bezel img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 780 / 1696;
+    border-radius: 20px;
+    display: block;
+    background: #0b0b0c;
+  }
+  .phone-cap {
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.35;
+  }
+  .phone-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  /* Pre-Launch Hardening & Verification Ledger (01 / 02 / 03 / 04 cards) */
+  .ledger-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+  }
+  .ledger-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: clamp(1.4rem, 2.8vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: border-color 0.25s var(--ease-zine);
+  }
+  .ledger-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(243, 212, 56, 0.75) 0%, rgba(243, 212, 56, 0.12) 55%, transparent 100%);
+  }
+  .ledger-card:hover {
+    border-color: var(--border-strong);
+  }
+  .ledger-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ledger-code {
+    color: var(--accent);
+  }
+  .ledger-cat {
+    color: var(--muted);
+  }
+  .ledger-title {
+    margin-top: 0.7rem;
+    font-size: var(--t-l);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--fg);
+  }
+  .ledger-pts {
+    margin-top: 1.1rem;
+    display: grid;
+    gap: 0.7rem;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.5;
+  }
+  .ledger-pts li {
+    padding-left: 1.15rem;
+    position: relative;
+  }
+  .ledger-pts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--accent);
+  }
+  .ledger-proofs {
+    margin-top: auto;
+    padding-top: 1.35rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .ledger-proofs li {
+    padding: 0.28rem 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+
+  /* Two-column editorial layouts */
+  .cols {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    align-items: start;
+  }
+  .txt .pts {
+    margin-top: 1.35rem;
+    display: grid;
+    gap: 0.85rem;
+    max-width: 52ch;
+    color: var(--muted);
+  }
+  .txt .pts li {
+    padding-left: 1.25rem;
+    position: relative;
+  }
+  .txt .pts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--accent);
+  }
+  .search-card {
+    padding: clamp(1rem, 2vw, 1.35rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .search-frame {
+    border: 1px solid var(--border-strong);
+    overflow: hidden;
+    background: #000;
+  }
+  .search-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .say {
+    margin-top: 0.75rem;
+    max-width: 56ch;
+  }
+
+  /* Zero-JS CSS radio stepper */
+  .walk {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .steps {
+    display: grid;
+    gap: 0.35rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    align-content: start;
+  }
+  .steps label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.15rem;
+    padding: 0 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, padding 0.3s var(--ease-zine);
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .steps label:hover {
+    border-color: var(--border-strong);
+    padding-left: 1.45rem;
+  }
+  .steps label:has(:checked) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .steps label:has(:checked) .step-num {
+    color: var(--on-accent);
+  }
+  .steps label:has(:focus-visible) {
+    outline: 3px solid var(--fg);
+    outline-offset: 2px;
+  }
+  .panes {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-top: 2px solid var(--accent);
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    min-height: 100%;
+    display: flex;
+    align-items: center;
+  }
+  .pane {
+    display: none;
+  }
+  .pane-step {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.9rem;
+  }
+  .pane h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: var(--t-h);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    max-width: 18ch;
+  }
+  .pane-body {
+    margin-top: 1.15rem;
+    max-width: 52ch;
+    font-size: var(--t-l);
+    line-height: 1.42;
+    color: var(--muted);
+  }
   .walk:has(.st-0:checked) .pane-0,
   .walk:has(.st-1:checked) .pane-1,
   .walk:has(.st-2:checked) .pane-2,
   .walk:has(.st-3:checked) .pane-3,
   .walk:has(.st-4:checked) .pane-4,
   .walk:has(.st-5:checked) .pane-5,
-  .walk:has(.st-6:checked) .pane-6 { display: block; animation: pane-in 0.45s var(--ease-zine); }
-  @keyframes pane-in { from { opacity: 0; translate: 0 12px; } }
-
-  table { width: 100%; border-collapse: collapse; }
-  thead th { text-align: left; font-size: var(--t-s); color: var(--muted); font-weight: 600; padding: 0 0 0.75rem; }
-  tbody th, tbody td { text-align: left; vertical-align: top; padding: 1rem 0; border-top: 2px solid var(--line); }
-  tbody th { font-weight: 700; padding-right: 1.5rem; white-space: nowrap; }
-  .rules { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
-  .rules h3 { font-size: var(--t-l); font-weight: 700; line-height: 1.2; }
-  .rules ul { margin-top: 1rem; display: grid; gap: 0.85rem; }
-  .rules li { padding-left: 1.25rem; position: relative; }
-  .rules li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 0.5rem; height: 0.5rem; background: var(--accent); }
-
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--m); margin-top: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
-  .bug { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
-  .swap { font-family: var(--font-display); font-size: var(--t-h); line-height: 1; letter-spacing: -0.03em; }
-  .swap s { color: var(--muted); text-decoration-thickness: 0.1em; }
-  .swap span { color: var(--accent); }
-  .bug h3 { margin-top: 1.25rem; font-size: var(--t-l); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-  .when { margin-top: 0.25rem; color: var(--muted); font-size: var(--t-s); }
-  .bug p:not(.swap):not(.when) { margin-top: 0.85rem; max-width: 52ch; }
-  .guard { font-weight: 600; }
-
-  .nums .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--m); margin-top: clamp(1.75rem, 3vw, 2.5rem); }
-  .nums dt { display: grid; }
-  .v { font-family: var(--font-display); font-size: var(--t-d); line-height: 0.9; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-  .l { margin-top: 0.4rem; font-weight: 700; }
-  .nums dd { margin-top: 0.4rem; max-width: 30ch; }
-  .foot { margin-top: 2rem; }
-
-  .next { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-bottom: clamp(5rem, 10vw, 9rem); }
-  .card { display: grid; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--surface); }
-  .card dt { font-weight: 700; }
-  .card dd { margin-top: 0.15rem; }
-  .next .lead { margin-top: 1.25rem; max-width: 40ch; }
-  .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
-
-  @media (max-width: 900px) {
-    .top, .cols, .walk, .pair, .next { grid-template-columns: 1fr; }
-    .pane p { font-size: var(--t-b); }
-    .shots { grid-template-columns: 1fr; justify-items: center; }
-    .phone-wrap { max-width: 260px; width: 100%; }
-    .film { padding-left: 0; padding-right: 0; }
-    .film figcaption { padding: 0 var(--m); }
-    .nums .grid { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
-    .v { font-size: 3rem; }
-    /* On a phone the steps become a row of chips that wrap above the card. */
-    .steps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .steps label { min-height: 2.75rem; padding: 0 0.9rem; font-size: 1rem; }
-    .steps label:hover { padding-left: 0.9rem; }
-    tbody th { white-space: normal; }
+  .walk:has(.st-6:checked) .pane-6 {
+    display: block;
+    animation: pane-in 0.4s var(--ease-zine);
   }
+  @keyframes pane-in {
+    from { opacity: 0; translate: 0 10px; }
+  }
+
+  /* Checks table & rules */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-weight: 700;
+    padding: 0 0 0.85rem;
+  }
+  tbody th,
+  tbody td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--border);
+  }
+  tbody th {
+    font-weight: 700;
+    padding-right: 1.5rem;
+    white-space: nowrap;
+  }
+  tbody td {
+    color: var(--muted);
+  }
+  .check-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+  .row-idx {
+    flex-shrink: 0;
+    min-width: 1.3rem;
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .rules {
+    padding: clamp(1.4rem, 2.6vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .rules h3 {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg);
+  }
+  .rules ol {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+  .rules li {
+    display: grid;
+    grid-template-columns: 2.1rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+  }
+  .rule-idx {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* Bugs caught before launch */
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+    align-items: stretch;
+  }
+  .bug {
+    padding: clamp(1.4rem, 2.6vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: border-color 0.25s;
+  }
+  .bug:hover {
+    border-color: var(--border-strong);
+  }
+  .bug-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .swap {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 2.4vw, 2.15rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .swap s {
+    color: var(--muted);
+    text-decoration-thickness: 0.1em;
+  }
+  .swap .arrow {
+    font-family: var(--font-mono);
+    font-size: 0.65em;
+    color: var(--muted);
+    margin-inline: 0.15em;
+  }
+  .swap .after {
+    color: var(--accent);
+  }
+  .when {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .bug h3 {
+    margin-top: 1.15rem;
+    font-size: var(--t-l);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.01em;
+  }
+  .cause {
+    margin-top: 0.65rem;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .guard {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  /* Verified numbers */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .stat {
+    padding: clamp(1.25rem, 2.2vw, 1.75rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .stat:first-child {
+    border-top: 2px solid var(--accent);
+  }
+  .stat dt {
+    display: grid;
+  }
+  .v {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 4.2vw, 3.75rem);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat:first-child .v {
+    color: var(--accent);
+  }
+  .l {
+    margin-top: 0.55rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    line-height: 1.25;
+  }
+  .stat dd {
+    margin-top: 0.55rem;
+    font-size: 0.8125rem;
+  }
+  .foot {
+    margin-top: 1.25rem;
+  }
+
+  /* Cross-link to Build 02 & Selected Work */
+  .explore-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.25rem, 2.4vw, 2rem);
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  }
+  .explore-card {
+    padding: clamp(1.4rem, 2.8vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 0.25s;
+  }
+  .explore-card:hover {
+    border-color: var(--border-strong);
+  }
+  .explore-card-featured {
+    border-top: 2px solid var(--accent);
+  }
+  .explore-tag {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .explore-card h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+  .explore-links {
+    margin-top: auto;
+    padding-top: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.4rem;
+  }
+
+  /* Availability footer section */
+  .next {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+    padding-bottom: clamp(5rem, 10vw, 8.5rem);
+  }
+  .next .lead {
+    margin-top: 1.1rem;
+    max-width: 40ch;
+    color: var(--muted);
+  }
+  .acts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+    margin-top: 1.75rem;
+  }
+  .avail-card {
+    display: grid;
+    gap: 1.2rem;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .avail-card dt {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .avail-card dd {
+    margin-top: 0.25rem;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  @media (max-width: 960px) {
+    .top-grid,
+    .sec-head,
+    .ledger-grid,
+    .cols,
+    .walk,
+    .pair,
+    .explore-grid,
+    .next {
+      grid-template-columns: 1fr;
+    }
+    .sec-lead {
+      justify-self: start;
+    }
+    .stats-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .pane-body {
+      font-size: var(--t-b);
+    }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .steps label {
+      min-height: 2.75rem;
+      padding: 0 0.85rem;
+      font-size: 0.95rem;
+    }
+    .steps label:hover {
+      padding-left: 0.85rem;
+    }
+    tbody th {
+      white-space: normal;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .kilo-screens {
+      grid-template-columns: 1fr;
+    }
+    .phone-bezel {
+      max-width: 248px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .facts-card,
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .walk .pane { animation: none !important; }
+    .walk .pane {
+      animation: none !important;
+    }
+    .phone-card:hover {
+      transform: none;
+    }
   }
 </style>
