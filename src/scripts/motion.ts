@@ -24,10 +24,10 @@ function start() {
      - Soccer Playbook card:     1.26x (lifts smoothly ahead in the foreground)
      Travel is bounded tightly so edges never clip awkwardly. */
   const hero = document.querySelector<HTMLElement>('[data-parallax-stage]');
-  if (hero) {
+  const isCompact = window.matchMedia('(max-width: 767px)').matches;
+  if (hero && !isCompact) {
     const layers = [...hero.querySelectorAll<HTMLElement>('[data-parallax]')];
-    const isCompact = window.matchMedia('(max-width: 768px)').matches;
-    const travel = isCompact ? 110 : 190;
+    const travel = 190;
 
     for (const el of layers) {
       const speed = Number.parseFloat(el.dataset.parallax ?? '1');
@@ -52,7 +52,7 @@ function start() {
     }
   }
 
-  /* Reveals: sections rise cleanly into view once as they enter. */
+  /* Reveals: subtle vertical settle at full opacity: 1 — never hides content. */
   const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
   const io = new IntersectionObserver(
     (entries) => {
@@ -62,14 +62,19 @@ function start() {
         io.unobserve(e.target);
         gsap.fromTo(
           e.target,
-          { opacity: 0, y: 18 },
-          { opacity: 1, y: 0, duration: 0.55, ease: 'expo.out', delay: n++ * 0.05, clearProps: 'transform' },
+          { y: 10 },
+          { y: 0, duration: 0.45, ease: 'expo.out', delay: n++ * 0.04, clearProps: 'transform' },
         );
       }
     },
     { rootMargin: '0px 0px -2% 0px', threshold: 0.02 },
   );
-  els.forEach((el) => io.observe(el));
+  els.forEach((el) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top > window.innerHeight) {
+      io.observe(el);
+    }
+  });
 
   // Footer wordmark rises smoothly into place.
   const mark = document.querySelector<HTMLElement>('[data-rise]');

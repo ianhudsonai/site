@@ -49,8 +49,10 @@ const en = {
   switchAria: 'Ler em português',
   nav: { main: 'Main', home: 'Ian Hudson Vieira, home', kilo: 'Kilo case study', kiloShort: 'Kilo', work: 'Projects', hire: 'Hire me' },
   hero: {
-    eyebrow: 'VIEIRA · SOLO BUILDER · SÃO PAULO',
-    meta: 'São Paulo (UTC−3) · PT & EN',
+    eyebrow: 'SOLO BUILDER · SÃO PAULO (UTC−3) · PT & EN',
+    rolesLine: 'Full-time remote · Support Ops · QA & Testing · AI Ops',
+    copyEmail: 'Copy email',
+    copiedEmail: 'Copied ✓',
     cta: 'How I ship Kilo',
     workCta: 'Selected work',
     rolesLabel: 'Open roles',
@@ -145,6 +147,7 @@ const en = {
     heroLedgerCta: 'Verification ledger',
     heroWaitlistCta: 'Waitlist · kiloapp.com.br',
     heroBackWork: 'Selected work',
+    heroPhoneBadge: '01 · KILO · TODAY SCREEN',
     facts: [
       ['Status', 'Pre-launch · kiloapp.com.br'],
       ['Stack', 'Expo, RN & Supabase'],
@@ -216,8 +219,10 @@ const pt: UI = {
   switchAria: 'Read in English',
   nav: { main: 'Principal', home: 'Ian Hudson Vieira, início', kilo: 'Estudo de caso do Kilo', kiloShort: 'Kilo', work: 'Projetos', hire: 'Contato' },
   hero: {
-    eyebrow: 'VIEIRA · BUILDER SOLO · SÃO PAULO',
-    meta: 'São Paulo (UTC−3) · PT e EN',
+    eyebrow: 'BUILDER SOLO · SÃO PAULO (UTC−3) · PT E EN',
+    rolesLine: 'Remoto, tempo integral · Ops de suporte · QA e testes · Ops de IA',
+    copyEmail: 'Copiar e-mail',
+    copiedEmail: 'Copiado ✓',
     cta: 'Como faço o Kilo',
     workCta: 'Projetos',
     rolesLabel: 'Áreas de interesse',
@@ -312,6 +317,7 @@ const pt: UI = {
     heroLedgerCta: 'Painel de verificação',
     heroWaitlistCta: 'Lista · kiloapp.com.br',
     heroBackWork: 'Projetos',
+    heroPhoneBadge: '01 · KILO · TELA HOJE',
     facts: [
       ['Status', 'Pré-lançamento · kiloapp.com.br'],
       ['Stack', 'Expo, RN e Supabase'],

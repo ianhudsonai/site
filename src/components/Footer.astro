@@ -84,8 +84,9 @@ const elsewhere = [
   .legal { font-size: var(--t-s); font-weight: 600; }
 
   @media (max-width: 720px) {
-    .cols { grid-template-columns: 1fr 1fr; row-gap: 2rem; }
+    .foot { row-gap: 2rem; padding: 1.75rem var(--m) 1rem; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 1.15rem 1rem; font-size: 0.94rem; }
     .cols ul:last-child { grid-column: 1 / -1; }
-    .mark { font-size: calc((100vw - 2 * var(--m)) / 6.7); display: grid; }
+    .mark { font-size: calc((100vw - 2 * var(--m)) / 6.7); display: grid; margin-bottom: 0.75rem; }
   }
 </style>
