@@ -68,7 +68,7 @@ const kiloShots = [
         kiloShots.map((shot) => (
           <figure class="phone-card">
             <div class="phone-bezel">
-              <img src={shot.src} width="780" height="1696" alt={shot.alt} loading="lazy" />
+              <img src={shot.src} width="780" height="1696" alt={shot.alt} loading="eager" fetchpriority="high" />
             </div>
             <figcaption class="phone-cap">
               <span class="phone-code">{shot.code}</span>
@@ -180,7 +180,8 @@ const kiloShots = [
               width={relightDemo.width}
               height={relightDemo.height}
               alt={relightDemo.label}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
           </div>
           <figcaption class="note film-cap">
@@ -194,7 +195,7 @@ const kiloShots = [
             relightDemo.previews.map((shot) => (
               <figure class="relight-tile">
                 <div class="relight-thumb">
-                  <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
+                  <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="eager" decoding="async" />
                 </div>
                 <figcaption class="relight-cap">
                   <span class="phone-code">{shot.code}</span>
@@ -212,7 +213,7 @@ const kiloShots = [
   <div class="sub-grid">
     <article class="card card-sub" aria-labelledby="p-taco" data-reveal>
       <a class="media-box" href="/taco">
-        <img src="/work/taco-plate.jpg" width="1280" height="640" alt={t.altTaco} loading="lazy" />
+        <img src="/work/taco-plate.jpg" width="1280" height="640" alt={t.altTaco} loading="eager" decoding="async" />
       </a>
       <div class="sub-body">
         <div class="meta-row">
@@ -749,18 +750,127 @@ const kiloShots = [
     }
   }
 
-  @media (max-width: 760px) {
-    .kilo-screens, .soccer-specs, .relight-strip {
-      grid-template-columns: 1fr;
+  @media (max-width: 767px) {
+    .sec-head {
+      margin-bottom: 1.15rem;
+      gap: 0.5rem;
+    }
+    .card-kilo,
+    .card-soccer,
+    .card-relight {
+      padding: 1rem;
+    }
+    .card-soccer,
+    .card-relight {
+      margin-top: 1rem;
+    }
+    .card-kilo {
+      gap: 1rem;
+    }
+    .kilo-top,
+    .soccer-grid {
+      gap: 1rem;
+    }
+    .meta-row {
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+    .proj-name {
+      font-size: clamp(1.6rem, 6.8vw, 2.2rem);
+    }
+    .proj-name-sm {
+      font-size: clamp(1.35rem, 5.8vw, 1.8rem);
+    }
+    .proj-summary {
+      margin-top: 0.65rem;
+      font-size: 0.94rem;
+      line-height: 1.48;
+    }
+    .metrics {
+      gap: 0.35rem;
+      margin-top: 0.85rem;
+    }
+    .metrics li {
+      padding: 0.22rem 0.5rem;
+      font-size: 0.72rem;
+    }
+    .card-links {
+      margin-top: 1rem;
+      gap: 0.5rem 1rem;
+    }
+    .card-links .btn {
+      min-height: 2.75rem;
+      padding: 0 1.1rem;
+      font-size: 0.9rem;
+    }
+    .kilo-screens {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding-top: 1rem;
+    }
+    .phone-card {
+      padding: 0.45rem 0.35rem;
+      gap: 0.4rem;
     }
     .phone-bezel {
-      max-width: 248px;
+      max-width: 100%;
+      border-radius: 14px;
+      padding: 3px;
+    }
+    .phone-bezel img {
+      border-radius: 11px;
+    }
+    .phone-cap {
+      font-size: 0.64rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+      line-height: 1.25;
+    }
+    .phone-code {
+      font-size: 0.62rem;
+    }
+    .soccer-specs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+    .spec-item {
+      padding: 0.5rem 0.6rem;
+    }
+    .spec-item dd {
+      font-size: 0.76rem;
+    }
+    .relight-strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+    .relight-cap {
+      padding: 0.35rem 0.4rem;
+      font-size: 0.66rem;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+    .sub-grid {
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .sub-body {
+      padding: 1rem;
+    }
+    .sub-body .card-links {
+      padding-top: 0.85rem;
     }
     .ops-visual {
       aspect-ratio: auto;
+      padding: 0.75rem;
     }
     .ops-rail {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+    .ops-node {
+      padding: 0.55rem 0.6rem;
     }
   }
 

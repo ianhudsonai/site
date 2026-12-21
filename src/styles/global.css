@@ -167,6 +167,12 @@ body::after {
   padding: clamp(4.5rem, 8.5vw, 7.5rem) var(--m) 0;
 }
 
+@media (max-width: 767px) {
+  .sec {
+    padding: 2.5rem var(--m) 0;
+  }
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -213,8 +219,10 @@ body::after {
   line-height: 1.5;
 }
 
-/* Elements that animate in start subtly dimmed only when motion script runs. */
-html.motion [data-reveal] { opacity: 0.2; }
+/* Content always renders at full opacity immediately; scroll motion never gates readability. */
+[data-reveal] {
+  opacity: 1;
+}
 
 h1, h2, h3 { text-wrap: balance; }
 
@@ -230,6 +238,17 @@ h1, h2, h3 { text-wrap: balance; }
 /* Reduced motion keeps colour feedback and drops movement. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
   .hard { transition: background-color 0.3s, color 0.3s; }
   .hard:hover, .hard:focus-visible, .hard:active { translate: none; }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  body::after {
+    display: none;
+  }
 }

@@ -29,31 +29,51 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
   <Nav page="kilo" lang={lang} />
   <main id="main">
     <header class="top">
-      <div class="top-head">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="h-d">{t.title}</h1>
-      </div>
-
-      <div class="top-grid">
-        <div class="top-copy">
+      <div class="top-split">
+        <div class="top-main">
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h1 class="h-d">{t.title}</h1>
           <p class="lead intro">{t.intro}</p>
           <p class="hero-acts">
             <a class="btn" href="#ledger">{t.heroLedgerCta} <span aria-hidden="true">↓</span></a>
             <a class="btn btn-ghost" href="https://kiloapp.com.br">{t.heroWaitlistCta}</a>
             <a class="tl" href={href(lang, '/#work')}><span aria-hidden="true">←</span> {t.heroBackWork}</a>
           </p>
+
+          <dl class="facts-card">
+            {
+              t.facts.map(([k, v]) => (
+                <div class="fact-item">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
 
-        <dl class="facts-card">
-          {
-            t.facts.map(([k, v]) => (
-              <div class="fact-item">
-                <dt>{k}</dt>
-                <dd>{v}</dd>
+        <figure class="top-visual">
+          <span class="hero-phone-pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span>{t.heroPhoneBadge}</span>
+          </span>
+          <div class="hero-phone-chassis">
+            <div class="hero-phone-screen">
+              <div class="dynamic-island" aria-hidden="true">
+                <span class="island-lens"></span>
               </div>
-            ))
-          }
-        </dl>
+              <img
+                src={`/kilo/today-${lang}.webp`}
+                width="780"
+                height="1696"
+                alt={p.altFood}
+                loading="eager"
+                decoding="sync"
+                fetchpriority="high"
+              />
+            </div>
+          </div>
+        </figure>
       </div>
     </header>
 
@@ -93,7 +113,7 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
             kiloScreens.map((shot) => (
               <figure class="phone-card">
                 <div class="phone-bezel">
-                  <img src={shot.src} width="780" height="1696" alt={shot.alt} loading="lazy" />
+                  <img src={shot.src} width="780" height="1696" alt={shot.alt} loading="eager" fetchpriority="high" />
                 </div>
                 <figcaption class="phone-cap">
                   <span class="phone-code">{shot.code}</span>
@@ -148,7 +168,7 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
         </div>
         <figure class="search-card" data-reveal>
           <div class="search-frame">
-            <img src="/kilo/film-food-search.jpg" width="960" height="540" alt={t.altSearch} loading="lazy" />
+            <img src="/kilo/film-food-search.jpg" width="960" height="540" alt={t.altSearch} loading="eager" decoding="async" />
           </div>
           <figcaption class="note film-cap">
             <span class="cap-tag">{t.searchTag}</span>
@@ -326,34 +346,39 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
   .top {
     max-width: 1440px;
     margin-inline: auto;
-    padding: clamp(2.5rem, 6vw, 4.75rem) var(--m) 0;
+    padding: clamp(1.75rem, 3.6vw, 3rem) var(--m) 0;
   }
-  .top-head h1 {
-    max-width: 18ch;
-  }
-  .top-grid {
-    margin-top: clamp(1.75rem, 3.2vw, 2.5rem);
+  .top-split {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
-    align-items: start;
+    grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
+    gap: clamp(1.75rem, 4vw, 3.75rem);
+    align-items: center;
+  }
+  .top-main {
+    min-width: 0;
+  }
+  .top-main h1 {
+    max-width: 16ch;
+    font-size: clamp(2.35rem, 4.6vw, 4.45rem);
   }
   .intro {
-    max-width: 44ch;
+    margin-top: clamp(1.1rem, 2.2vw, 1.5rem);
+    max-width: 48ch;
     color: var(--fg);
   }
   .hero-acts {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 1.25rem;
-    margin-top: 1.65rem;
+    gap: 0.7rem 1.1rem;
+    margin-top: 1.35rem;
   }
   .facts-card {
+    margin-top: 1.5rem;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.5rem;
-    padding: clamp(1.25rem, 2.4vw, 1.75rem);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem 1.25rem;
+    padding: clamp(1rem, 1.8vw, 1.35rem) clamp(1.1rem, 2vw, 1.5rem);
     background: var(--surface);
     border: 1px solid var(--border);
     border-top: 2px solid var(--accent);
@@ -367,11 +392,105 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
     color: var(--muted);
   }
   .fact-item dd {
-    margin-top: 0.3rem;
+    margin-top: 0.25rem;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     line-height: 1.3;
     color: var(--fg);
+  }
+
+  /* Above-the-fold Kilo iOS Today phone showcase */
+  .top-visual {
+    position: relative;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    width: clamp(232px, 20vw, 272px);
+  }
+  .top-visual::before {
+    content: '';
+    position: absolute;
+    inset: -14% -24%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, rgba(243, 212, 56, 0.11) 0%, rgba(243, 212, 56, 0.025) 45%, transparent 72%);
+  }
+  .hero-phone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.24rem 0.6rem;
+    background: rgba(16, 17, 19, 0.88);
+    border: 1px solid rgba(237, 235, 231, 0.15);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .pill-dot {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 999px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .hero-phone-chassis {
+    position: relative;
+    width: 100%;
+    padding: 8px;
+    border-radius: 42px;
+    background: linear-gradient(148deg, #43444a 0%, #202125 22%, #111114 58%, #2a2b30 100%);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      inset 0 1px 0.5px rgba(255, 255, 255, 0.26),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.85),
+      0 32px 68px -12px rgba(0, 0, 0, 0.9),
+      0 12px 26px -6px rgba(0, 0, 0, 0.78),
+      0 0 58px -16px rgba(243, 212, 56, 0.16);
+  }
+  .hero-phone-screen {
+    position: relative;
+    border-radius: 34px;
+    overflow: hidden;
+    background: #0a0a0b;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+  .hero-phone-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 780 / 1696;
+  }
+  .dynamic-island {
+    position: absolute;
+    top: 2.25%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28.5%;
+    height: 2.75%;
+    border-radius: 999px;
+    background: #050506;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.07),
+      inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    z-index: 3;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 11%;
+  }
+  .island-lens {
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 38% 38%, #283552 0%, #0b1020 55%, #040507 100%);
+    box-shadow: inset 0 0 1px rgba(120, 165, 255, 0.45);
   }
 
   /* Shared section head */
@@ -389,7 +508,7 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
 
   /* Showcase: 45 s film + 3 dark-mode iOS Simulator frames */
   .showcase {
-    padding-top: clamp(3rem, 5.5vw, 4.75rem);
+    padding-top: clamp(2.5rem, 4.8vw, 4rem);
   }
   .showcase-card {
     padding: clamp(1.35rem, 3vw, 2.5rem);
@@ -1013,8 +1132,14 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
     color: var(--fg);
   }
 
+  @media (max-width: 1120px) {
+    .facts-card {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (max-width: 960px) {
-    .top-grid,
+    .top-split,
     .sec-head,
     .ledger-grid,
     .cols,
@@ -1022,7 +1147,7 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
     .pair,
     .explore-grid,
     .next {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .sec-lead {
       justify-self: start;
@@ -1051,19 +1176,135 @@ const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
     }
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 767px) {
+    .top {
+      padding-top: 1.25rem;
+    }
+    .top-split {
+      gap: 1.25rem;
+    }
+    .intro {
+      margin-top: 0.85rem;
+      font-size: 1rem;
+      line-height: 1.44;
+    }
+    .top-visual {
+      width: 100%;
+      max-width: 224px;
+      margin-inline: auto;
+    }
+    .hero-acts {
+      margin-top: 1rem;
+      gap: 0.55rem 0.85rem;
+    }
+    .hero-acts .btn {
+      min-height: 2.75rem;
+      padding: 0 1rem;
+      font-size: 0.88rem;
+    }
+    .facts-card {
+      margin-top: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 0.85rem;
+      padding: 0.85rem;
+    }
+    .fact-item dd {
+      font-size: 0.84rem;
+    }
+    .sec-head {
+      margin-bottom: 1.1rem;
+      gap: 0.5rem;
+    }
+    .showcase {
+      padding-top: 2.25rem;
+    }
+    .showcase-card,
+    .ledger-card,
+    .table-card,
+    .rules,
+    .bug,
+    .explore-card,
+    .avail-card {
+      padding: 1rem;
+    }
+    .showcase-card {
+      gap: 1rem;
+    }
+    .ledger-pts {
+      margin-top: 0.75rem;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .ledger-proofs {
+      padding-top: 0.9rem;
+      gap: 0.35rem;
+    }
+    .ledger-proofs li {
+      padding: 0.22rem 0.5rem;
+      font-size: 0.72rem;
+    }
+    .panes {
+      padding: 1.15rem;
+    }
+    tbody th,
+    tbody td {
+      padding: 0.7rem 0;
+      font-size: 0.92rem;
+    }
+    .rules li {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.92rem;
+    }
     .kilo-screens {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      padding-top: 1rem;
+    }
+    .phone-card {
+      padding: 0.45rem 0.35rem;
+      gap: 0.4rem;
     }
     .phone-bezel {
-      max-width: 248px;
+      max-width: 100%;
+      border-radius: 14px;
+      padding: 3px;
     }
-  }
-
-  @media (max-width: 540px) {
-    .facts-card,
+    .phone-bezel img {
+      border-radius: 11px;
+    }
+    .phone-cap {
+      font-size: 0.64rem;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.12rem;
+      line-height: 1.25;
+    }
+    .phone-code {
+      font-size: 0.62rem;
+    }
+    .ledger-grid,
+    .pair,
+    .explore-grid {
+      gap: 0.8rem;
+    }
+    .cols {
+      gap: 1.15rem;
+      margin-top: 1rem;
+    }
     .stats-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      margin-top: 1.1rem;
+    }
+    .stat {
+      padding: 0.9rem;
+    }
+    .v {
+      font-size: clamp(1.85rem, 6.8vw, 2.4rem);
+    }
+    .next {
+      gap: 1.25rem;
+      padding-bottom: 3rem;
     }
   }
 
