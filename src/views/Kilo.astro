@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
@@ -19,7 +18,7 @@ const soccerSiteHref = `${href(lang, '/')}#p-soccer`;
 const soccerRepoHref = 'https://github.com/ianhudsonai/soccer-playbook';
 ---
 
-<Base lang={lang} alt="/kilo" title={`${t.title} | ${site.name}`} description={t.description}>
+<Base lang={lang} alt="/kilo" title={t.seoTitle} description={t.description}>
   <a
     href="#main"
     class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent"
