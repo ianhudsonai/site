@@ -15,28 +15,135 @@ interface Props {
 
 const { lang = 'en', alt } = Astro.props;
 const local = data(lang);
-const { title = `${site.name}: ${local.site.role}`, description = local.site.description } = Astro.props;
-const projects = local.projects;
+const { title = local.site.seoTitle, description = local.site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 // Built pages live at /kilo/ and /pt/kilo/, so the alternates end in a slash like the canonical and the sitemap.
 const slash = (p: string) => (p.endsWith('/') ? p : `${p}/`);
 const alternates = alt ? langs.map((l) => ({ hreflang: htmlLang[l], href: new URL(slash(href(l, alt)), site.url).href })) : [];
 const ogImage = new URL('/og.png', site.url).href;
+const personId = `${site.url}/#person`;
+const websiteId = `${site.url}/#website`;
+const projectsListId = `${site.url}/#projects`;
+const [kiloProj, soccerProj, relightProj, tacoProj] = local.projects;
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: site.name,
-  jobTitle: local.site.role,
-  description: local.site.description,
-  url: site.url,
-  email: `mailto:${links.email}`,
-  sameAs: [links.github, links.linkedin, links.x],
-  owns: projects.map((p) => ({
-    '@type': 'SoftwareApplication',
-    name: p.name,
-    description: p.summary,
-    url: p.href.startsWith('/') ? new URL(p.href, site.url).href : p.href,
-  })),
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: site.name,
+      alternateName: site.alternateName,
+      jobTitle: site.jobTitle,
+      description: local.site.description,
+      url: site.url,
+      image: ogImage,
+      email: `mailto:${links.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'São Paulo',
+        addressRegion: 'SP',
+        addressCountry: 'BR',
+      },
+      knowsLanguage: ['pt-BR', 'en'],
+      knowsAbout: [
+        'Product Ownership',
+        'Quality Assurance',
+        'iOS Simulator QA',
+        'AI Agent Operations',
+        'Evaluation Benchmarks',
+        'Support Operations',
+        'Model Context Protocol (MCP)',
+        'Brazilian TACO Nutrition Data',
+      ],
+      sameAs: [links.github, links.linkedin, links.x],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': websiteId,
+      url: site.url,
+      name: local.site.seoTitle,
+      alternateName: 'ianhudson.dev',
+      inLanguage: ['en', 'pt-BR'],
+      description: local.site.description,
+      author: { '@id': personId },
+      publisher: { '@id': personId },
+    },
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: htmlLang[lang],
+      isPartOf: { '@id': websiteId },
+      about: { '@id': personId },
+    },
+    {
+      '@type': 'ItemList',
+      '@id': projectsListId,
+      name: lang === 'pt' ? 'Ian Hudson Vieira — Projetos e Provas Públicas' : 'Ian Hudson Vieira — Selected Projects & Public Proof',
+      numberOfItems: 4,
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: kiloProj.name,
+            applicationCategory: 'HealthApplication',
+            operatingSystem: 'iOS',
+            url: 'https://kiloapp.com.br',
+            sameAs: `${site.url}/kilo/`,
+            description: kiloProj.summary,
+            author: { '@id': personId },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: tacoProj.name,
+            url: 'https://www.npmjs.com/package/taco-br-mcp',
+            codeRepository: 'https://github.com/ianhudsonai/taco-br-mcp',
+            sameAs: ['https://github.com/ianhudsonai/taco-br-mcp', 'https://www.npmjs.com/package/taco-br-mcp', `${site.url}/taco/`],
+            license: 'https://opensource.org/licenses/MIT',
+            programmingLanguage: 'TypeScript',
+            description: tacoProj.summary,
+            author: { '@id': personId },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: soccerProj.name,
+            alternateName: 'soccer-playbook',
+            url: 'https://github.com/ianhudsonai/soccer-playbook',
+            codeRepository: 'https://github.com/ianhudsonai/soccer-playbook',
+            programmingLanguage: 'Python',
+            description: soccerProj.summary,
+            author: { '@id': personId },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          item: {
+            '@type': 'SoftwareSourceCode',
+            name: relightProj.name,
+            alternateName: 'relight-3d',
+            url: 'https://github.com/ianhudsonai/relight-3d',
+            codeRepository: 'https://github.com/ianhudsonai/relight-3d',
+            programmingLanguage: ['JavaScript', 'WGSL', 'GLSL'],
+            description: relightProj.summary,
+            author: { '@id': personId },
+          },
+        },
+      ],
+    },
+  ],
 };
 ---
 
@@ -47,15 +154,23 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
     <meta name="theme-color" content="#0b0b0c" />
     <link rel="canonical" href={canonical} />
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     {alt && <link rel="alternate" hreflang="x-default" href={new URL(slash(alt), site.url).href} />}
+    <link rel="me" href={links.github} />
+    <link rel="me" href={links.linkedin} />
+    <link rel="me" href={links.x} />
     <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/json" href="/resume.json" title="Resume (JSON)" />
+    <link rel="alternate" type="text/plain" href="/resume.txt" title="Resume (plain text)" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs summary" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full site text for LLMs" />
+    <link rel="alternate" type="application/json" href="/ai-index.json" title="Site index (JSON)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={ogLocale[lang]} />
@@ -68,6 +183,8 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ianhudsonai" />
+    <meta name="twitter:creator" content="@ianhudsonai" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

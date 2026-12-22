@@ -3,26 +3,38 @@
 export const site = {
   url: 'https://ianhudson.dev',
   name: 'Ian Hudson Vieira',
-  role: 'Bilingual builder seeking remote support, QA or AI ops work',
-  tagline: 'I build Kilo with AI coding agents.',
+  alternateName: 'ianhudsonai',
+  jobTitle: 'Solo Product Owner, QA & AI Operations',
+  role: 'Solo Product Owner, QA & AI Operations',
+  seoTitle: 'Ian Hudson Vieira — Solo Product Owner, QA & AI Operations (ianhudsonai)',
+  tagline: 'Solo Product Owner, QA & AI Operations directing AI coding agents on Kilo.',
+  roleFraming:
+    'AI coding agents write the code and help produce daily short-form content. Ian Hudson Vieira owns product specs, QA gates, evaluation benchmarks, and final ship calls.',
   description:
-    'Ian Hudson Vieira is a solo builder in São Paulo, Brazil. Kilo is an offline-first iPhone workout and food app with 8,000+ automated tests. Brazilian Soccer Tactical Playbook is a 3D sports computer-vision tracking engine. Relight 3D Studio is an open-source WebGPU/WebGL2 3D relighting engine. taco-br-mcp is an open-source MCP server for Brazil’s TACO food table.',
+    'Ian Hudson Vieira (ianhudsonai) — Solo Product Owner, QA & AI Operations in São Paulo (PT/EN). Directs AI coding agents on Kilo (kiloapp.com.br), taco-br-mcp (npm & official MCP Registry), soccer-playbook, and relight-3d; enrolled at FIAP (AI Management, Feb 2027).',
   location: 'São Paulo, Brazil',
   timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
   intro:
-    'I build Kilo with AI agents — 682 merged changes in 4 months, 8,000+ automated tests, and 5 automatic checks on every change.',
+    'I direct AI coding agents on Kilo — 682+ merged PRs, 8,000+ automated tests, 5 CI gates, and full visual & eval QA.',
   seeking: 'Full-time remote',
+  education: {
+    summary:
+      'Colégio A. Einstein coursework (São Paulo) + US senior exchange year at Cowanesque Valley High School (PA, Aug 2024–Jun 2025; Brazilian high-school validation pending, no diploma issued yet). Enrolled at FIAP — Superior de Tecnologia em Gestão de Inteligência Artificial (100% online, starting February 2027).',
+    fiap: 'FIAP — Superior de Tecnologia em Gestão de Inteligência Artificial (100% online, starting February 2027)',
+    highSchool:
+      'Colégio A. Einstein coursework + Cowanesque Valley High School US senior exchange year (Brazilian validation pending; no diploma issued yet)',
+  },
   about: [
-    "I'm Ian, a solo builder in São Paulo.",
-    'I build Kilo, an offline-first iPhone app for logging workouts and food, made for Brazil. It is pre-launch with the waitlist open at kiloapp.com.br. I also built Brazilian Soccer Tactical Playbook, an open-source 3D sports vision tracking engine, Relight 3D Studio, an open-source WebGPU/WebGL2 3D relighting engine, and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP registry.',
-    'AI agents write the code and help produce daily short-form content. I set the specs, build the quality gates, run iPhone QA, and make every final call. Completed Colégio A. Einstein coursework and a US senior exchange year at Cowanesque Valley High School (PA); enrolled at FIAP (AI Management, online) starting February 2027.',
+    "I'm Ian Hudson Vieira (ianhudsonai), a Solo Product Owner, QA & AI Operations builder in São Paulo, Brazil.",
+    'I own Kilo, an offline-first iPhone app for logging workouts and food made for Brazil (pre-launch waitlist open at kiloapp.com.br; zero active users or revenue yet). I also directed Brazilian Soccer Tactical Playbook (soccer-playbook), an open-source 3D sports vision tracking engine, Relight 3D Studio (relight-3d), an open-source WebGPU/WebGL2 3D relighting engine, and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP Registry.',
+    'AI coding agents write the code and help produce daily short-form content. I own the product specs, QA gates, evaluation benchmarks (including Kilo’s 150-query BR TACO food-search IR eval at MRR@1=0.98 and 999 golden 4-mode visual regression baselines across 42 journeys), and every final ship call. Completed Colégio A. Einstein coursework and a US senior exchange year at Cowanesque Valley High School (PA; Brazilian validation pending, no diploma issued yet); enrolled at FIAP (Gestão de Inteligência Artificial, 100% online) starting February 2027.',
   ],
   nowUpdated: 'Dec 2026',
   now: [
-    'Getting Kilo ready for launch. Waitlist open at kiloapp.com.br.',
+    'Getting Kilo ready for launch (pre-launch waitlist open at kiloapp.com.br).',
     'Looking for a full-time remote role in support, QA, or AI ops & data quality outside Brazil.',
-    'Starting FIAP Tecnólogo em Gestão de Inteligência Artificial (online) in February 2027.',
+    'Starting FIAP Superior de Tecnologia em Gestão de Inteligência Artificial (online) in February 2027.',
   ],
 };
 
@@ -77,6 +89,72 @@ export const links = {
   x: 'https://x.com/ianhudsonai',
   email: 'ianhudson.ai@gmail.com',
 } as const;
+
+export interface ProofAnchor {
+  id: 'kilo' | 'taco-br-mcp' | 'soccer-playbook' | 'relight-3d' | 'linkedin' | 'x';
+  name: string;
+  kind: 'product' | 'open-source' | 'profile';
+  url: string;
+  secondaryUrls?: string[];
+  summary: string;
+}
+
+/** Six verified public proof anchors linking Ian Hudson Vieira (ianhudsonai) across web, code, and social. */
+export const proofAnchors: ProofAnchor[] = [
+  {
+    id: 'kilo',
+    name: 'Kilo',
+    kind: 'product',
+    url: 'https://kiloapp.com.br',
+    secondaryUrls: ['https://ianhudson.dev/kilo/'],
+    summary:
+      'Pre-launch offline-first iPhone workout & food app for Brazil (waitlist open; zero users/revenue yet). 682+ merged PRs, 8,000+ automated tests, 150-query BR TACO food-search IR eval (MRR@1=0.98), and 999 golden 4-mode visual regression baselines across 42 journeys.',
+  },
+  {
+    id: 'taco-br-mcp',
+    name: 'taco-br-mcp',
+    kind: 'open-source',
+    url: 'https://www.npmjs.com/package/taco-br-mcp',
+    secondaryUrls: ['https://github.com/ianhudsonai/taco-br-mcp', 'https://ianhudson.dev/taco/'],
+    summary:
+      'Open-source MIT MCP server on npm and the official MCP Registry exposing Brazil’s TACO 4th ed. + IBGE POF nutrition tables (45/45 evals with server vs 31–39/45 without across 270 runs / 3 models).',
+  },
+  {
+    id: 'soccer-playbook',
+    name: 'Brazilian Soccer Tactical Playbook (soccer-playbook)',
+    kind: 'open-source',
+    url: 'https://github.com/ianhudsonai/soccer-playbook',
+    secondaryUrls: [
+      'https://github.com/ianhudsonai/soccer-playbook/blob/main/GUIDE.md',
+      'https://github.com/ianhudsonai/soccer-playbook/blob/main/soccer_playbook_colab.ipynb',
+    ],
+    summary:
+      'Open-source 3D sports vision tracking engine turning a 12.8s Copa do Brasil 2026 Final clip (Palmeiras 2–1 Grêmio) into a split-screen 2D FIFA tactical board with PnLCalib 4-DOF calibration, FIFA Law 11 3D VAR offside line, Gaussian Pitch Control, and 9/9 unit tests.',
+  },
+  {
+    id: 'relight-3d',
+    name: 'Relight 3D Studio (relight-3d)',
+    kind: 'open-source',
+    url: 'https://github.com/ianhudsonai/relight-3d',
+    secondaryUrls: ['https://github.com/ianhudsonai/relight-3d/blob/main/GUIDE.md'],
+    summary:
+      'Open-source WebGPU (WGSL) + WebGL2 3D photograph relighting engine in browser: 56,448-tri displaced mesh, 32-step heightfield raymarched cast shadows, 3 baked PBR scenes, zero dependencies, and 7/7 unit tests.',
+  },
+  {
+    id: 'linkedin',
+    name: 'LinkedIn (Ian Hudson Vieira)',
+    kind: 'profile',
+    url: links.linkedin,
+    summary: 'Verified LinkedIn profile for Ian Hudson Vieira — Solo Product Owner, QA & AI Operations.',
+  },
+  {
+    id: 'x',
+    name: 'X (@ianhudsonai)',
+    kind: 'profile',
+    url: links.x,
+    summary: 'Verified X profile (@ianhudsonai) documenting Kilo QA, eval benchmarks, and multi-agent ops.',
+  },
+];
 
 export const kiloFilm = {
   label: 'Kilo product film',
@@ -147,8 +225,14 @@ export const projects: Project[] = [
     kind: 'iPhone app · Brazil',
     status: 'Pre-launch',
     summary:
-      'Offline-first workout and food tracker built for Brazil. Custom TACO lookup, interactive iOS Simulator QA, and strict regression gates.',
-    metrics: ['8,000+ automated tests', '682 merged changes', 'Offline-first iOS', 'PT-BR + EN'],
+      'Offline-first workout and food tracker for Brazil (pre-launch). Custom TACO lookup, 150-query IR eval (MRR@1=0.98), 999 golden 4-mode visual baselines, and strict regression gates.',
+    metrics: [
+      '682+ merged PRs',
+      '8,000+ automated tests',
+      '150-query TACO eval (MRR@1=0.98)',
+      '999 visual baselines (42 journeys)',
+      'Offline-first iOS · PT-BR + EN',
+    ],
     href: 'https://kiloapp.com.br',
     cta: 'kiloapp.com.br',
     links: [{ label: 'kiloapp.com.br', href: 'https://kiloapp.com.br' }, kiloFilm],

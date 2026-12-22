@@ -1,3 +1,10 @@
+# Machine-readable endpoints for AI assistants and crawlers:
+# https://ianhudson.dev/llms.txt
+# https://ianhudson.dev/llms-full.txt
+# https://ianhudson.dev/ai-index.json
+# https://ianhudson.dev/resume.json
+# https://ianhudson.dev/resume.txt
+
 User-agent: *
 Allow: /
 

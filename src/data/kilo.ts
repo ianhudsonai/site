@@ -3,7 +3,17 @@
 // Recount before changing a number: merged PRs with `gh pr list --state merged --limit 2000`, test files with
 // `git ls-tree -r origin/main --name-only | grep -E '\.(test|spec)\.(ts|tsx|js|jsx)$'`, checks in `.github/workflows/ci.yml`.
 
-export const countedOn = '15 December 2026';
+export const countedOn = '21 December 2026';
+
+export const kiloQa = {
+  verifiedOn: '2026-12-21',
+  mergedPrs: '682+ merged PRs (712 verified on main as of 21 Dec 2026)',
+  automatedTests: '8,000+ automated tests across 719 test files',
+  ciGates: '5 mandatory GitHub Actions CI gates on every change',
+  foodSearchEval: '150-query BR TACO food-search IR eval: MRR@1=0.98 across 3,695 catalog foods',
+  visualBaselines:
+    '999 golden 4-mode visual regression baselines across 42 journeys (PT-BR & EN × light & dark; 0 language, decimal, date, or undefined leaks)',
+} as const;
 
 export interface Stat {
   value: string;
@@ -14,13 +24,13 @@ export interface Stat {
 export const stats: Stat[] = [
   {
     value: '682+',
-    label: 'changes merged (4 mo)',
-    source: 'Kilo PRs on main, 10 Aug–15 Dec 2026.',
+    label: 'merged PRs (4+ mo)',
+    source: '712 merged PRs on main, 10 Aug–21 Dec 2026.',
   },
   {
     value: '8,000+',
     label: 'automated tests',
-    source: 'Across 700 test files on main, 15 Dec 2026.',
+    source: 'Across 719 test files on main, 21 Dec 2026.',
   },
   {
     value: '5',
@@ -69,24 +79,24 @@ export const ledger: LedgerItem[] = [
   {
     code: '03',
     category: 'Visual QA Gate',
-    title: '112% iOS Simulator proof before ship',
+    title: '999 golden 4-mode visual baselines',
     points: [
-      'Every UI change is inspected side-by-side on native iOS Simulator screenshots across PT-BR & EN, dark & light modes, at 112% Dynamic Type.',
+      '999 golden 4-mode visual regression baselines captured across 42 journeys (PT-BR & EN × light & dark) with SSIM diffing and 0 language, decimal, date, or undefined leaks.',
+      'Every UI change is inspected side-by-side on native iOS Simulator screenshots at 112% Dynamic Type before ship.',
       'Independent 3-judge visual audit scored core screens launch-ready: Hoje 9.53/10, Live Workout 9.00/10, and Settings 8.63/10.',
-      'Catches unit rounding leaks, light-mode contrast dips, and layout clipping before TestFlight.',
     ],
-    proofs: ['Hoje 9.53/10', 'Live Workout 9.00/10', 'Settings 8.63/10'],
+    proofs: ['999 baselines · 42 journeys', 'Hoje 9.53/10', 'Live Workout 9.00/10'],
   },
   {
     code: '04',
-    category: 'Automated CI',
-    title: '8,000+ tests & 5 mandatory gates',
+    category: 'Automated CI & Evals',
+    title: '8,000+ tests & 150-query TACO IR eval',
     points: [
-      '682+ merged changes in 4 months guarded by 8,000+ automated tests across 700 test files.',
-      'Different non-author agent reviews every PR (max 3 fix rounds before rethinking the spec).',
-      'Repeat bugs become build-failing regression tests alongside bundle-graph and secret scans.',
+      '682+ merged PRs (712 verified on main) guarded by 8,000+ automated tests across 719 test files and 5 mandatory CI gates.',
+      'Deterministic 150-query BR TACO food-search IR eval scores MRR@1=0.98 across 3,695 catalog foods, paired with a 500-workout runtime performance harness.',
+      'Different non-author agent reviews every PR (max 3 fix rounds before rethinking the spec); repeat bugs become build-failing regression tests.',
     ],
-    proofs: ['682+ merged PRs', '8,000+ tests · 700 files', '5 CI gates'],
+    proofs: ['682+ merged PRs', '8,000+ tests · 719 files', '150-query eval · MRR@1=0.98'],
   },
 ];
 

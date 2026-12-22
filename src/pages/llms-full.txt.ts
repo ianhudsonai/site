@@ -1,15 +1,23 @@
 import type { APIRoute } from 'astro';
-import { site, links, projects, hire } from '../data/site';
-import { stats, gate, bugs, countedOn } from '../data/kilo';
+import { site, links, projects, proofAnchors, hire } from '../data/site';
+import { stats, ledger, gate, bugs, countedOn, kiloQa } from '../data/kilo';
 
 // The whole site as one plain-text document, for agents that want everything in a single fetch.
 export const GET: APIRoute = () => {
-  const body = `# ${site.name}
+  const body = `# ${site.name} (${site.alternateName})
 
-${site.role}. ${site.tagline}
+${site.jobTitle}. ${site.tagline}
 
 Source: ${site.url}
-Based in ${site.location}. Speaks ${site.languages}.
+Based in ${site.location} (${hire.timezone}). Speaks ${site.languages}.
+
+## Role & Honest Framing
+
+${site.roleFraming}
+
+## Education
+
+${site.education.summary}
 
 ## About
 
@@ -20,13 +28,28 @@ ${site.about.join('\n\n')}
 ${hire.where}. Roles: ${hire.roles.join(', ')}.
 ${hire.languages.map((l) => `- ${l.name}: ${l.level}`).join('\n')}
 - Time zone: ${hire.timezone}
+- Education: ${hire.education}
 
-## Kilo: how I ship with AI agents (${site.url}/kilo)
+## Verified Public Proof Anchors (6)
+
+${proofAnchors.map((a, i) => `${i + 1}. ${a.name} — ${a.url}${a.secondaryUrls ? ` (also: ${a.secondaryUrls.join(', ')})` : ''}\n   ${a.summary}`).join('\n\n')}
+
+## Kilo: how I ship with AI agents (${site.url}/kilo/)
 
 ${gate.map((g) => `- ${g}`).join('\n')}
 
+Verified QA Benchmarks (${kiloQa.verifiedOn}):
+- ${kiloQa.mergedPrs}
+- ${kiloQa.automatedTests}
+- ${kiloQa.ciGates}
+- ${kiloQa.foodSearchEval}
+- ${kiloQa.visualBaselines}
+
 Numbers (counted on ${countedOn}):
 ${stats.map((s) => `- ${s.value} ${s.label}. ${s.source}`).join('\n')}
+
+Pre-Launch Verification Ledger:
+${ledger.map((l) => `- [${l.code} · ${l.category}] ${l.title}: ${l.points.join(' ')}`).join('\n')}
 
 Bugs caught before launch:
 ${bugs.map((b) => `- ${b.title} (${b.when}). ${b.cause} ${b.guard}`).join('\n')}
@@ -45,6 +68,15 @@ ${site.now.map((l) => `- ${l}`).join('\n')}
 - LinkedIn: ${links.linkedin}
 - X: ${links.x}
 - Email: ${links.email}
+
+## Machine-readable endpoints
+
+- ${site.url}/resume.json
+- ${site.url}/resume.txt
+- ${site.url}/llms.txt
+- ${site.url}/llms-full.txt
+- ${site.url}/ai-index.json
+- ${site.url}/sitemap-index.xml
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };

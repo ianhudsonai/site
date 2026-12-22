@@ -27,13 +27,15 @@ const elsewhere = [
     </ul>
     <ul>
       <li class="h">{t.footer.elsewhere}</li>
-      {elsewhere.map(([l, h]) => <li><a href={h}>{l}</a></li>)}
+      {elsewhere.map(([l, h]) => <li><a href={h} rel="me noopener noreferrer">{l}</a></li>)}
     </ul>
     <ul>
       <li class="h">{t.footer.agents}</li>
       <li><a href="/resume.json">resume.json</a></li>
-      <li><a href="/llms.txt">llms.txt</a></li>
       <li><a href="/resume.txt">resume.txt</a></li>
+      <li><a href="/llms.txt">llms.txt</a></li>
+      <li><a href="/llms-full.txt">llms-full.txt</a></li>
+      <li><a href="/ai-index.json">ai-index.json</a></li>
     </ul>
     <ul>
       <li class="h">{t.footer.reach}</li>

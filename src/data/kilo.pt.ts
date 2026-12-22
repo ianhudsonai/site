@@ -1,18 +1,18 @@
 // Brazilian Portuguese version of kilo.ts for /pt/. Same facts, same order; recount in kilo.ts first, then mirror here.
 import type { Stat, LedgerItem, Check, Step, Bug } from './kilo';
 
-export const countedOn = '15 de dezembro de 2026';
+export const countedOn = '21 de dezembro de 2026';
 
 export const stats: Stat[] = [
   {
     value: '682+',
-    label: 'mudanças incorporadas (4 m)',
-    source: 'PRs na branch principal, 10 ago–15 dez 2026.',
+    label: 'PRs incorporados (4+ m)',
+    source: '712 PRs no main, 10 ago–21 dez 2026.',
   },
   {
     value: '8.000+',
     label: 'testes automáticos',
-    source: 'Em 700 arquivos de teste na branch principal, 15 dez 2026.',
+    source: 'Em 719 arquivos de teste no main, 21 dez 2026.',
   },
   {
     value: '5',
@@ -52,24 +52,24 @@ export const ledger: LedgerItem[] = [
   {
     code: '03',
     category: 'Gate Visual no iOS',
-    title: 'Provas no simulador iOS a 112%',
+    title: '999 telas-base visuais em 4 modos',
     points: [
-      'Toda mudança visual passa por comparação lado a lado no simulador iOS em PT-BR e EN, escuro e claro, com fonte a 112%.',
+      '999 telas-base douradas de regressão visual em 42 jornadas (PT-BR e EN × claro e escuro) com diff SSIM e 0 vazamentos de idioma, decimal, data ou undefined.',
+      'Toda mudança visual passa por comparação lado a lado no simulador iOS nativo com fonte a 112% antes de subir.',
       'Auditoria visual independente com 3 juízes validou as telas principais: Hoje 9,53/10, Treino ao vivo 9,00/10 e Ajustes 8,63/10.',
-      'Pega erros de arredondamento, contraste no modo claro e cortes de texto antes do TestFlight.',
     ],
-    proofs: ['Hoje 9,53/10', 'Treino ao vivo 9,00/10', 'Ajustes 8,63/10'],
+    proofs: ['999 telas-base · 42 jornadas', 'Hoje 9,53/10', 'Treino ao vivo 9,00/10'],
   },
   {
     code: '04',
-    category: 'CI Automatizado',
-    title: '8.000+ testes e 5 travas obrigatórias',
+    category: 'CI Automatizado e Evals',
+    title: '8.000+ testes e eval TACO de 150 buscas',
     points: [
-      '682+ mudanças incorporadas em 4 meses protegidas por 8.000+ testes automáticos em 700 arquivos de teste.',
-      'Outro agente independente revisa todo PR (limite de 3 rodadas de ajuste antes de repensar o escopo).',
-      'Erro repetido vira teste de regressão que quebra o build, junto com checagem de bundle iOS e varredura de segredos.',
+      '682+ PRs incorporados (712 verificados no main) protegidos por 8.000+ testes automáticos em 719 arquivos e 5 travas obrigatórias de CI.',
+      'Eval offline determinístico de busca de alimentos BR TACO com 150 consultas marca MRR@1=0,98 em 3.695 alimentos, junto a benchmark de 500 treinos.',
+      'Outro agente independente revisa todo PR (limite de 3 rodadas de ajuste antes de repensar o escopo); erro repetido vira teste de regressão que quebra o build.',
     ],
-    proofs: ['682+ PRs no main', '8.000+ testes · 700 arquivos', '5 travas de CI'],
+    proofs: ['682+ PRs no main', '8.000+ testes · 719 arquivos', 'Eval 150 buscas · MRR@1=0,98'],
   },
 ];
 

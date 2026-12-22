@@ -69,7 +69,7 @@ const subject = encodeURIComponent(t.subject);
         {
           rows.map((r) => (
             <li>
-              <a href={r.href}>
+              <a href={r.href} rel="me noopener noreferrer">
                 <span class="k">{r.label}</span>
                 <span class="t">{r.text}</span>
                 <span class="go" aria-hidden="true">↗</span>

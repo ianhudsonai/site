@@ -4,15 +4,18 @@ import * as en from './site';
 
 export const site: typeof en.site = {
   ...en.site,
-  role: 'Builder bilíngue em busca de vaga remota em suporte, QA ou operações de IA',
-  tagline: 'Eu construo o Kilo com agentes de IA.',
+  role: 'Dono Solo de Produto, QA e Operações de IA',
+  seoTitle: 'Ian Hudson Vieira — Produto Solo, QA e Operações de IA (ianhudsonai)',
+  tagline: 'Dono solo de produto, QA e operações de IA dirigindo agentes de código no Kilo.',
+  roleFraming:
+    'Agentes de IA escrevem o código e ajudam na produção diária de vídeos curtos. Ian Hudson Vieira é dono solo de produto, gate de QA e operações de IA — define escopo, benchmarks, QA visual e aprovação final.',
   description:
-    'Ian Hudson Vieira é builder em São Paulo. O Kilo é um app de iPhone offline para treinos e alimentação com 8.000+ testes automáticos. O Playbook Tático de Futebol Brasileiro é um motor open source de visão computacional 3D. O Relight 3D Studio é um motor open source de reiluminação 3D em WebGPU/WebGL2. O taco-br-mcp é um servidor MCP open source da Tabela TACO.',
+    'Ian Hudson Vieira (ianhudsonai) — Dono Solo de Produto, QA e Operações de IA em São Paulo (PT/EN). Dirige agentes de IA no Kilo (kiloapp.com.br), taco-br-mcp (npm e registro oficial MCP), soccer-playbook e relight-3d; matriculado na FIAP (Gestão de IA, fev/2027).',
   location: 'São Paulo, Brasil',
   timezone: 'UTC−3, horário de São Paulo, o ano todo',
   languages: 'Português, inglês',
   intro:
-    'Construo o Kilo com agentes de IA — 682 mudanças em 4 meses, 8.000+ testes automáticos e 5 checagens em toda entrega.',
+    'Dirijo agentes de IA no Kilo — 682+ PRs incorporados, 8.000+ testes automáticos, 5 travas de CI e QA visual e de eval.',
   seeking: 'Remoto, tempo integral',
 };
 
@@ -103,8 +106,14 @@ export const projects: en.Project[] = [
     kind: 'App de iPhone · Brasil',
     status: 'Pré-lançamento',
     summary:
-      'App offline de treino e alimentação feito para o Brasil. Busca própria na TACO, QA no simulador iOS e travas de regressão.',
-    metrics: ['8.000+ testes automáticos', '682 mudanças no main', 'iOS offline-first', 'PT-BR + EN'],
+      'App offline de treino e alimentação feito para o Brasil (pré-lançamento). Busca própria na TACO, eval de 150 buscas (MRR@1=0,98), 999 telas-base em 4 modos e travas de regressão.',
+    metrics: [
+      '682+ PRs no main',
+      '8.000+ testes automáticos',
+      'Eval TACO 150 buscas (MRR@1=0,98)',
+      '999 telas-base (42 jornadas)',
+      'iOS offline-first · PT-BR + EN',
+    ],
   },
   {
     ...en.projects[1],
