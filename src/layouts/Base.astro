@@ -24,7 +24,13 @@ const ogImage = new URL('/og.png', site.url).href;
 const personId = `${site.url}/#person`;
 const websiteId = `${site.url}/#website`;
 const projectsListId = `${site.url}/#projects`;
-const [kiloProj, soccerProj, relightProj, tacoProj] = local.projects;
+const benchmarksListId = `${site.url}/#benchmarks`;
+const byId = (id: (typeof local.projects)[number]['id']) => local.projects.find((p) => p.id === id)!;
+const kiloProj = byId('kilo');
+const pass3Proj = byId('pass3');
+const tacoProj = byId('taco');
+const soccerProj = byId('soccer');
+const relightProj = byId('relight');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -51,6 +57,8 @@ const jsonLd = {
         'iOS Simulator QA',
         'AI Agent Operations',
         'Evaluation Benchmarks',
+        'Prompt & Skill Evaluation (pass^3)',
+        'Mutation Testing & Search IR Evaluation',
         'Support Operations',
         'Model Context Protocol (MCP)',
         'Brazilian TACO Nutrition Data',
@@ -82,7 +90,7 @@ const jsonLd = {
       '@type': 'ItemList',
       '@id': projectsListId,
       name: lang === 'pt' ? 'Ian Hudson Vieira — Projetos e Provas Públicas' : 'Ian Hudson Vieira — Selected Projects & Public Proof',
-      numberOfItems: 4,
+      numberOfItems: 5,
       itemListElement: [
         {
           '@type': 'ListItem',
@@ -103,6 +111,21 @@ const jsonLd = {
           position: 2,
           item: {
             '@type': 'SoftwareSourceCode',
+            name: pass3Proj.name,
+            url: 'https://github.com/ianhudsonai/pass3-eval',
+            codeRepository: 'https://github.com/ianhudsonai/pass3-eval',
+            license: 'https://opensource.org/licenses/MIT',
+            programmingLanguage: 'JavaScript',
+            runtimePlatform: 'Node.js 22+ ESM',
+            description: pass3Proj.summary,
+            author: { '@id': personId },
+          },
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          item: {
+            '@type': 'SoftwareSourceCode',
             name: tacoProj.name,
             url: 'https://www.npmjs.com/package/taco-br-mcp',
             codeRepository: 'https://github.com/ianhudsonai/taco-br-mcp',
@@ -115,7 +138,7 @@ const jsonLd = {
         },
         {
           '@type': 'ListItem',
-          position: 3,
+          position: 4,
           item: {
             '@type': 'SoftwareSourceCode',
             name: soccerProj.name,
@@ -129,7 +152,7 @@ const jsonLd = {
         },
         {
           '@type': 'ListItem',
-          position: 4,
+          position: 5,
           item: {
             '@type': 'SoftwareSourceCode',
             name: relightProj.name,
@@ -142,6 +165,26 @@ const jsonLd = {
           },
         },
       ],
+    },
+    {
+      '@type': 'ItemList',
+      '@id': benchmarksListId,
+      name:
+        lang === 'pt'
+          ? 'Ian Hudson Vieira — Benchmarks Verificados e Painel de QA'
+          : 'Ian Hudson Vieira — Verified Benchmarks & QA Ledger',
+      numberOfItems: local.verifiedBenchmarks.length,
+      itemListElement: local.verifiedBenchmarks.map((b, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'CreativeWork',
+          name: b.title,
+          url: b.href.startsWith('http') ? b.href : `${site.url}${b.href}`,
+          description: `${b.headline} (${b.subheadline}) — ${b.rows.map((r) => `${r.label}: ${r.value}${r.note ? ` (${r.note})` : ''}`).join('; ')}`,
+          author: { '@id': personId },
+        },
+      })),
     },
   ],
 };

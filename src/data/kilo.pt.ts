@@ -1,18 +1,18 @@
 // Brazilian Portuguese version of kilo.ts for /pt/. Same facts, same order; recount in kilo.ts first, then mirror here.
 import type { Stat, LedgerItem, Check, Step, Bug } from './kilo';
 
-export const countedOn = '21 de dezembro de 2026';
+export const countedOn = '22 de dezembro de 2026';
 
 export const stats: Stat[] = [
   {
-    value: '682+',
+    value: '716+',
     label: 'PRs incorporados (4+ m)',
-    source: '712 PRs no main, 10 ago–21 dez 2026.',
+    source: '716+ PRs no main, 10 ago–22 dez 2026.',
   },
   {
     value: '8.000+',
     label: 'testes automáticos',
-    source: 'Em 719 arquivos de teste no main, 21 dez 2026.',
+    source: '99,1%–99,2% de mutation kill nos módulos centrais.',
   },
   {
     value: '5',
@@ -63,13 +63,13 @@ export const ledger: LedgerItem[] = [
   {
     code: '04',
     category: 'CI Automatizado e Evals',
-    title: '8.000+ testes e eval TACO de 150 buscas',
+    title: '8.000+ testes, 99,2% mutation kill e eval IR de 202 buscas',
     points: [
-      '682+ PRs incorporados (712 verificados no main) protegidos por 8.000+ testes automáticos em 719 arquivos e 5 travas obrigatórias de CI.',
-      'Eval offline determinístico de busca de alimentos BR TACO com 150 consultas marca MRR@1=0,98 em 3.695 alimentos, junto a benchmark de 500 treinos.',
+      '716+ PRs incorporados protegidos por 8.000+ testes automáticos, 99,1%–99,2% de taxa de morte em mutation testing nos módulos de progressão e nutrição e 5 travas obrigatórias de CI.',
+      'Eval offline determinístico de busca nutricional BR em 202 consultas douradas PT-BR/EN marca MRR@1 = 1,00 e NDCG@5 = 0,9447, com 0 resultados vazios efetivos e 0 outliers de cálculo de macros em 3.757 alimentos (TACO + USDA + essenciais BR).',
       'Outro agente independente revisa todo PR (limite de 3 rodadas de ajuste antes de repensar o escopo); erro repetido vira teste de regressão que quebra o build.',
     ],
-    proofs: ['682+ PRs no main', '8.000+ testes · 719 arquivos', 'Eval 150 buscas · MRR@1=0,98'],
+    proofs: ['716+ PRs no main', '99,1%–99,2% mutation kill', 'Eval 202 buscas · MRR@1=1,00'],
   },
 ];
 
