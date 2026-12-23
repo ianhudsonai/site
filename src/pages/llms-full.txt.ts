@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, links, projects, proofAnchors, hire } from '../data/site';
+import { site, links, projects, proofAnchors, verifiedBenchmarks, hire } from '../data/site';
 import { stats, ledger, gate, bugs, countedOn, kiloQa } from '../data/kilo';
 
 // The whole site as one plain-text document, for agents that want everything in a single fetch.
@@ -30,9 +30,20 @@ ${hire.languages.map((l) => `- ${l.name}: ${l.level}`).join('\n')}
 - Time zone: ${hire.timezone}
 - Education: ${hire.education}
 
-## Verified Public Proof Anchors (6)
+## Verified Public Proof Anchors (${proofAnchors.length})
 
 ${proofAnchors.map((a, i) => `${i + 1}. ${a.name} — ${a.url}${a.secondaryUrls ? ` (also: ${a.secondaryUrls.join(', ')})` : ''}\n   ${a.summary}`).join('\n\n')}
+
+## Verified Benchmarks & QA Ledger (${kiloQa.verifiedOn})
+
+${verifiedBenchmarks
+  .map(
+    (b) =>
+      `### ${b.code}. ${b.title} — ${b.headline} (${b.subheadline})\n\n${b.summary}\n${b.rows
+        .map((r) => `- ${r.label}: ${r.value}${r.note ? ` (${r.note})` : ''}`)
+        .join('\n')}`,
+  )
+  .join('\n\n')}
 
 ## Kilo: how I ship with AI agents (${site.url}/kilo/)
 
@@ -41,6 +52,7 @@ ${gate.map((g) => `- ${g}`).join('\n')}
 Verified QA Benchmarks (${kiloQa.verifiedOn}):
 - ${kiloQa.mergedPrs}
 - ${kiloQa.automatedTests}
+- ${kiloQa.mutationKillRates}
 - ${kiloQa.ciGates}
 - ${kiloQa.foodSearchEval}
 - ${kiloQa.visualBaselines}

@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, links, projects, proofAnchors, hire } from '../data/site';
+import { site, links, projects, proofAnchors, verifiedBenchmarks, hire } from '../data/site';
 import { kiloQa } from '../data/kilo';
 
 export const GET: APIRoute = () =>
@@ -24,6 +24,19 @@ export const GET: APIRoute = () =>
         summary: site.description,
         about: site.about,
         kiloQa,
+        verifiedBenchmarks: verifiedBenchmarks.map((b) => ({
+          id: b.id,
+          title: b.title,
+          headline: b.headline,
+          subheadline: b.subheadline,
+          summary: b.summary,
+          metrics: b.rows.map((r) => ({
+            label: r.label,
+            value: r.value,
+            ...(r.note ? { note: r.note } : {}),
+          })),
+          url: b.href.startsWith('http') ? b.href : site.url + b.href,
+        })),
         proofAnchors,
         links: { github: links.github, linkedin: links.linkedin, x: links.x, email: links.email },
         projects: projects.map(({ name, status, summary, metrics, href }) => ({

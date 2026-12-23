@@ -3,16 +3,18 @@
 // Recount before changing a number: merged PRs with `gh pr list --state merged --limit 2000`, test files with
 // `git ls-tree -r origin/main --name-only | grep -E '\.(test|spec)\.(ts|tsx|js|jsx)$'`, checks in `.github/workflows/ci.yml`.
 
-export const countedOn = '21 December 2026';
+export const countedOn = '22 December 2026';
 
 export const kiloQa = {
-  verifiedOn: '2026-12-21',
-  mergedPrs: '682+ merged PRs (712 verified on main as of 21 Dec 2026)',
-  automatedTests: '8,000+ automated tests across 719 test files',
+  verifiedOn: '2026-12-22',
+  mergedPrs: '716+ merged PRs on main (verified 22 Dec 2026)',
+  automatedTests: '8,000+ automated tests across core app, sync, and data suites',
+  mutationKillRates: '99.1%–99.2% mutation kill rates on core progression & nutrition modules',
   ciGates: '5 mandatory GitHub Actions CI gates on every change',
-  foodSearchEval: '150-query BR TACO food-search IR eval: MRR@1=0.98 across 3,695 catalog foods',
+  foodSearchEval:
+    '202-query golden PT-BR/EN nutrition search IR eval: MRR@1 = 1.00, NDCG@5 = 0.9447, 0 effective zero-results, 0 macro-math outliers across 3,757 catalog foods (TACO + USDA + curated BR essentials)',
   visualBaselines:
-    '999 golden 4-mode visual regression baselines across 42 journeys (PT-BR & EN × light & dark; 0 language, decimal, date, or undefined leaks)',
+    '999 golden 4-mode visual regression baselines across 42 iOS journeys (PT-BR & EN × light & dark; 0 language, decimal, date, or undefined leaks)',
 } as const;
 
 export interface Stat {
@@ -23,14 +25,14 @@ export interface Stat {
 
 export const stats: Stat[] = [
   {
-    value: '682+',
+    value: '716+',
     label: 'merged PRs (4+ mo)',
-    source: '712 merged PRs on main, 10 Aug–21 Dec 2026.',
+    source: '716+ merged PRs on main, 10 Aug–22 Dec 2026.',
   },
   {
     value: '8,000+',
     label: 'automated tests',
-    source: 'Across 719 test files on main, 21 Dec 2026.',
+    source: '99.1%–99.2% mutation kill on core modules.',
   },
   {
     value: '5',
@@ -90,13 +92,13 @@ export const ledger: LedgerItem[] = [
   {
     code: '04',
     category: 'Automated CI & Evals',
-    title: '8,000+ tests & 150-query TACO IR eval',
+    title: '8,000+ tests, 99.2% mutation kill & 202-query IR eval',
     points: [
-      '682+ merged PRs (712 verified on main) guarded by 8,000+ automated tests across 719 test files and 5 mandatory CI gates.',
-      'Deterministic 150-query BR TACO food-search IR eval scores MRR@1=0.98 across 3,695 catalog foods, paired with a 500-workout runtime performance harness.',
+      '716+ merged PRs guarded by 8,000+ automated tests, 99.1%–99.2% mutation kill rates on core progression & nutrition modules, and 5 mandatory CI gates.',
+      'Deterministic 202-query golden PT-BR/EN nutrition search IR eval scores MRR@1 = 1.00 and NDCG@5 = 0.9447 with 0 effective zero-results and 0 macro-math outliers across 3,757 catalog foods (TACO + USDA + curated BR essentials).',
       'Different non-author agent reviews every PR (max 3 fix rounds before rethinking the spec); repeat bugs become build-failing regression tests.',
     ],
-    proofs: ['682+ merged PRs', '8,000+ tests · 719 files', '150-query eval · MRR@1=0.98'],
+    proofs: ['716+ merged PRs', '99.1%–99.2% mutation kill', '202-query IR · MRR@1=1.00'],
   },
 ];
 

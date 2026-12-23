@@ -2,8 +2,14 @@
 import { data, ui, href, type Lang } from '../i18n';
 
 const { lang = 'en' } = Astro.props as { lang?: Lang };
-const { projects, kiloFilm, soccerDemo, relightDemo } = data(lang);
-const [kilo, soccer, relight, taco, ops] = projects;
+const { projects, kiloFilm, soccerDemo, relightDemo, pass3Demo } = data(lang);
+const byId = (id: (typeof projects)[number]['id']) => projects.find((p) => p.id === id)!;
+const kilo = byId('kilo');
+const soccer = byId('soccer');
+const relight = byId('relight');
+const pass3 = byId('pass3');
+const taco = byId('taco');
+const ops = byId('ops');
 const t = ui[lang].projects;
 const kiloShots = [
   { src: `/kilo/today-${lang}.webp`, alt: t.altFood, ...t.kiloScreens[0] },
@@ -209,7 +215,59 @@ const kiloShots = [
     </div>
   </article>
 
-  <!-- Secondary Grid: Card 04 (taco-br-mcp) + Card 05 (Multi-Agent AI Ops & Content Pipeline) -->
+  <!-- Featured Card 04: pass3-eval (pass^3 Prompt & Skill Eval CLI + Standalone Dark HTML Report) -->
+  <article class="card card-pass3" aria-labelledby="p-pass3" data-reveal>
+    <div class="soccer-grid">
+      <div class="soccer-copy">
+        <div class="meta-row">
+          <span class="build-idx" aria-hidden="true">04</span>
+          <span class="badge badge-accent">{pass3.status}</span>
+          <span class="kind">{pass3.kind}</span>
+        </div>
+        <h3 id="p-pass3" class="proj-name">{pass3.name}</h3>
+        <p class="proj-summary">{pass3.summary}</p>
+        <dl class="soccer-specs">
+          {
+            t.pass3Specs.map((spec) => (
+              <div class="spec-item">
+                <dt>
+                  <span class="spec-code" aria-hidden="true">{spec.code}</span>
+                  <span>{spec.label}</span>
+                </dt>
+                <dd>{spec.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <ul class="metrics" aria-label={t.pass3MetricsLabel}>
+          {pass3.metrics.map((m) => <li>{m}</li>)}
+        </ul>
+        <p class="card-links">
+          <a class="btn" href={pass3.href} target="_blank" rel="noopener noreferrer">{t.pass3Cta} <span aria-hidden="true">→</span></a>
+          {pass3.links.slice(1).map((l) => <a class="tl" href={l.href}>{l.label}</a>)}
+        </p>
+      </div>
+
+      <figure class="pass3-demo">
+        <div class="film-frame demo-frame pass3-frame">
+          <img
+            src={pass3Demo.image}
+            width={pass3Demo.width}
+            height={pass3Demo.height}
+            alt={pass3Demo.label}
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="note film-cap">
+          <span class="cap-tag">{t.pass3Badge}</span>
+          <span>{pass3Demo.caption}</span>
+        </figcaption>
+      </figure>
+    </div>
+  </article>
+
+  <!-- Secondary Grid: Card 05 (taco-br-mcp) + Card 06 (Multi-Agent AI Ops & Content Pipeline) -->
   <div class="sub-grid">
     <article class="card card-sub" aria-labelledby="p-taco" data-reveal>
       <a class="media-box" href="/taco">
@@ -217,7 +275,7 @@ const kiloShots = [
       </a>
       <div class="sub-body">
         <div class="meta-row">
-          <span class="build-idx" aria-hidden="true">04</span>
+          <span class="build-idx" aria-hidden="true">05</span>
           <span class="badge">{taco.status}</span>
           <span class="kind">{taco.kind}</span>
         </div>
@@ -248,7 +306,7 @@ const kiloShots = [
       </div>
       <div class="sub-body">
         <div class="meta-row">
-          <span class="build-idx" aria-hidden="true">05</span>
+          <span class="build-idx" aria-hidden="true">06</span>
           <span class="badge">{ops.status}</span>
           <span class="kind">{ops.kind}</span>
         </div>
@@ -533,15 +591,17 @@ const kiloShots = [
     letter-spacing: 0.06em;
   }
 
-  /* Featured Cards 02 & 03: Soccer Playbook & Relight 3D Studio */
+  /* Featured Cards 02, 03 & 04: Soccer Playbook, Relight 3D Studio & pass3-eval */
   .card-soccer,
-  .card-relight {
+  .card-relight,
+  .card-pass3 {
     margin-top: clamp(1.25rem, 2.4vw, 2rem);
     padding: clamp(1.5rem, 3.2vw, 2.75rem);
     position: relative;
   }
   .card-soccer::before,
-  .card-relight::before {
+  .card-relight::before,
+  .card-pass3::before {
     content: '';
     position: absolute;
     inset: 0 0 auto 0;
@@ -608,6 +668,13 @@ const kiloShots = [
     width: 100%;
     height: auto;
     aspect-ratio: 1102 / 900;
+    background: #0b0b0c;
+  }
+  .pass3-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 800;
     background: #0b0b0c;
   }
   .relight-strip {
@@ -757,11 +824,13 @@ const kiloShots = [
     }
     .card-kilo,
     .card-soccer,
-    .card-relight {
+    .card-relight,
+    .card-pass3 {
       padding: 1rem;
     }
     .card-soccer,
-    .card-relight {
+    .card-relight,
+    .card-pass3 {
       margin-top: 1rem;
     }
     .card-kilo {

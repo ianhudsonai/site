@@ -11,12 +11,12 @@ export const site = {
   roleFraming:
     'AI coding agents write the code and help produce daily short-form content. Ian Hudson Vieira owns product specs, QA gates, evaluation benchmarks, and final ship calls.',
   description:
-    'Ian Hudson Vieira (ianhudsonai) — Solo Product Owner, QA & AI Operations in São Paulo (PT/EN). Directs AI coding agents on Kilo (kiloapp.com.br), taco-br-mcp (npm & official MCP Registry), soccer-playbook, and relight-3d; enrolled at FIAP (AI Management, Feb 2027).',
+    'Ian Hudson Vieira (ianhudsonai) — Solo Product Owner, QA & AI Operations in São Paulo (PT/EN). Directs AI coding agents on Kilo (kiloapp.com.br), pass3-eval, taco-br-mcp (npm & official MCP Registry), soccer-playbook, and relight-3d; enrolled at FIAP (AI Management, Feb 2027).',
   location: 'São Paulo, Brazil',
   timezone: 'UTC−3, São Paulo time, all year',
   languages: 'Portuguese, English',
   intro:
-    'I direct AI coding agents on Kilo — 682+ merged PRs, 8,000+ automated tests, 5 CI gates, and full visual & eval QA.',
+    'I direct AI coding agents on Kilo — 716+ merged PRs, 8,000+ automated tests, 99.1%–99.2% mutation kill rates, and 202-query search IR & visual QA.',
   seeking: 'Full-time remote',
   education: {
     summary:
@@ -27,8 +27,8 @@ export const site = {
   },
   about: [
     "I'm Ian Hudson Vieira (ianhudsonai), a Solo Product Owner, QA & AI Operations builder in São Paulo, Brazil.",
-    'I own Kilo, an offline-first iPhone app for logging workouts and food made for Brazil (pre-launch waitlist open at kiloapp.com.br; zero active users or revenue yet). I also directed Brazilian Soccer Tactical Playbook (soccer-playbook), an open-source 3D sports vision tracking engine, Relight 3D Studio (relight-3d), an open-source WebGPU/WebGL2 3D relighting engine, and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP Registry.',
-    'AI coding agents write the code and help produce daily short-form content. I own the product specs, QA gates, evaluation benchmarks (including Kilo’s 150-query BR TACO food-search IR eval at MRR@1=0.98 and 999 golden 4-mode visual regression baselines across 42 journeys), and every final ship call. Completed Colégio A. Einstein coursework and a US senior exchange year at Cowanesque Valley High School (PA; Brazilian validation pending, no diploma issued yet); enrolled at FIAP (Gestão de Inteligência Artificial, 100% online) starting February 2027.',
+    'I own Kilo, an offline-first iPhone app for logging workouts and food made for Brazil (pre-launch waitlist open at kiloapp.com.br; zero active users or revenue yet). I also directed pass3-eval (zero-dependency Node ESM CLI + dark HTML benchmark report for pass^3 prompt/skill evals), Brazilian Soccer Tactical Playbook (soccer-playbook, 3D sports vision tracking engine), Relight 3D Studio (relight-3d, WebGPU/WebGL2 3D relighting engine), and published taco-br-mcp, an open-source MCP server for Brazil’s TACO 4th ed. + IBGE POF tables on npm and the official MCP Registry.',
+    'AI coding agents write the code and help produce daily short-form content. I own the product specs, QA gates, evaluation benchmarks (including Kilo’s 202-query BR nutrition search IR eval at MRR@1=1.00 and NDCG@5=0.9447 across 3,757 catalog foods, 99.1%–99.2% mutation kill rates on core modules, and 999 golden 4-mode visual regression baselines across 42 iOS journeys), and every final ship call. Completed Colégio A. Einstein coursework and a US senior exchange year at Cowanesque Valley High School (PA; Brazilian validation pending, no diploma issued yet); enrolled at FIAP (Gestão de Inteligência Artificial, 100% online) starting February 2027.',
   ],
   nowUpdated: 'Dec 2026',
   now: [
@@ -91,7 +91,7 @@ export const links = {
 } as const;
 
 export interface ProofAnchor {
-  id: 'kilo' | 'taco-br-mcp' | 'soccer-playbook' | 'relight-3d' | 'linkedin' | 'x';
+  id: 'kilo' | 'pass3-eval' | 'taco-br-mcp' | 'soccer-playbook' | 'relight-3d' | 'linkedin' | 'x';
   name: string;
   kind: 'product' | 'open-source' | 'profile';
   url: string;
@@ -99,7 +99,7 @@ export interface ProofAnchor {
   summary: string;
 }
 
-/** Six verified public proof anchors linking Ian Hudson Vieira (ianhudsonai) across web, code, and social. */
+/** Verified public proof anchors linking Ian Hudson Vieira (ianhudsonai) across web, code, and social. */
 export const proofAnchors: ProofAnchor[] = [
   {
     id: 'kilo',
@@ -108,7 +108,15 @@ export const proofAnchors: ProofAnchor[] = [
     url: 'https://kiloapp.com.br',
     secondaryUrls: ['https://ianhudson.dev/kilo/'],
     summary:
-      'Pre-launch offline-first iPhone workout & food app for Brazil (waitlist open; zero users/revenue yet). 682+ merged PRs, 8,000+ automated tests, 150-query BR TACO food-search IR eval (MRR@1=0.98), and 999 golden 4-mode visual regression baselines across 42 journeys.',
+      'Pre-launch offline-first iPhone workout & food app for Brazil (waitlist open; zero users/revenue yet). 716+ merged PRs, 8,000+ automated tests, 99.1%–99.2% mutation kill rates, 202-query BR nutrition search IR eval (MRR@1=1.00, NDCG@5=0.9447 across 3,757 foods), and 999 golden 4-mode visual baselines across 42 iOS journeys.',
+  },
+  {
+    id: 'pass3-eval',
+    name: 'pass3-eval',
+    kind: 'open-source',
+    url: 'https://github.com/ianhudsonai/pass3-eval',
+    summary:
+      'Zero-dependency Node ESM CLI and standalone dark HTML benchmark report for pass^3 prompt/skill evals with order-swapped blind judging (disagreement -> NO), strict zero-regression ratchets, and sealed.txt anti-overfit gates. Proven across 4 production skill suites (12/12 sealed pass^3).',
   },
   {
     id: 'taco-br-mcp',
@@ -117,7 +125,7 @@ export const proofAnchors: ProofAnchor[] = [
     url: 'https://www.npmjs.com/package/taco-br-mcp',
     secondaryUrls: ['https://github.com/ianhudsonai/taco-br-mcp', 'https://ianhudson.dev/taco/'],
     summary:
-      'Open-source MIT MCP server on npm and the official MCP Registry exposing Brazil’s TACO 4th ed. + IBGE POF nutrition tables (45/45 evals with server vs 31–39/45 without across 270 runs / 3 models).',
+      'Open-source MIT MCP server on npm and the official MCP Registry exposing Brazil’s TACO 4th ed. + IBGE POF nutrition tables (45/45 evaluation checks vs 31–39/45 without server, 199/199 unit & security tests, <1.1 ms adversarial search p95).',
   },
   {
     id: 'soccer-playbook',
@@ -205,8 +213,118 @@ export const relightDemo = {
   ],
 };
 
+export const pass3Demo = {
+  label:
+    'pass3-eval standalone dark HTML benchmark report showing cold-dm-contract pass^3 lift, 98.3% swap agreement, KEEP ratchet verdict, and full 12-case production skill benchmarks',
+  image: '/work/pass3-eval-report.webp',
+  width: 1280,
+  height: 800,
+  caption:
+    'Standalone offline HTML report (zero external CDNs) — pass^3 consistency, order-swapped blind judging (disagreement → NO), non-regression ratchet, and sealed holdout gate.',
+};
+
+export interface BenchmarkRow {
+  label: string;
+  value: string;
+  note?: string;
+}
+
+export interface BenchmarkCard {
+  id: 'kilo-search-ir' | 'kilo-qa-visual' | 'taco-br-mcp' | 'pass3-eval';
+  code: string;
+  tag: string;
+  title: string;
+  headline: string;
+  subheadline: string;
+  summary: string;
+  rows: BenchmarkRow[];
+  pills: string[];
+  href: string;
+  cta: string;
+}
+
+/** Verified live benchmarks synced across /, /pt/, /resume.*, /llms*.txt, /ai-index.json, and Schema.org @graph. */
+export const verifiedBenchmarks: BenchmarkCard[] = [
+  {
+    id: 'kilo-search-ir',
+    code: '01',
+    tag: 'Search IR Eval · Kilo',
+    title: 'Kilo BR Nutrition Search IR Eval',
+    headline: 'MRR@1 = 1.00',
+    subheadline: 'NDCG@5 = 0.9447 · 202 golden PT-BR/EN queries',
+    summary:
+      'Deterministic information-retrieval eval across 3,757 catalog foods (TACO + USDA + curated BR essentials) guarding ranking accuracy and macro arithmetic.',
+    rows: [
+      { label: 'Golden query set', value: '202 PT-BR / EN queries' },
+      { label: 'Ranking precision', value: 'MRR@1 = 1.00 · NDCG@5 = 0.9447' },
+      { label: 'Zero-result & math leaks', value: '0 effective zero-results · 0 macro-math outliers' },
+      { label: 'Catalog coverage', value: '3,757 foods (TACO + USDA + BR essentials)' },
+    ],
+    pills: ['202 queries', 'MRR@1 1.00', 'NDCG@5 0.9447', '0 outliers'],
+    href: '/kilo#ledger',
+    cta: 'Kilo ledger',
+  },
+  {
+    id: 'kilo-qa-visual',
+    code: '02',
+    tag: 'Automated QA & Visual Gate · Kilo',
+    title: 'Kilo Automated QA & Visual Gate',
+    headline: '99.1%–99.2%',
+    subheadline: 'Mutation kill rate · 716+ merged PRs · 8,000+ tests',
+    summary:
+      'Pre-launch iOS quality gate combining mutation testing on core progression & nutrition modules with 4-mode golden visual regression checks.',
+    rows: [
+      { label: 'Repository throughput', value: '716+ merged PRs · 5 mandatory CI gates' },
+      { label: 'Automated test suite', value: '8,000+ automated tests' },
+      { label: 'Mutation kill rates', value: '99.1%–99.2% (core progression & nutrition)' },
+      { label: 'Visual regression gate', value: '999 golden 4-mode baselines (42 iOS journeys)' },
+    ],
+    pills: ['716+ PRs', '8,000+ tests', '99.2% kill', '999 baselines'],
+    href: '/kilo#checks',
+    cta: 'CI & visual gate',
+  },
+  {
+    id: 'taco-br-mcp',
+    code: '03',
+    tag: 'Evaluated MCP Server · Open Source',
+    title: 'taco-br-mcp Evaluated MCP Server',
+    headline: '45/45',
+    subheadline: 'Evaluation checks · 199/199 tests · <1.1 ms p95',
+    summary:
+      'Published MIT MCP server on npm and the official MCP Registry, verified against a 270-run multi-model benchmark and adversarial search latency checks.',
+    rows: [
+      { label: 'Model eval benchmark', value: '45/45 checks (vs 31–39/45 without server)' },
+      { label: 'Unit & security suite', value: '199/199 passing tests' },
+      { label: 'Adversarial search p95', value: '<1.1 ms latency' },
+      { label: 'Distribution', value: 'npm + official MCP Registry (MIT)' },
+    ],
+    pills: ['45/45 eval', '199/199 tests', '<1.1 ms p95', 'MCP Registry'],
+    href: 'https://github.com/ianhudsonai/taco-br-mcp',
+    cta: 'GitHub',
+  },
+  {
+    id: 'pass3-eval',
+    code: '04',
+    tag: 'Production Skill Evals · Open Source',
+    title: 'pass3-eval Production Skill Lifts',
+    headline: '4/4 suites',
+    subheadline: '12/12 sealed holdout pass^3 · 0 check regressions',
+    summary:
+      'Real production prompt & skill suites hill-climbed under strict 3/3 consistency, order-swapped blind judging (disagreement → NO), and sealed.txt holdouts.',
+    rows: [
+      { label: 'linkedin-writer', value: '0/9 → 9/9 strict pass^3', note: '3/3 sealed · 100% swap' },
+      { label: 'cold-dm-contract', value: '2/9 → 9/9 pass^3', note: '3/3 sealed' },
+      { label: 'content-roteiro', value: '0/9 → 9/9 strict', note: '3/3 sealed' },
+      { label: 'content-carrossel', value: '0/9 → 9/9 std (8/9 strict)', note: '3/3 sealed' },
+    ],
+    pills: ['pass^3 3/3', 'Order-swapped judge', 'Zero-regression ratchet', 'sealed.txt'],
+    href: 'https://github.com/ianhudsonai/pass3-eval',
+    cta: 'GitHub',
+  },
+];
+
 export interface Project {
-  id: 'kilo' | 'soccer' | 'relight' | 'taco' | 'ops';
+  id: 'kilo' | 'soccer' | 'relight' | 'pass3' | 'taco' | 'ops';
   name: string;
   kind: string;
   status: string;
@@ -225,13 +343,13 @@ export const projects: Project[] = [
     kind: 'iPhone app · Brazil',
     status: 'Pre-launch',
     summary:
-      'Offline-first workout and food tracker for Brazil (pre-launch). Custom TACO lookup, 150-query IR eval (MRR@1=0.98), 999 golden 4-mode visual baselines, and strict regression gates.',
+      'Offline-first workout and food tracker for Brazil (pre-launch). 202-query nutrition IR eval (MRR@1=1.00, NDCG@5=0.9447 across 3,757 foods), 99.1%–99.2% mutation kill rates, and 999 golden 4-mode visual baselines.',
     metrics: [
-      '682+ merged PRs',
+      '716+ merged PRs',
       '8,000+ automated tests',
-      '150-query TACO eval (MRR@1=0.98)',
+      '99.1%–99.2% mutation kill',
+      '202-query IR (MRR@1=1.00)',
       '999 visual baselines (42 journeys)',
-      'Offline-first iOS · PT-BR + EN',
     ],
     href: 'https://kiloapp.com.br',
     cta: 'kiloapp.com.br',
@@ -283,13 +401,34 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'pass3',
+    name: 'pass3-eval',
+    kind: 'Open-source eval CLI · Node ESM',
+    status: 'Open-source · MIT',
+    summary:
+      'Zero-dependency Node ESM CLI and standalone dark HTML benchmark report for pass^3 prompt and skill evals — enforcing order-swapped blind judging (any disagreement → NO), strict zero-regression ratchets, and sealed.txt anti-overfit holdout gates.',
+    metrics: [
+      'Zero-dependency Node ESM',
+      'Order-swapped judge (disagree → NO)',
+      'Zero-regression ratchet',
+      'sealed.txt anti-overfit gate',
+      '4 production skill lifts',
+    ],
+    href: 'https://github.com/ianhudsonai/pass3-eval',
+    cta: 'GitHub',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ianhudsonai/pass3-eval' },
+      { label: 'Benchmarks', href: '/#benchmarks' },
+    ],
+  },
+  {
     id: 'taco',
     name: 'taco-br-mcp',
     kind: 'Open-source MCP server',
     status: 'Published · MIT',
     summary:
-      'Deterministic Brazilian TACO 4th ed. + IBGE POF nutrition server on npm and the official MCP Registry. Proven in a 90-run-per-model eval benchmark.',
-    metrics: ['45/45 vs 31–39/45 eval', '270 runs · 3 models', 'npm & MCP Registry'],
+      'Deterministic Brazilian TACO 4th ed. + IBGE POF nutrition server on npm and the official MCP Registry. Proven with 45/45 eval checks, 199/199 unit & security tests, and <1.1 ms adversarial search p95.',
+    metrics: ['45/45 eval checks', '199/199 unit & security tests', '<1.1 ms adversarial p95', 'npm & MCP Registry'],
     href: 'https://github.com/ianhudsonai/taco-br-mcp',
     cta: 'GitHub',
     links: [

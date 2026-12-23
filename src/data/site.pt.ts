@@ -10,12 +10,12 @@ export const site: typeof en.site = {
   roleFraming:
     'Agentes de IA escrevem o código e ajudam na produção diária de vídeos curtos. Ian Hudson Vieira é dono solo de produto, gate de QA e operações de IA — define escopo, benchmarks, QA visual e aprovação final.',
   description:
-    'Ian Hudson Vieira (ianhudsonai) — Dono Solo de Produto, QA e Operações de IA em São Paulo (PT/EN). Dirige agentes de IA no Kilo (kiloapp.com.br), taco-br-mcp (npm e registro oficial MCP), soccer-playbook e relight-3d; matriculado na FIAP (Gestão de IA, fev/2027).',
+    'Ian Hudson Vieira (ianhudsonai) — Dono Solo de Produto, QA e Operações de IA em São Paulo (PT/EN). Dirige agentes de IA no Kilo (kiloapp.com.br), pass3-eval, taco-br-mcp (npm e registro oficial MCP), soccer-playbook e relight-3d; matriculado na FIAP (Gestão de IA, fev/2027).',
   location: 'São Paulo, Brasil',
   timezone: 'UTC−3, horário de São Paulo, o ano todo',
   languages: 'Português, inglês',
   intro:
-    'Dirijo agentes de IA no Kilo — 682+ PRs incorporados, 8.000+ testes automáticos, 5 travas de CI e QA visual e de eval.',
+    'Dirijo agentes de IA no Kilo — 716+ PRs incorporados, 8.000+ testes automáticos, 99,1%–99,2% de mutation kill e eval IR de 202 buscas + QA visual.',
   seeking: 'Remoto, tempo integral',
 };
 
@@ -100,23 +100,112 @@ export const relightDemo: typeof en.relightDemo = {
   ],
 };
 
+export const pass3Demo: typeof en.pass3Demo = {
+  ...en.pass3Demo,
+  label:
+    'Relatório HTML escuro standalone do pass3-eval mostrando ganho de pass^3 em cold-dm-contract, 98,3% de acordo na inversão de ordem, veredito KEEP e benchmarks de produção',
+  caption:
+    'Relatório HTML offline único (zero CDNs externos) — consistência pass^3, juiz cego com ordem invertida (divergência → NO), trava anti-regressão e holdout sealed.txt.',
+};
+
+export const verifiedBenchmarks: en.BenchmarkCard[] = [
+  {
+    id: 'kilo-search-ir',
+    code: '01',
+    tag: 'Eval IR de Busca · Kilo',
+    title: 'Eval IR da Busca Nutricional BR no Kilo',
+    headline: 'MRR@1 = 1,00',
+    subheadline: 'NDCG@5 = 0,9447 · 202 consultas douradas PT-BR/EN',
+    summary:
+      'Eval determinístico de recuperação de informação em 3.757 alimentos (TACO + USDA + essenciais BR curados), blindando relevância e cálculo de macros.',
+    rows: [
+      { label: 'Conjunto dourado', value: '202 consultas PT-BR / EN' },
+      { label: 'Precisão do ranking', value: 'MRR@1 = 1,00 · NDCG@5 = 0,9447' },
+      { label: 'Falhas de busca e cálculo', value: '0 resultados vazios efetivos · 0 outliers de macros' },
+      { label: 'Cobertura do catálogo', value: '3.757 alimentos (TACO + USDA + essenciais BR)' },
+    ],
+    pills: ['202 consultas', 'MRR@1 1,00', 'NDCG@5 0,9447', '0 outliers'],
+    href: '/pt/kilo#ledger',
+    cta: 'Painel do Kilo',
+  },
+  {
+    id: 'kilo-qa-visual',
+    code: '02',
+    tag: 'QA Automatizado e Gate Visual · Kilo',
+    title: 'QA Automatizado e Gate Visual do Kilo',
+    headline: '99,1%–99,2%',
+    subheadline: 'Mutation kill · 716+ PRs incorporados · 8.000+ testes',
+    summary:
+      'Gate de qualidade pré-lançamento no iOS unindo mutation testing nos módulos centrais de progressão e nutrição com regressão visual dourada em 4 modos.',
+    rows: [
+      { label: 'Fluxo de entregas', value: '716+ PRs incorporados · 5 travas obrigatórias de CI' },
+      { label: 'Suíte automatizada', value: '8.000+ testes automáticos' },
+      { label: 'Mutation kill', value: '99,1%–99,2% (progressão e nutrição)' },
+      { label: 'Regressão visual', value: '999 telas-base em 4 modos (42 jornadas iOS)' },
+    ],
+    pills: ['716+ PRs', '8.000+ testes', '99,2% kill', '999 telas-base'],
+    href: '/pt/kilo#checks',
+    cta: 'CI e gate visual',
+  },
+  {
+    id: 'taco-br-mcp',
+    code: '03',
+    tag: 'Servidor MCP Avaliado · Open Source',
+    title: 'Servidor MCP Avaliado taco-br-mcp',
+    headline: '45/45',
+    subheadline: 'Checagens de eval · 199/199 testes · <1,1 ms p95',
+    summary:
+      'Servidor MCP open source (MIT) no npm e no registro oficial MCP, validado em benchmark de 270 execuções multi-modelo e testes adversariais de latência.',
+    rows: [
+      { label: 'Benchmark de modelos', value: '45/45 checagens (vs 31–39/45 sem servidor)' },
+      { label: 'Testes unitários e segurança', value: '199/199 testes aprovados' },
+      { label: 'Busca adversarial p95', value: '<1,1 ms de latência' },
+      { label: 'Distribuição', value: 'npm + registro oficial MCP (MIT)' },
+    ],
+    pills: ['45/45 eval', '199/199 testes', '<1,1 ms p95', 'Registro MCP'],
+    href: 'https://github.com/ianhudsonai/taco-br-mcp',
+    cta: 'GitHub',
+  },
+  {
+    id: 'pass3-eval',
+    code: '04',
+    tag: 'Evals de Skills em Produção · Open Source',
+    title: 'Ganhos Reais de Skills no pass3-eval',
+    headline: '4/4 suítes',
+    subheadline: '12/12 pass^3 no holdout selado · 0 regressões',
+    summary:
+      'Suítes reais de prompts e skills evoluídas sob consistência estrita 3/3, juiz cego com ordem invertida (divergência → NO) e holdout sealed.txt.',
+    rows: [
+      { label: 'linkedin-writer', value: '0/9 → 9/9 pass^3 estrito', note: '3/3 selado · 100% swap' },
+      { label: 'cold-dm-contract', value: '2/9 → 9/9 pass^3', note: '3/3 selado' },
+      { label: 'content-roteiro', value: '0/9 → 9/9 estrito', note: '3/3 selado' },
+      { label: 'content-carrossel', value: '0/9 → 9/9 padrão (8/9 estrito)', note: '3/3 selado' },
+    ],
+    pills: ['pass^3 3/3', 'Juiz ordem invertida', 'Trava anti-regressão', 'sealed.txt'],
+    href: 'https://github.com/ianhudsonai/pass3-eval',
+    cta: 'GitHub',
+  },
+];
+
+const proj = (id: en.Project['id']) => en.projects.find((p) => p.id === id)!;
+
 export const projects: en.Project[] = [
   {
-    ...en.projects[0],
+    ...proj('kilo'),
     kind: 'App de iPhone · Brasil',
     status: 'Pré-lançamento',
     summary:
-      'App offline de treino e alimentação feito para o Brasil (pré-lançamento). Busca própria na TACO, eval de 150 buscas (MRR@1=0,98), 999 telas-base em 4 modos e travas de regressão.',
+      'App offline de treino e alimentação feito para o Brasil (pré-lançamento). Eval IR de 202 buscas (MRR@1=1,00, NDCG@5=0,9447 em 3.757 alimentos), 99,1%–99,2% de mutation kill e 999 telas-base em 4 modos.',
     metrics: [
-      '682+ PRs no main',
+      '716+ PRs no main',
       '8.000+ testes automáticos',
-      'Eval TACO 150 buscas (MRR@1=0,98)',
+      '99,1%–99,2% mutation kill',
+      'Eval IR 202 buscas (MRR@1=1,00)',
       '999 telas-base (42 jornadas)',
-      'iOS offline-first · PT-BR + EN',
     ],
   },
   {
-    ...en.projects[1],
+    ...proj('soccer'),
     name: 'Playbook Tático de Futebol Brasileiro',
     kind: 'Visão computacional · Rastreamento 3D',
     status: 'Open source',
@@ -137,7 +226,7 @@ export const projects: en.Project[] = [
     ],
   },
   {
-    ...en.projects[2],
+    ...proj('relight'),
     kind: 'WebGPU · Shaders 3D',
     status: 'Open source',
     summary:
@@ -156,12 +245,30 @@ export const projects: en.Project[] = [
     ],
   },
   {
-    ...en.projects[3],
+    ...proj('pass3'),
+    kind: 'CLI open source de eval · Node ESM',
+    status: 'Open source · MIT',
+    summary:
+      'CLI Node ESM sem dependências e relatório HTML escuro standalone para evals pass^3 de prompts e skills — aplica juiz cego com ordem invertida (divergência → NO), trava estrita anti-regressão e holdout sealed.txt contra overfitting.',
+    metrics: [
+      'Node ESM sem dependências',
+      'Juiz ordem invertida (divergência → NO)',
+      'Trava anti-regressão estrita',
+      'Holdout sealed.txt',
+      '4 skills reais em produção',
+    ],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/ianhudsonai/pass3-eval' },
+      { label: 'Benchmarks', href: '/pt/#benchmarks' },
+    ],
+  },
+  {
+    ...proj('taco'),
     kind: 'Servidor MCP open source',
     status: 'Publicado · MIT',
     summary:
-      'Tabela TACO 4ª ed. + medidas caseiras IBGE POF no npm e no registro oficial MCP. Validado em benchmark de 90 execuções por modelo.',
-    metrics: ['45/45 vs 31–39/45', '270 execuções · 3 modelos', 'npm e registro MCP'],
+      'Tabela TACO 4ª ed. + medidas caseiras IBGE POF no npm e no registro oficial MCP. Validado com 45/45 checagens de eval, 199/199 testes unitários e de segurança e p95 adversarial <1,1 ms.',
+    metrics: ['45/45 no eval', '199/199 testes unit. e seg.', '<1,1 ms p95 adversarial', 'npm e registro MCP'],
     links: [
       { label: 'GitHub', href: 'https://github.com/ianhudsonai/taco-br-mcp' },
       { label: 'npm', href: 'https://www.npmjs.com/package/taco-br-mcp' },
@@ -169,7 +276,7 @@ export const projects: en.Project[] = [
     ],
   },
   {
-    ...en.projects[4],
+    ...proj('ops'),
     name: 'Operações Multi-Agente & Pipeline de Conteúdo',
     kind: 'Operação diária com agentes',
     status: 'Ativo diariamente',
